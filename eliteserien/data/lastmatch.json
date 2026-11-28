@@ -3,22 +3,22 @@
  "note": "Hva forrige kamp betydde per lag, regnet ut av scripts/snapshot_probs.js. Siden bygger linja i lagboksen av feltene her.",
  "teams": {
   "Bodø/Glimt": {
-   "date": "2026-11-20",
-   "home": "Molde",
-   "away": "Bodø/Glimt",
-   "hg": 2,
-   "ag": 4,
-   "opp": "Molde",
-   "gf": 4,
-   "ga": 2,
+   "date": "2026-11-28",
+   "home": "Bodø/Glimt",
+   "away": "KFUM Oslo",
+   "hg": 6,
+   "ag": 0,
+   "opp": "KFUM Oslo",
+   "gf": 6,
+   "ga": 0,
    "actual": "win",
    "zone": "gull",
    "chance": "gullsjansen",
-   "pp": 28,
+   "pp": 3,
    "good": true,
    "basis": "avspark",
-   "foer": 0.6611,
-   "expected": 0.8436
+   "foer": 0.9398,
+   "expected": 0.9557
   },
   "Brann": {
    "date": "2026-11-22",
@@ -36,7 +36,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.0001,
-   "expected": 0.0002
+   "expected": 0.0001
   },
   "Fredrikstad": {
    "date": "2026-11-21",
@@ -54,7 +54,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.0498,
-   "expected": 0.0401
+   "expected": 0.0391
   },
   "HamKam": {
    "date": "2026-11-21",
@@ -68,29 +68,29 @@
    "actual": "draw",
    "zone": "kvalik",
    "chance": "kvaliksjansen",
-   "pp": -3,
+   "pp": -4,
    "good": true,
    "basis": "avspark",
    "foer": 0.1011,
-   "expected": 0.0779
+   "expected": 0.0702
   },
   "KFUM Oslo": {
-   "date": "2026-11-22",
-   "home": "KFUM Oslo",
-   "away": "Brann",
-   "hg": 3,
-   "ag": 4,
-   "opp": "Brann",
-   "gf": 3,
-   "ga": 4,
+   "date": "2026-11-28",
+   "home": "Bodø/Glimt",
+   "away": "KFUM Oslo",
+   "hg": 6,
+   "ag": 0,
+   "opp": "Bodø/Glimt",
+   "gf": 0,
+   "ga": 6,
    "actual": "loss",
    "zone": "kvalik",
    "chance": "kvaliksjansen",
    "pp": 3,
    "good": false,
    "basis": "avspark",
-   "foer": 0.0533,
-   "expected": 0.0397
+   "foer": 0.0772,
+   "expected": 0.0968
   },
   "Kristiansund": {
    "date": "2026-11-22",
@@ -104,11 +104,11 @@
    "actual": "draw",
    "zone": "nedrykk",
    "chance": "nedrykkssjansen",
-   "pp": 1,
+   "pp": 0,
    "good": false,
    "basis": "avspark",
    "foer": 0.2966,
-   "expected": 0.2778
+   "expected": 0.2735
   },
   "Lillestrøm": {
    "date": "2026-11-22",
@@ -122,11 +122,11 @@
    "actual": "win",
    "zone": "europa",
    "chance": "topp 4-sjansen",
-   "pp": 18,
+   "pp": 17,
    "good": true,
    "basis": "avspark",
    "foer": 0.6981,
-   "expected": 0.7021
+   "expected": 0.6992
   },
   "Molde": {
    "date": "2026-11-20",
@@ -144,7 +144,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.3196,
-   "expected": 0.2411
+   "expected": 0.2354
   },
   "Rosenborg": {
    "date": "2026-11-22",
@@ -162,7 +162,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.9259,
-   "expected": 0.9106
+   "expected": 0.9176
   },
   "Sandefjord": {
    "date": "2026-11-22",
@@ -180,7 +180,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.1118,
-   "expected": 0.0989
+   "expected": 0.0982
   },
   "Sarpsborg 08": {
    "date": "2026-11-22",
@@ -198,7 +198,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.0151,
-   "expected": 0.01
+   "expected": 0.0094
   },
   "Start": {
    "date": "2026-11-21",
@@ -212,11 +212,11 @@
    "actual": "win",
    "zone": "nedrykk",
    "chance": "nedrykkssjansen",
-   "pp": -5,
+   "pp": -6,
    "good": true,
    "basis": "avspark",
    "foer": 0.9733,
-   "expected": 0.9766
+   "expected": 0.9769
   },
   "Tromsø": {
    "date": "2026-11-21",
@@ -234,7 +234,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.0728,
-   "expected": 0.0342
+   "expected": 0.0349
   },
   "Viking": {
    "date": "2026-11-21",
@@ -248,11 +248,11 @@
    "actual": "loss",
    "zone": "gull",
    "chance": "gullsjansen",
-   "pp": -15,
+   "pp": -18,
    "good": false,
    "basis": "avspark",
    "foer": 0.2133,
-   "expected": 0.2034
+   "expected": 0.126
   },
   "Vålerenga": {
    "date": "2026-11-21",
@@ -266,11 +266,11 @@
    "actual": "loss",
    "zone": "kvalik",
    "chance": "kvaliksjansen",
-   "pp": 1,
+   "pp": 0,
    "good": false,
    "basis": "avspark",
    "foer": 0.0029,
-   "expected": 0.0011
+   "expected": 0.0007
   },
   "Aalesund": {
    "date": "2026-11-22",
@@ -284,12 +284,12 @@
    "actual": "draw",
    "zone": "nedrykk",
    "chance": "nedrykkssjansen",
-   "pp": 0,
+   "pp": 1,
    "good": false,
    "basis": "avspark",
    "foer": 0.7389,
-   "expected": 0.7449
+   "expected": 0.7473
   }
  },
- "updated": "2026-11-28T09:01:43Z"
+ "updated": "2026-11-28T17:01:16Z"
 }
