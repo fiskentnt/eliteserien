@@ -18,7 +18,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.9398,
-   "expected": 0.9539
+   "expected": 0.956
   },
   "Brann": {
    "date": "2026-11-22",
@@ -54,7 +54,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.0498,
-   "expected": 0.0392
+   "expected": 0.0387
   },
   "HamKam": {
    "date": "2026-11-21",
@@ -72,7 +72,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.1011,
-   "expected": 0.0711
+   "expected": 0.0719
   },
   "KFUM Oslo": {
    "date": "2026-11-28",
@@ -90,7 +90,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.0772,
-   "expected": 0.0986
+   "expected": 0.1004
   },
   "Kristiansund": {
    "date": "2026-11-22",
@@ -104,11 +104,11 @@
    "actual": "draw",
    "zone": "nedrykk",
    "chance": "nedrykkssjansen",
-   "pp": 1,
+   "pp": 0,
    "good": false,
    "basis": "avspark",
    "foer": 0.2966,
-   "expected": 0.2759
+   "expected": 0.2706
   },
   "Lillestrøm": {
    "date": "2026-11-22",
@@ -122,47 +122,47 @@
    "actual": "win",
    "zone": "europa",
    "chance": "topp 4-sjansen",
-   "pp": 18,
+   "pp": 19,
    "good": true,
    "basis": "avspark",
    "foer": 0.6981,
-   "expected": 0.7033
+   "expected": 0.739
   },
   "Molde": {
-   "date": "2026-11-20",
-   "home": "Molde",
-   "away": "Bodø/Glimt",
+   "date": "2026-11-28",
+   "home": "Rosenborg",
+   "away": "Molde",
    "hg": 2,
-   "ag": 4,
-   "opp": "Bodø/Glimt",
-   "gf": 2,
-   "ga": 4,
+   "ag": 1,
+   "opp": "Rosenborg",
+   "gf": 1,
+   "ga": 2,
    "actual": "loss",
    "zone": "europa",
    "chance": "topp 4-sjansen",
-   "pp": -17,
+   "pp": -12,
    "good": false,
    "basis": "avspark",
-   "foer": 0.3196,
-   "expected": 0.2374
+   "foer": 0.15,
+   "expected": 0.1463
   },
   "Rosenborg": {
-   "date": "2026-11-22",
-   "home": "Aalesund",
-   "away": "Rosenborg",
+   "date": "2026-11-28",
+   "home": "Rosenborg",
+   "away": "Molde",
    "hg": 2,
-   "ag": 2,
-   "opp": "Aalesund",
+   "ag": 1,
+   "opp": "Molde",
    "gf": 2,
-   "ga": 2,
-   "actual": "draw",
+   "ga": 1,
+   "actual": "win",
    "zone": "europa",
    "chance": "topp 4-sjansen",
-   "pp": -5,
-   "good": false,
+   "pp": 11,
+   "good": true,
    "basis": "avspark",
-   "foer": 0.9259,
-   "expected": 0.9141
+   "foer": 0.8785,
+   "expected": 0.8835
   },
   "Sandefjord": {
    "date": "2026-11-22",
@@ -180,7 +180,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.1118,
-   "expected": 0.0979
+   "expected": 0.0967
   },
   "Sarpsborg 08": {
    "date": "2026-11-22",
@@ -194,11 +194,11 @@
    "actual": "loss",
    "zone": "kvalik",
    "chance": "kvaliksjansen",
-   "pp": 1,
+   "pp": 0,
    "good": false,
    "basis": "avspark",
    "foer": 0.0151,
-   "expected": 0.0094
+   "expected": 0.0091
   },
   "Start": {
    "date": "2026-11-21",
@@ -212,11 +212,11 @@
    "actual": "win",
    "zone": "nedrykk",
    "chance": "nedrykkssjansen",
-   "pp": -6,
+   "pp": -5,
    "good": true,
    "basis": "avspark",
    "foer": 0.9733,
-   "expected": 0.9768
+   "expected": 0.9769
   },
   "Tromsø": {
    "date": "2026-11-21",
@@ -230,11 +230,11 @@
    "actual": "win",
    "zone": "europa",
    "chance": "topp 4-sjansen",
-   "pp": 3,
+   "pp": 2,
    "good": true,
    "basis": "avspark",
    "foer": 0.0728,
-   "expected": 0.0343
+   "expected": 0.0325
   },
   "Viking": {
    "date": "2026-11-21",
@@ -252,7 +252,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.2133,
-   "expected": 0.1286
+   "expected": 0.1272
   },
   "Vålerenga": {
    "date": "2026-11-21",
@@ -266,11 +266,11 @@
    "actual": "loss",
    "zone": "kvalik",
    "chance": "kvaliksjansen",
-   "pp": 0,
+   "pp": 1,
    "good": false,
    "basis": "avspark",
    "foer": 0.0029,
-   "expected": 0.001
+   "expected": 0.0011
   },
   "Aalesund": {
    "date": "2026-11-22",
@@ -284,12 +284,12 @@
    "actual": "draw",
    "zone": "nedrykk",
    "chance": "nedrykkssjansen",
-   "pp": 0,
+   "pp": 1,
    "good": false,
    "basis": "avspark",
    "foer": 0.7389,
-   "expected": 0.7435
+   "expected": 0.7494
   }
  },
- "updated": "2026-11-28T17:11:09Z"
+ "updated": "2026-11-28T19:01:32Z"
 }

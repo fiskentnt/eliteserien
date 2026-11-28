@@ -1,21 +1,33 @@
 {
- "checked_at": "2026-11-28T18:50:58+00:00",
+ "checked_at": "2026-11-28T19:00:58+00:00",
  "checked_date": "2026-11-28",
- "kjoring": "46178025372-1",
+ "kjoring": "46178876767-1",
  "kilde": "https://www.eliteserien.no/resultater",
  "sesong": "2026",
  "sammenlignet": true,
  "errors": 0,
- "warnings": 0,
- "alle_like": true,
+ "warnings": 1,
+ "alle_like": false,
  "nye": [],
  "avvik": [],
- "advarsler": [],
- "venter": [],
- "siste_like": {
-  "checked_at": "2026-11-28T18:50:58+00:00",
-  "kjoring": "46178025372-1",
-  "kilde": "https://www.eliteserien.no/resultater",
-  "avtrykk": "623666e534b4e685e51c8cb274e2a0d473b52c57460d8fea6ce78794621d472a"
- }
+ "advarsler": [
+  "Tabell: Rosenborg-Molde mangler i tabellen på eliteserien.no. Hos oss 2-1, bekreftet av espn og highlightly. Avspark 18:00, sjekkes på nytt i neste kjøring (frist 00:00)."
+ ],
+ "venter": [
+  {
+   "kamp": "Rosenborg|Molde",
+   "resultat": [
+    2,
+    1
+   ],
+   "avspark": "2026-11-28T17:00:00+00:00",
+   "frist": "2026-11-28T23:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  }
+ ],
+ "siste_like": null
 }
