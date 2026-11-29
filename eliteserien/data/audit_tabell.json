@@ -1,63 +1,21 @@
 {
- "checked_at": "2026-11-29T18:31:07+00:00",
+ "checked_at": "2026-11-29T18:35:22+00:00",
  "checked_date": "2026-11-29",
- "kjoring": "46295634292-1",
+ "kjoring": "46296066858-1",
  "kilde": "https://www.eliteserien.no/resultater",
  "sesong": "2026",
  "sammenlignet": true,
  "errors": 0,
- "warnings": 3,
- "alle_like": false,
+ "warnings": 0,
+ "alle_like": true,
  "nye": [],
  "avvik": [],
- "advarsler": [
-  "Tabell: Brann-Kristiansund mangler i tabellen på eliteserien.no. Hos oss 2-0, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
-  "Tabell: Sandefjord-Tromsø mangler i tabellen på eliteserien.no. Hos oss 2-2, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
-  "Tabell: Start-Sarpsborg 08 mangler i tabellen på eliteserien.no. Hos oss 2-1, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00)."
- ],
- "venter": [
-  {
-   "kamp": "Brann|Kristiansund",
-   "resultat": [
-    2,
-    0
-   ],
-   "avspark": "2026-11-29T16:00:00+00:00",
-   "frist": "2026-11-29T22:00:00+00:00",
-   "kilder": [
-    "espn",
-    "highlightly"
-   ],
-   "grunn": "mangler i tabellen"
-  },
-  {
-   "kamp": "Sandefjord|Tromsø",
-   "resultat": [
-    2,
-    2
-   ],
-   "avspark": "2026-11-29T16:00:00+00:00",
-   "frist": "2026-11-29T22:00:00+00:00",
-   "kilder": [
-    "espn",
-    "highlightly"
-   ],
-   "grunn": "mangler i tabellen"
-  },
-  {
-   "kamp": "Start|Sarpsborg 08",
-   "resultat": [
-    2,
-    1
-   ],
-   "avspark": "2026-11-29T16:00:00+00:00",
-   "frist": "2026-11-29T22:00:00+00:00",
-   "kilder": [
-    "espn",
-    "highlightly"
-   ],
-   "grunn": "mangler i tabellen"
-  }
- ],
- "siste_like": null
+ "advarsler": [],
+ "venter": [],
+ "siste_like": {
+  "checked_at": "2026-11-29T18:35:22+00:00",
+  "kjoring": "46296066858-1",
+  "kilde": "https://www.eliteserien.no/resultater",
+  "avtrykk": "dbdc5bd7b2a7c9acc98168387afca9fd68509ca88c9d6e51f7aa08f6159acf0c"
+ }
 }
