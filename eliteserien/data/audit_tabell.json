@@ -1,21 +1,33 @@
 {
- "checked_at": "2026-11-29T15:31:10+00:00",
+ "checked_at": "2026-11-29T15:41:05+00:00",
  "checked_date": "2026-11-29",
- "kjoring": "46278804700-1",
+ "kjoring": "46279747385-1",
  "kilde": "https://www.eliteserien.no/resultater",
  "sesong": "2026",
  "sammenlignet": true,
  "errors": 0,
- "warnings": 0,
- "alle_like": true,
+ "warnings": 1,
+ "alle_like": false,
  "nye": [],
  "avvik": [],
- "advarsler": [],
- "venter": [],
- "siste_like": {
-  "checked_at": "2026-11-29T15:31:10+00:00",
-  "kjoring": "46278804700-1",
-  "kilde": "https://www.eliteserien.no/resultater",
-  "avtrykk": "385950d4e7c7a46fe17feb5064356aaed5b04b94188d2296b367573cf8477420"
- }
+ "advarsler": [
+  "Tabell: Fredrikstad-Aalesund mangler i tabellen på eliteserien.no. Hos oss 4-3, bekreftet av espn og highlightly. Avspark 14:30, sjekkes på nytt i neste kjøring (frist 20:30)."
+ ],
+ "venter": [
+  {
+   "kamp": "Fredrikstad|Aalesund",
+   "resultat": [
+    4,
+    3
+   ],
+   "avspark": "2026-11-29T13:30:00+00:00",
+   "frist": "2026-11-29T19:30:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  }
+ ],
+ "siste_like": null
 }
