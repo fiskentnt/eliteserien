@@ -2574,7 +2574,13 @@
      "n_bookmakers": 21,
      "hentet": "2026-11-28T00:01:50+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 6,
+    "ag": 0,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Rosenborg|Molde": {
    "home": "Rosenborg",
@@ -2587,18 +2593,24 @@
      "n_bookmakers": 22,
      "hentet": "2026-11-28T00:01:50+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 2,
+    "ag": 1,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Viking|Vålerenga": {
    "home": "Viking",
    "away": "Vålerenga",
    "kilder": {
     "oddsapi": {
-     "H": 0.738,
-     "U": 0.1465,
-     "B": 0.1155,
-     "n_bookmakers": 21,
-     "hentet": "2026-11-28T00:01:50+00:00"
+     "H": 0.7466,
+     "U": 0.1419,
+     "B": 0.1116,
+     "n_bookmakers": 22,
+     "hentet": "2026-11-29T09:01:22+00:00"
     }
    }
   },
@@ -2607,11 +2619,11 @@
    "away": "Aalesund",
    "kilder": {
     "oddsapi": {
-     "H": 0.4787,
-     "U": 0.2411,
-     "B": 0.2802,
-     "n_bookmakers": 21,
-     "hentet": "2026-11-28T00:01:50+00:00"
+     "H": 0.504,
+     "U": 0.2329,
+     "B": 0.2631,
+     "n_bookmakers": 22,
+     "hentet": "2026-11-29T09:01:22+00:00"
     }
    }
   },
@@ -2620,11 +2632,11 @@
    "away": "Sarpsborg 08",
    "kilder": {
     "oddsapi": {
-     "H": 0.3763,
-     "U": 0.2491,
-     "B": 0.3746,
-     "n_bookmakers": 21,
-     "hentet": "2026-11-28T00:01:50+00:00"
+     "H": 0.3573,
+     "U": 0.2421,
+     "B": 0.4007,
+     "n_bookmakers": 22,
+     "hentet": "2026-11-29T09:01:22+00:00"
     }
    }
   },
@@ -2633,11 +2645,11 @@
    "away": "Kristiansund",
    "kilder": {
     "oddsapi": {
-     "H": 0.6134,
-     "U": 0.1896,
-     "B": 0.1969,
-     "n_bookmakers": 21,
-     "hentet": "2026-11-28T00:01:50+00:00"
+     "H": 0.5744,
+     "U": 0.2011,
+     "B": 0.2244,
+     "n_bookmakers": 22,
+     "hentet": "2026-11-29T09:01:22+00:00"
     }
    }
   },
@@ -2646,11 +2658,11 @@
    "away": "Tromsø",
    "kilder": {
     "oddsapi": {
-     "H": 0.385,
-     "U": 0.2582,
-     "B": 0.3568,
-     "n_bookmakers": 21,
-     "hentet": "2026-11-28T00:01:50+00:00"
+     "H": 0.3713,
+     "U": 0.2529,
+     "B": 0.3758,
+     "n_bookmakers": 22,
+     "hentet": "2026-11-29T09:01:22+00:00"
     }
    }
   },
@@ -2659,11 +2671,11 @@
    "away": "HamKam",
    "kilder": {
     "oddsapi": {
-     "H": 0.5866,
-     "U": 0.2097,
-     "B": 0.2037,
-     "n_bookmakers": 20,
-     "hentet": "2026-11-28T00:01:50+00:00"
+     "H": 0.5868,
+     "U": 0.21,
+     "B": 0.2033,
+     "n_bookmakers": 21,
+     "hentet": "2026-11-29T09:01:22+00:00"
     }
    }
   },
@@ -2676,11 +2688,37 @@
      "U": 0.2198,
      "B": 0.3984,
      "n_bookmakers": 8,
-     "hentet": "2026-11-28T00:01:50+00:00"
+     "hentet": "2026-11-29T09:01:22+00:00"
+    }
+   }
+  },
+  "2026|Aalesund|Bodø/Glimt": {
+   "home": "Aalesund",
+   "away": "Bodø/Glimt",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.0868,
+     "U": 0.1307,
+     "B": 0.7825,
+     "n_bookmakers": 10,
+     "hentet": "2026-11-29T09:01:22+00:00"
+    }
+   }
+  },
+  "2026|Vålerenga|Rosenborg": {
+   "home": "Vålerenga",
+   "away": "Rosenborg",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.3065,
+     "U": 0.2261,
+     "B": 0.4674,
+     "n_bookmakers": 10,
+     "hentet": "2026-11-29T09:01:22+00:00"
     }
    }
   }
  },
  "note": "Kildene side om side for hver kamp, med margin fjernet. Modellen bruker fortsatt The Odds API; denne filen finnes for å sammenligne dem. Raden fryses når kampen er spilt.",
- "updated": "2026-11-28T00:05:42+00:00"
+ "updated": "2026-11-29T09:04:51+00:00"
 }
