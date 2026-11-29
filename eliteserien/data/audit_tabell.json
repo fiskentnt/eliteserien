@@ -1,33 +1,21 @@
 {
- "checked_at": "2026-11-29T21:31:03+00:00",
+ "checked_at": "2026-11-29T21:41:04+00:00",
  "checked_date": "2026-11-29",
- "kjoring": "46312530633-1",
+ "kjoring": "46313472161-1",
  "kilde": "https://www.eliteserien.no/resultater",
  "sesong": "2026",
  "sammenlignet": true,
  "errors": 0,
- "warnings": 1,
- "alle_like": false,
+ "warnings": 0,
+ "alle_like": true,
  "nye": [],
  "avvik": [],
- "advarsler": [
-  "Tabell: Viking-Vålerenga mangler i tabellen på eliteserien.no. Hos oss 7-2, bekreftet av espn og highlightly. Avspark 19:15, sjekkes på nytt i neste kjøring (frist 01:15)."
- ],
- "venter": [
-  {
-   "kamp": "Viking|Vålerenga",
-   "resultat": [
-    7,
-    2
-   ],
-   "avspark": "2026-11-29T18:15:00+00:00",
-   "frist": "2026-11-30T00:15:00+00:00",
-   "kilder": [
-    "espn",
-    "highlightly"
-   ],
-   "grunn": "mangler i tabellen"
-  }
- ],
- "siste_like": null
+ "advarsler": [],
+ "venter": [],
+ "siste_like": {
+  "checked_at": "2026-11-29T21:41:04+00:00",
+  "kjoring": "46313472161-1",
+  "kilde": "https://www.eliteserien.no/resultater",
+  "avtrykk": "a609bc3262a13466f301de426d1e61df559dc622983600f69405d1a940ecc5d5"
+ }
 }
