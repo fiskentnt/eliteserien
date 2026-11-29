@@ -1,21 +1,63 @@
 {
- "checked_at": "2026-11-29T17:50:56+00:00",
+ "checked_at": "2026-11-29T18:01:03+00:00",
  "checked_date": "2026-11-29",
- "kjoring": "46291850711-1",
+ "kjoring": "46292758696-1",
  "kilde": "https://www.eliteserien.no/resultater",
  "sesong": "2026",
  "sammenlignet": true,
  "errors": 0,
- "warnings": 0,
- "alle_like": true,
+ "warnings": 3,
+ "alle_like": false,
  "nye": [],
  "avvik": [],
- "advarsler": [],
- "venter": [],
- "siste_like": {
-  "checked_at": "2026-11-29T17:50:56+00:00",
-  "kjoring": "46291850711-1",
-  "kilde": "https://www.eliteserien.no/resultater",
-  "avtrykk": "2592f82be580dba9a8ccfe95fc6e9b2f938a5bb0dfc9a53e6b5886e43c0f8445"
- }
+ "advarsler": [
+  "Tabell: Brann-Kristiansund mangler i tabellen på eliteserien.no. Hos oss 2-0, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
+  "Tabell: Sandefjord-Tromsø mangler i tabellen på eliteserien.no. Hos oss 2-2, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
+  "Tabell: Start-Sarpsborg 08 mangler i tabellen på eliteserien.no. Hos oss 2-1, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00)."
+ ],
+ "venter": [
+  {
+   "kamp": "Brann|Kristiansund",
+   "resultat": [
+    2,
+    0
+   ],
+   "avspark": "2026-11-29T16:00:00+00:00",
+   "frist": "2026-11-29T22:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  },
+  {
+   "kamp": "Sandefjord|Tromsø",
+   "resultat": [
+    2,
+    2
+   ],
+   "avspark": "2026-11-29T16:00:00+00:00",
+   "frist": "2026-11-29T22:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  },
+  {
+   "kamp": "Start|Sarpsborg 08",
+   "resultat": [
+    2,
+    1
+   ],
+   "avspark": "2026-11-29T16:00:00+00:00",
+   "frist": "2026-11-29T22:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  }
+ ],
+ "siste_like": null
 }
