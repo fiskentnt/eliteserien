@@ -2612,7 +2612,13 @@
      "n_bookmakers": 22,
      "hentet": "2026-11-29T09:01:22+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 7,
+    "ag": 2,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Fredrikstad|Aalesund": {
    "home": "Fredrikstad",
@@ -2625,7 +2631,13 @@
      "n_bookmakers": 22,
      "hentet": "2026-11-29T09:01:22+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 4,
+    "ag": 3,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Start|Sarpsborg 08": {
    "home": "Start",
@@ -2638,7 +2650,13 @@
      "n_bookmakers": 22,
      "hentet": "2026-11-29T09:01:22+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 2,
+    "ag": 1,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Brann|Kristiansund": {
    "home": "Brann",
@@ -2651,7 +2669,13 @@
      "n_bookmakers": 22,
      "hentet": "2026-11-29T09:01:22+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 2,
+    "ag": 0,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Sandefjord|Tromsø": {
    "home": "Sandefjord",
@@ -2664,18 +2688,24 @@
      "n_bookmakers": 22,
      "hentet": "2026-11-29T09:01:22+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 2,
+    "ag": 2,
+    "utfall": "U"
+   },
+   "frosset": true
   },
   "2026|Lillestrøm|HamKam": {
    "home": "Lillestrøm",
    "away": "HamKam",
    "kilder": {
     "oddsapi": {
-     "H": 0.5868,
-     "U": 0.21,
-     "B": 0.2033,
-     "n_bookmakers": 21,
-     "hentet": "2026-11-29T09:01:22+00:00"
+     "H": 0.6005,
+     "U": 0.2055,
+     "B": 0.1941,
+     "n_bookmakers": 22,
+     "hentet": "2026-11-30T09:01:13+00:00"
     }
    }
   },
@@ -2684,11 +2714,11 @@
    "away": "Viking",
    "kilder": {
     "oddsapi": {
-     "H": 0.3818,
-     "U": 0.2198,
-     "B": 0.3984,
-     "n_bookmakers": 8,
-     "hentet": "2026-11-29T09:01:22+00:00"
+     "H": 0.3693,
+     "U": 0.2195,
+     "B": 0.4112,
+     "n_bookmakers": 17,
+     "hentet": "2026-11-30T09:01:13+00:00"
     }
    }
   },
@@ -2697,11 +2727,11 @@
    "away": "Bodø/Glimt",
    "kilder": {
     "oddsapi": {
-     "H": 0.0868,
-     "U": 0.1307,
-     "B": 0.7825,
-     "n_bookmakers": 10,
-     "hentet": "2026-11-29T09:01:22+00:00"
+     "H": 0.0882,
+     "U": 0.1236,
+     "B": 0.7882,
+     "n_bookmakers": 17,
+     "hentet": "2026-11-30T09:01:13+00:00"
     }
    }
   },
@@ -2710,15 +2740,80 @@
    "away": "Rosenborg",
    "kilder": {
     "oddsapi": {
-     "H": 0.3065,
-     "U": 0.2261,
-     "B": 0.4674,
+     "H": 0.2704,
+     "U": 0.219,
+     "B": 0.5106,
+     "n_bookmakers": 17,
+     "hentet": "2026-11-30T09:01:13+00:00"
+    }
+   }
+  },
+  "2026|Sarpsborg 08|Brann": {
+   "home": "Sarpsborg 08",
+   "away": "Brann",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.4503,
+     "U": 0.232,
+     "B": 0.3177,
+     "n_bookmakers": 16,
+     "hentet": "2026-11-30T09:01:13+00:00"
+    }
+   }
+  },
+  "2026|KFUM Oslo|Fredrikstad": {
+   "home": "KFUM Oslo",
+   "away": "Fredrikstad",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.3705,
+     "U": 0.2607,
+     "B": 0.3688,
+     "n_bookmakers": 17,
+     "hentet": "2026-11-30T09:01:13+00:00"
+    }
+   }
+  },
+  "2026|Tromsø|Start": {
+   "home": "Tromsø",
+   "away": "Start",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.6209,
+     "U": 0.2131,
+     "B": 0.166,
+     "n_bookmakers": 16,
+     "hentet": "2026-11-30T09:01:13+00:00"
+    }
+   }
+  },
+  "2026|Kristiansund|Lillestrøm": {
+   "home": "Kristiansund",
+   "away": "Lillestrøm",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.3126,
+     "U": 0.2397,
+     "B": 0.4478,
+     "n_bookmakers": 11,
+     "hentet": "2026-11-30T09:01:13+00:00"
+    }
+   }
+  },
+  "2026|HamKam|Sandefjord": {
+   "home": "HamKam",
+   "away": "Sandefjord",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.4009,
+     "U": 0.2513,
+     "B": 0.3477,
      "n_bookmakers": 10,
-     "hentet": "2026-11-29T09:01:22+00:00"
+     "hentet": "2026-11-30T09:01:13+00:00"
     }
    }
   }
  },
  "note": "Kildene side om side for hver kamp, med margin fjernet. Modellen bruker fortsatt The Odds API; denne filen finnes for å sammenligne dem. Raden fryses når kampen er spilt.",
- "updated": "2026-11-29T09:04:51+00:00"
+ "updated": "2026-11-30T09:03:56+00:00"
 }
