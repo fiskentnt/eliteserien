@@ -577,7 +577,8 @@ def lagsider(t):
 def _lagets_soner(d):
     """Sonene laget kjemper om: de med 1 til 99 % sjanse, ellers den mest åpne."""
     soner = [s for s in d["soner"] if s["avgjort"] == 0 and s["vist"] not in ("<1 %", ">99 %")]
-    return soner or [s for s in d["soner"] if s["key"] == d.get("aapnest")]
+    # Aldri en sone laget ikke kan nå (1.12.2026), heller ikke som reserve.
+    return soner or [s for s in d["soner"] if s["key"] == d.get("aapnest") and s["avgjort"] != -1]
 
 
 def _rad(t, lag):
@@ -762,7 +763,14 @@ def _hist_merke(p):
     return "Utsatt", dato, f"den utsatte runde {p['runde']} ({dato})"
 
 
-def _hist_svg(liga, sone, navn, punkter, tittel_id, bildetekst=True):
+def _pst_hist(andel, mulig):
+    """Et punkt i sjansehistorikken. Er sonen mulig nå, var den mulig i hvert
+    punkt: 0 der er 0 av N simulerte sesonger og vises som i tabellen, «<1 %»,
+    ikke «0 %» (1.12.2026, Tromsø etter runde 28)."""
+    return "<1 %" if andel <= 0 and mulig else _pst(andel)
+
+
+def _hist_svg(liga, sone, navn, punkter, tittel_id, bildetekst=True, mulig=False):
     """Én sone etter hver runde (de siste åtte): én søyle per runde, tallet over
     søylen og «Runde 23» under. Ingen y-akse; tallene står på søylene.
     punkter: [(punktet, andel)]."""
@@ -779,10 +787,10 @@ def _hist_svg(liga, sone, navn, punkter, tittel_id, bildetekst=True):
         if a > 0:
             hh = max(2, hh)
             deler.append(_soyle(cx, min(48, slot * 0.45), base, hh, farge))
-        deler.append(f'<text class="verdi" x="{cx:.1f}" y="{base - hh - 8:.1f}" text-anchor="middle">{_nb(_pst(a))}</text>')
+        deler.append(f'<text class="verdi" x="{cx:.1f}" y="{base - hh - 8:.1f}" text-anchor="middle">{_nb(_pst_hist(a, mulig))}</text>')
         deler.append(f'<text class="akse" x="{cx:.1f}" y="{base + 24}" text-anchor="middle">{linje1}</text>')
         deler.append(f'<text class="akse na" x="{cx:.1f}" y="{base + 50}" text-anchor="middle">{html.escape(linje2)}</text>')
-    desc = " ".join(f"Etter {_hist_merke(p)[2]}: {_pst(a)}." for p, a in vis)
+    desc = " ".join(f"Etter {_hist_merke(p)[2]}: {_pst_hist(a, mulig)}." for p, a in vis)
     tekst_ = f'<figcaption>{html.escape(navn[0].upper() + navn[1:])}</figcaption>' if bildetekst else ""
     return (f'<figure class="fig hist">{tekst_}'
             f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="{tittel_id}-t {tittel_id}-d">'
@@ -808,25 +816,30 @@ def _historikk_html(liga, t, lag, historikk):
             return "", ""
         overskrift = f"Sjansen for {liste([navn[k] for k in nokler])} de siste rundene"
         figurer = '<div class="figurer">' + "".join(
-            _hist_svg(liga, k, navn[k], [(p, p["lag"][lag][k]) for p in punkter], f"hist-{k}", len(nokler) > 1)
+            _hist_svg(liga, k, navn[k], [(p, p["lag"][lag][k]) for p in punkter], f"hist-{k}", len(nokler) > 1,
+                      mulig=any(s["key"] == k and s["avgjort"] != -1 for s in d["soner"]))
             for k in nokler) + "</div>"
         return "", f'<h2>{html.escape(overskrift)}</h2>\n  {figurer}'
     vist_naa = {s["key"]: s["vist"] for s in d["soner"]}
+    # Sonen er mulig nå, så den var mulig i hvert punkt: 0 der er 0 av N
+    # simulerte sesonger og vises som i tabellen, «<1 %», ikke «0 %» (1.12.2026).
+    mulig = {s["key"] for s in d["soner"] if s["avgjort"] != -1}
+    vis = lambda a, k: _pst_hist(a, k in mulig)
     # «Nå» bare når tallene er regnet på nytt etter siste punkt (en ny runde
     # er i gang): ellers er siste punkt det siden viser nå.
     nyere = punkter[-1].get("laget") != t["laget"]
     if len(nokler) == 1:
         k = nokler[0]
-        deler = [f"{_pst(p['lag'][lag][k])} etter runde {p['merke']}" for p in punkter]
+        deler = [f"{vis(p['lag'][lag][k], k)} etter runde {p['merke']}" for p in punkter]
         tekst = f"Sjansen for {navn[k]} var " + _rekke(deler[0], deler[1:]) + "."
         if nyere:
             tekst += f" Nå er den {vist_naa[k]}."
     else:
         a, b = nokler[0], nokler[1]
         forste, resten = punkter[0], punkter[1:]
-        tekst = (f"Etter runde {forste['merke']} var sjansen for {navn[a]} {_pst(forste['lag'][lag][a])} "
-                 f"og for {navn[b]} {_pst(forste['lag'][lag][b])}.")
-        tekst += "".join(f" Etter runde {p['merke']}: {_pst(p['lag'][lag][a])} og {_pst(p['lag'][lag][b])}." for p in resten)
+        tekst = (f"Etter runde {forste['merke']} var sjansen for {navn[a]} {vis(forste['lag'][lag][a], a)} "
+                 f"og for {navn[b]} {vis(forste['lag'][lag][b], b)}.")
+        tekst += "".join(f" Etter runde {p['merke']}: {vis(p['lag'][lag][a], a)} og {vis(p['lag'][lag][b], b)}." for p in resten)
         if nyere:
             tekst += f" Nå: {vist_naa[a]} og {vist_naa[b]}."
     return f'<p class="historikk">{_nb(html.escape(tekst))}</p>\n  ', ""

@@ -3997,7 +3997,7 @@ function fillOdds(){
   const zoneTxt = key => pctTxt(zoneVal(key), lagboksVerdi(SELECTED_TEAM, d, key).s);
   const shown = lagboksSoner(d, SELECTED_TEAM), tekster = lagboksTekster(SELECTED_TEAM, d, shown);
   // Etter siste runde sier setningen om simuleringene ingenting (10.11.2026).
-  const row = (shown.every(k=>zoneVal(k)<0.01))
+  const row = lagboksFlat(SELECTED_TEAM, d, shown)
     ? (!matches.some(isEmpty) ? ''
       : `<div class="odds-row flat" title="Sannsynlighet for sluttplassering, ut fra modellen">${ingentingISpill(SELECTED_TEAM, d)}</div>`)
     : `<div class="odds-row" title="Sannsynlighet for sluttplassering, ut fra modellen. Klikk et tall for å se hvorfor.">
@@ -4091,6 +4091,9 @@ function lagboksVerdi(team, d, k){
   return {v: sonesjanse(d, k), s: soneStatus(team, k)};
 }
 const lagboksEtikett = k => k===LAGBOKS_TRYGG ? 'Trygg plass' : LEAGUE.zones[k].boxLabel;
+// Ingen av sonene er 1 % eller mer: boksen og "Kopier tekst" viser da linja
+// "Ingenting er i spill" (eller ingenting etter siste runde) i stedet for tallene.
+const lagboksFlat = (team, d, soner) => soner.every(k=>{ const x = lagboksVerdi(team, d, k); return medStatus(x.v, x.s)<0.01; });
 // Teksten for hvert tall i lagboksen. "Trygg plass" er resten opp til 100 når
 // de tre tallene er hele prosenter og resten avviker bare med avrundingen
 // (Aalesund: 1,6 % trygg, 10 % kvalik og 89 % nedrykk gir "1 %", ikke "2 %"),
@@ -4644,8 +4647,9 @@ function updateSummaryCards(){
     fill('gull', g.map(txt));
     // Europa: bare lagene som faktisk kjemper om plassene (5 til 95 %), etter sjanse.
     fill('europa', all('europa').filter(x=>x.v>=0.05 && x.v<=0.95).slice(0,3).map(txt), 'Ingen kamp om plassene');
-    // Nedrykk: de tre mest utsatte.
-    fill('ned', all('ned').slice(0,3).map(txt));
+    // Nedrykk: de tre mest utsatte, men bare lag som kan rykke ned (1.12.2026):
+    // etter siste runde sto et tredje lag med 0 % (OBOS 2026: Bryne).
+    fill('ned', all('ned').filter(x=>x.s!==-1).slice(0,3).map(txt));
   }
   if(typeof LIVE!=='undefined' && LIVE){
     // Styrke: modellens vurdering av lagets nivå (0 til 10), de tre beste.
@@ -5447,6 +5451,46 @@ const qaIngenSimTxt = (N=qaSimN()) => `i noen av de ${String(N).replace(/\B(?=(\
 // kvalikplass i noen av de 100 000 simuleringene" (etter=true: "havner Brann
 // ikke ...", etter et ledd foran). Sonene foran fra verb ("ender i topp 4" ->
 // "ender ikke i topp 4"); kvalik og nedrykk har egne ord.
+// Statusen for sonen ved avspark i kampen m (1.12.2026): 1 sikret, -1 umulig,
+// 0 åpen. Tabellen fra kampene spilt før avspark (dato og klokkeslett, ekte
+// og innfylte) og de enkle ytterpunktene (enkleYtterpunkter), som bare sier
+// avgjort når det er sikkert. Kan de ikke vise det, gir den 0, og svaret sier
+// det som før.
+function sonestatusFoerKamp(team, m, key){
+  const z = LEAGUE.zones[key]; if(!z || !m) return 0;
+  const nokkel = x => `${x.date} ${x.time || '00:00'}`, t0 = nokkel(m), tab = {};
+  TEAMS.forEach(n => tab[n] = {name:n, pts:poengJust(n, m.date), gd:0, gf:0, left:0});
+  MATCHES.concat(matches).forEach(x=>{
+    if(!tab[x.home] || !tab[x.away]) return;
+    if(x.hg==null || x.ag==null || nokkel(x) >= t0){ tab[x.home].left++; tab[x.away].left++; return; }
+    const h = tab[x.home], a = tab[x.away];
+    h.gf += x.hg; a.gf += x.ag; h.gd += x.hg - x.ag; a.gd += x.ag - x.hg;
+    if(x.hg > x.ag) h.pts += 3; else if(x.hg < x.ag) a.pts += 3; else { h.pts++; a.pts++; }
+  });
+  Object.values(tab).forEach(r => r.max = r.pts + 3*r.left);
+  if(!tab[team]) return 0;
+  const y = enkleYtterpunkter(tab, false, team);
+  return y.verst<=z.hi && y.best>=z.lo ? 1 : (y.verst<z.lo || y.best>z.hi) ? -1 : 0;
+}
+// Det laget alt hadde før kampen: "var alt rykket ned", "hadde alt sikret topp 6".
+function qaAltSikret(zoneKey){
+  const z = LEAGUE.zones[zoneKey] || {};
+  return zoneKey==='nedrykk' ? 'var alt rykket ned' : zoneKey==='kvalik' ? 'var alt sikker på kvalikplass'
+    : `hadde alt ${z.safe || `sikret ${z.label || zoneKey}`}`;
+}
+// Det som er sikret nå, etter "nå" eller "Etter seieren": "er topp 6 sikret",
+// "er gullet sikret", "er Raufoss rykket ned".
+function qaNaaSikret(team, zoneKey){
+  const z = LEAGUE.zones[zoneKey] || {};
+  return zoneKey==='nedrykk' ? `er ${team} rykket ned` : zoneKey==='kvalik' ? `er ${team} sikker på kvalikplass`
+    : `er ${z.decided || z.label || zoneKey} sikret`;
+}
+// Det laget ikke lenger kan, i infinitiv: "havne på kvalikplass", "rykke ned",
+// ellers sonens reach ("nå topp 4", "rykke direkte opp") (1.12.2026).
+function qaKanIkkeLenger(zoneKey){
+  return zoneKey==='kvalik' ? 'havne på kvalikplass' : zoneKey==='nedrykk' ? 'rykke ned'
+    : (LEAGUE.zones[zoneKey] || {}).reach || `nå ${(LEAGUE.zones[zoneKey] || {}).label || zoneKey}`;
+}
 function qaIngenSimHendelse(team, zoneKey, etter=false){
   const z = LEAGUE.zones[zoneKey] || {};
   const [v, ...rest] = zoneKey==='kvalik' ? ['havner', 'på', 'kvalikplass'] : zoneKey==='nedrykk' ? ['rykker', 'ned']
@@ -6142,8 +6186,24 @@ async function qaLastMatch(team){
   // ikke "<1 %". Tallet nå er tabellens (lastMC), en ren telling.
   const avgjort = zone.mat===1 || zone.mat===-1;
   const ingenNaa = !avgjort && qaIngenSim(e ? e.naa : tableP);
+  // Sonen er umulig nå (1.12.2026): "kan ikke lenger havne på kvalikplass", ikke
+  // "0 %" (Hødd etter siste runde: "Den er 0 %, det samme som før kampen").
+  const umulig = zone.mat===-1, sikret = zone.mat===1;
+  // Var sonen alt avgjort før kampen, sies det (1.12.2026): "Hødd kunne ikke
+  // havne på kvalikplass før kampen heller", "Raufoss var alt rykket ned før
+  // kampen", ikke "endret lite" og "Den er 100 %". Statusen ved avspark, ikke
+  // bare tallet.
+  const foerStatus = umulig || sikret ? sonestatusFoerKamp(team, m, zone.key) : 0;
+  const alleredeAvgjort = umulig && foerStatus===-1
+    ? `${head} endret ingenting: ${team} kunne ikke ${qaKanIkkeLenger(zone.key)} før kampen heller.`
+    : sikret && foerStatus===1 ? `${head} endret ingenting: ${team} ${qaAltSikret(zone.key)} før kampen.` : null;
+  if(alleredeAvgjort) return [alleredeAvgjort, alt, anslag.trim()].filter(Boolean).join('\n\n');
   if(!e){
-    return [ingenNaa
+    return [umulig
+      ? `Etter ${headLiten} kan ${team} ikke lenger ${qaKanIkkeLenger(zone.key)}.`
+      : sikret
+      ? `Etter ${headLiten} ${qaNaaSikret(team, zone.key)}.`
+      : ingenNaa
       ? `Etter ${headLiten} ${qaIngenSimHendelse(team, zone.key, true)}. Vi vet ikke hva ${hvem} var før kampen, så vi kan ikke si hvor mye resultatet endret den.`
       : `Etter ${headLiten} er ${hvem} nå ${pctTxt(tableP, zone.mat)}. Vi vet ikke hva den var før kampen, så vi kan ikke si hvor mye resultatet endret den.`,
             alt, anslag.trim()].filter(Boolean).join('\n\n');
@@ -6155,7 +6215,15 @@ async function qaLastMatch(team){
   // vinner som ventet, flytter lite). Odds og hva de andre utfallene ville
   // gitt står i avsnittet etter. .qa-answer har pre-line.
   const ingenEtter = () => `før kampen var den ${pctTxt(e.foer)}, og nå ${qaIngenSimHendelse(team, zone.key, true)}.`;
-  const first = ingenNaa
+  const kanIkke = `kan ${team} ikke lenger ${qaKanIkkeLenger(zone.key)}`;
+  // Sikret i kampen: "… til 100 %: nå er topp 6 sikret" (Bryne).
+  const first = umulig
+    ? (e.lite ? `${head} endret lite på ${hvem}: nå ${kanIkke}.`
+      : `${head} ${e.verb} ${hvem} med ${Math.abs(e.n)} prosentpoeng: før kampen var den ${pctTxt(e.foer)}, og nå ${kanIkke}.`)
+    : sikret
+    ? (e.lite ? `${head} endret lite på ${hvem}: nå ${qaNaaSikret(team, zone.key)}.`
+      : `${head} ${e.verb} ${hvem} med ${Math.abs(e.n)} prosentpoeng, til 100 %: nå ${qaNaaSikret(team, zone.key)}. Før kampen var den ${pctTxt(e.foer)}.`)
+    : ingenNaa
     ? (e.lite ? `${head} endret lite på ${hvem}: ` : `${head} ${e.verb} ${hvem} med ${Math.abs(e.n)} prosentpoeng: `)+ingenEtter()
     : e.lite
     ? `${head} endret lite på ${hvem}. `+(e.n===0
@@ -8996,10 +9064,9 @@ function kopiTekstSvar(){
 }
 // Lagboksen: lagnavnet, sjansene for sonene som er relevante for laget, linja
 // om forrige kamp og det første avsnittet av "Hva må ... gjøre?", og
-// kildelinja nederst. Sonene er de lagboksen viser (lagboksSoner), uten dem
-// under 1 % -- unntatt kvalik og nedrykk når laget står i fare (minst 1 % for
-// en av dem): da står begge, så faren vises hel. Er ingenting i spill, står
-// samme setning som i boksen. Venter til tabellen og linja om forrige kamp er
+// kildelinja nederst. Sjansene er nøyaktig det boksen viser (1.12.2026):
+// alle sonene i boksen (lagboksSoner, lagboksTekster), eller samme setning som
+// i boksen når alle er under 1 % (lagboksFlat). Venter til tabellen og linja om forrige kamp er
 // ferdig regnet for scenarioet, så tallene er de samme som i boksen og svarene.
 async function kopiTekstLagboks(team){
   const t0 = Date.now();
@@ -9014,11 +9081,12 @@ async function kopiTekstLagboks(team){
     const z = qaTargetZone(team), key = z && forrigeLinjeKey(team, qaScenarioKey(), z.key);
     while(key && forrigeLinjeVenter===key && Date.now()-t0 < 20000) await new Promise(r=>setTimeout(r, 100));
   }
-  const soner = lagboksSoner(d, team), bakSone = k => k===LAGBOKS_TRYGG || LEAGUE.zones[k].boundary!=null;
-  const fare = soner.some(k=>k!==LAGBOKS_TRYGG && LEAGUE.zones[k].boundary!=null && sonesjanse(d, k)>=0.005);
-  const med = soner.filter(k=>lagboksVerdi(team, d, k).v>=0.005 || (fare && bakSone(k)));
-  const tekster = lagboksTekster(team, d, med);
-  const sjanser = med.length ? med.map(k=>`${lagboksEtikett(k)} ${tekster[k]}`).join(', ')
+  // Det samme som boksen (1.12.2026): alle sonene boksen viser, eller linja
+  // "Ingenting er i spill" når alle er under 1 % (lagboksFlat). Før tok kopien
+  // bort soner under 0,5 % og viste soner fra 0,5 %, så Moss fikk "Topp 6 1 %"
+  // i kopien og "Ingenting er i spill" i boksen.
+  const soner = lagboksSoner(d, team), tekster = lagboksTekster(team, d, soner);
+  const sjanser = !lagboksFlat(team, d, soner) ? soner.map(k=>`${lagboksEtikett(k)} ${tekster[k]}`).join(', ')
     : !matches.some(isEmpty) ? null : ingentingISpill(team, d);
   const lm = qaLastMatchLine(team, lastMatchEntry(team));
   const tekst = html => { const el = document.createElement('div'); el.innerHTML = html; return el.textContent.trim(); };

@@ -152,7 +152,7 @@ const PCT = String.raw`(?:\d+\s%|<1\s%|>99\s%|\d+ prosent)`;
 const PP = String.raw`(?:[+−±]\d+|\d+ prosentpoeng|to prosentpoeng)`;
 // Prosenttall med vanlig mellomrom, slik utfallslinjene i rundesvaret skriver dem.
 const PCTL = String.raw`(?:\d+ %|<1 %|>99 %)`;
-const SETTLED = /(sikret|kan ikke lenger|Sesongen er ferdig|så godt som|ingen gjenstående|Ingen kamper igjen|Ingen data|betydde lite|betyr lite|ingen spilte kamper|ingen runde|har ingen|Alle kampene|Ingen av de|Ingen kamp i|Ingenting er i spill|Det er matematisk avgjort|under 1 % av simuleringene|i noen av de [\d ]+ simuleringene)/i;
+const SETTLED = /(sikret|kan ikke lenger|Sesongen er ferdig|så godt som|ingen gjenstående|Ingen kamper igjen|Ingen data|betydde lite|betyr lite|ingen spilte kamper|ingen runde|har ingen|Alle kampene|Ingen av de|Ingen kamp i|Ingenting er i spill|Det er matematisk avgjort|under 1 % av simuleringene|i noen av de [\d ]+ simuleringene|endret ingenting: .+ før kampen)/i;
 const QA_EXPECT = {
   why:        {what: 'prosent',       pat: new RegExp(PCT)},
   // "Hvorfor" om den andre retningen (regel 1, under Flere spørsmål, 20.10.2026).
@@ -2080,6 +2080,11 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
           if (kk.sone === 'kvalik') sett.klikk++; else feil.push(`${lag}: klikk på Trygg plass åpnet sonen ${kk.sone}`);
         }
         if (r.flat) sett.ingenting++;
+        // «Kopier tekst» viser det samme som boksen, med samme grense (1 %), for
+        // alle lag (1.12.2026). Før tok kopien bort soner under 0,5 % som boksen viste.
+        const kopiLinje = await pg.evaluate(async lag => { const l = (await kopiTekstLagboks(lag)).split('\n'); return l[l.indexOf(lag) + 1]; }, lag);
+        const boksLinje = r.flat || r.knapper.map(k => `${k.tekst} ${k.tall}`).join(', ');
+        if (kopiLinje !== boksLinje) feil.push(`${lag}: kopien «${kopiLinje}», boksen «${boksLinje}»`);
         if (r.flat && trygg) feil.push(`${lag}: både «Ingenting er i spill» og «Trygg plass»`);
       }
       check(`${liga}: lagboksen viser ingen soner laget ikke kan nå, og «Trygg plass» bare i bunnen når kvalik eller nedrykk er i spill, med sum 100 (${sett.trygg} med Trygg plass, ${sett.ingenting} med «Ingenting er i spill», ${sett.umulig} med en umulig sone)`,
@@ -2097,6 +2102,80 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       });
       check(`${liga}: Trygg plass 0,8 %, kvalik 9,6 % og nedrykk 89,6 % gir «<1 %», ikke «1 %» eller «0 %»`,
         sum0 && sum0.tekster.trygg === '<1 %', JSON.stringify(sum0));
+      await pg.close();
+    }
+  };
+  // NEDRYKKSKORTET (1.12.2026): et lag som ikke kan rykke ned, står ikke i
+  // kortet. Med hele sesongen fylt står bare de to som rykket ned (100 %), ikke
+  // et tredje lag med 0 % (OBOS 2026: Bryne). Begge ligaene, i bildet.
+  //   node tests/regression.js --bare nedkort
+  const nedkort = async () => {
+    setGroup('Nedrykkskortet: bare lag som kan rykke ned');
+    for (const [sti, liga] of [['/eliteserien/', 'Eliteserien'], ['/obos/', 'OBOS']]) {
+      const pg = await open(1400, 900, base.replace('/eliteserien/', sti) + '#team=');
+      await settle(pg);
+      const les = () => pg.evaluate(() => ({
+        kort: [...document.querySelectorAll('[data-card="ned"] .card-list li')].map(li => li.classList.contains('empty') ? li.textContent.trim()
+          : `${li.querySelector('.card-team').textContent} ${li.querySelector('.card-pct').textContent}`),
+        umulige: TEAMS.filter(t => soneStatus(t, 'ned') === -1)}));
+      const naa = await les();
+      const umuligNaa = naa.kort.filter(x => naa.umulige.some(t => x.startsWith(t + ' ')));
+      check(`${liga}, bildet: nedrykkskortet har ingen lag som ikke kan rykke ned (${naa.kort.join(' | ')})`, naa.kort.some(x => x !== '–' && / (\d+|<1|>99) %$/.test(x)) && !umuligNaa.length, umuligNaa.join(', '));
+      await pg.evaluate(async () => {
+        document.getElementById('autoFillToggle').checked = false;
+        await simulateTypicalAsync(matches.filter(m => isEmpty(m)), 1);
+        render();
+      });
+      await pg.waitForFunction(() => !matches.some(isEmpty) && lastMCFinal === true && lastMCScenarioKey === qaScenarioKey(), {timeout: 120000});
+      await pg.waitForFunction(() => typeof lastYtterSig !== 'undefined' && lastYtterSig === badgeSignatureOf(compute().rows, []), {timeout: 60000}).catch(() => {});
+      await new Promise(r => setTimeout(r, 500));
+      const slutt = await les();
+      // «Hva betydde forrige kamp» sier ikke «0 %» om en sone laget ikke kan nå
+      // (1.12.2026: Hødd «Den er 0 %, det samme som før kampen»).
+      const nuller = await pg.evaluate(async () => {
+        const ut = [];
+        for (const t of TEAMS) { const sv = String(await qaLastMatch(t)).split('\n\n')[0]; if (/(^|[^\d,<])0 %/.test(sv)) ut.push(`${t}: ${sv}`); }
+        return ut;
+      });
+      check(`${liga}, hele sesongen fylt: «Hva betydde forrige kamp» sier ikke «0 %» om en sone laget ikke kan nå`, !nuller.length, nuller.slice(0, 3).join(' | '));
+      // Avgjort før kampen eller i kampen (1.12.2026): statusen ved avspark
+      // regnes her for seg (tabellen fra kampene før avspark og de enkle
+      // ytterpunktene). Alt avgjort: «kunne ikke … før kampen heller» eller
+      // «var alt … før kampen», ikke «endret lite» eller «Den er 100 %».
+      // Avgjort i kampen: «nå er … sikret» eller «nå kan … ikke lenger».
+      const avgj = await pg.evaluate(async () => {
+        const ut = {feil: [], foerUmulig: 0, foerSikret: 0, iKampen: 0};
+        const nokkel = x => `${x.date} ${x.time || '00:00'}`;
+        for (const t of TEAMS) {
+          const z = qaTargetZone(t), m = sisteKampFor(t);
+          if (!z || !m) continue;
+          const naa = soneStatus(t, z.key);
+          if (naa === 0) continue;
+          const alle = MATCHES.concat(matches), t0 = nokkel(m);
+          const tab = {}; TEAMS.forEach(n => tab[n] = {name: n, pts: poengJust(n, m.date), gd: 0, gf: 0, left: 0});
+          alle.forEach(x => {
+            const spilt = x.hg != null && x.ag != null && nokkel(x) < t0;
+            if (!spilt) { tab[x.home].left++; tab[x.away].left++; return; }
+            const h = tab[x.home], a = tab[x.away];
+            h.gf += x.hg; a.gf += x.ag; h.gd += x.hg - x.ag; a.gd += x.ag - x.hg;
+            if (x.hg > x.ag) h.pts += 3; else if (x.hg < x.ag) a.pts += 3; else { h.pts++; a.pts++; }
+          });
+          Object.values(tab).forEach(r => r.max = r.pts + 3 * r.left);
+          const y = enkleYtterpunkter(tab, false, t), sone = LEAGUE.zones[z.key];
+          const foer = y.verst <= sone.hi && y.best >= sone.lo ? 1 : (y.verst < sone.lo || y.best > sone.hi) ? -1 : 0;
+          const sv = String(await qaLastMatch(t)).split('\n\n')[0];
+          const galt = /Den er (100|0) %|til 0 %/.test(sv);
+          if (foer === -1) { ut.foerUmulig++; if (galt || !/kunne ikke .* før kampen heller\./.test(sv)) ut.feil.push(`${t} (umulig før): ${sv}`); }
+          else if (foer === 1) { ut.foerSikret++; if (galt || !/ alt .* før kampen\./.test(sv)) ut.feil.push(`${t} (sikret før): ${sv}`); }
+          else { ut.iKampen++; if (galt || !(naa === 1 ? /: nå (er|har) /.test(sv) : /nå kan .* ikke lenger/.test(sv))) ut.feil.push(`${t} (avgjort i kampen): ${sv}`); }
+        }
+        return ut;
+      });
+      check(`${liga}, hele sesongen fylt: «forrige kamp» sier om sonen var avgjort før kampen eller ble avgjort i den (${avgj.foerUmulig} umulig før, ${avgj.foerSikret} sikret før, ${avgj.iKampen} avgjort i kampen)`,
+        !avgj.feil.length && avgj.foerUmulig + avgj.foerSikret > 0, avgj.feil.slice(0, 3).join(' | '));
+      const ned = (await pg.evaluate(() => LEAGUE.zones.nedrykk.hi - LEAGUE.zones.nedrykk.lo + 1));
+      check(`${liga}, hele sesongen fylt: nedrykkskortet viser bare de ${ned} som rykker ned, med 100 % (${slutt.kort.join(' | ')})`,
+        slutt.kort.length === ned && slutt.kort.every(x => / 100 %$/.test(x)), slutt.kort.join(' | '));
       await pg.close();
     }
   };
@@ -5184,6 +5263,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       else if (BARE === 'tidsrekkefolge') await tidsrekkefolge();
       else if (BARE === 'fyllrunden') await fyllrunden();
       else if (BARE === 'lagboks') await lagboks();
+      else if (BARE === 'nedkort') await nedkort();
       else if (BARE === 'rundeslutt') await rundeslutt();
       else if (BARE === 'tabellbilde') await tabellbilde();
       else if (BARE === 'nyedata') await nyedata();
@@ -6061,6 +6141,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
     await tidsrekkefolge();
     await fyllrunden();
     await lagboks();
+    await nedkort();
     await rundeslutt();
     await tabellbilde();
     await nyedata();
@@ -6280,8 +6361,8 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
     // kopieres med "Del" og "Del scenario"). I svaret gir den spørsmålet,
     // svaret og "Tabellkalkulator, per <dato>: <lenke til ligasiden>" (navnet uten ".no", så det blir én lenke); i
     // lagboksen lagnavnet,
-    // sjansene for sonene som er relevante (de boksen viser, uten dem under 1 %
-    // unntatt kvalik og nedrykk når laget står i fare), linja om forrige kamp,
+    // sjansene slik boksen viser dem (alle sonene i boksen, eller linja
+    // «Ingenting er i spill», 1.12.2026), linja om forrige kamp,
     // det første avsnittet av "Hva må ... gjøre?" og kildelinja. Med et
     // scenario starter teksten med "Scenario, ikke dagens tall. Forutsetter:"
     // og resultatene (høyst fem, ellers "og N andre resultater"), kildelinja er
@@ -6333,12 +6414,8 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
     });
     const sjanserVentet = lb => {
       if (lb.flat) return lb.flat;
-      const fareSoner = x => x.key === 'kvalik' || x.key === 'nedrykk';
-      const under = x => x.pct === '<1 %' || x.pct === '0 %';
-      const fare = lb.soner.some(x => fareSoner(x) && !under(x));
-      // «Trygg plass» (data-zone trygg, 1.12.2026) tas med når laget er i fare,
-      // som bakSone i kopiTekstLagboks.
-      return lb.soner.filter(x => !under(x) || (fare && (fareSoner(x) || x.key === 'trygg'))).map(x => `${x.label} ${x.pct}`).join(', ');
+      // Kopien viser det samme som boksen (1.12.2026): alle sonene i boksen.
+      return lb.soner.map(x => `${x.label} ${x.pct}`).join(', ');
     };
     for (const [url, liga, mappe, lag, qid, lag2, qid2] of [[base, 'Eliteserien', 'eliteserien', 'Bodø/Glimt', 'nextmatch', '', 'keyround'],
                                                          [obosUrl, 'OBOS', 'obos', 'Kongsvinger', 'howto', '', 'luck']]) {

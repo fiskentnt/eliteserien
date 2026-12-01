@@ -1325,6 +1325,7 @@ def main():
     # spørsmålssidene har rundt 150 tegn med plass, poeng, seire, uavgjort og
     # tap og hva plassen ga. Prøvd på begge ligaene som om sesongen var ferdig.
     import copy as _copy
+    import html as html_mod
     _korte_slutt = []
     for _liga in ("eliteserien", "obos"):
         _t = _copy.deepcopy(lag_sider.les(_liga)); _t["liga"]["ferdig"] = True
@@ -1372,6 +1373,23 @@ def main():
     _sv4 = lag_sider.sporsmal_svar(_t4, "hvem-rykker-ned", "nedrykk")
     check("spørsmålsside: et lag med 0 av N sies som «… rykker ikke ned i noen av de 100 000 simuleringene», ikke «under 1 %»",
           f"{_siste} rykker ikke ned i noen av de 100 000 simuleringene." in _sv4 and f"{_siste} under 1 %" not in _sv4, _sv4)
+    # Soner laget ikke kan nå (1.12.2026): lagsiden faller ikke tilbake på en
+    # umulig sone (tittel, svar, bilde), og historikken skriver «<1 %», ikke
+    # «0 %», for en sone som fortsatt er mulig (Tromsø, topp 4: 0 av N etter runde 28).
+    _d5 = {"soner": [{"key": "europa", "navn": "topp 4", "vist": "0 %", "andel": 0, "avgjort": -1},
+                     {"key": "kvalik", "navn": "kvalik", "vist": "0 %", "andel": 0, "avgjort": -1}], "aapnest": "europa"}
+    check("lagside: faller ikke tilbake på en sone laget ikke kan nå", lag_sider._lagets_soner(_d5) == [], lag_sider._lagets_soner(_d5))
+    _t6 = _copy.deepcopy(lag_sider.les("eliteserien")); _t6["liga"]["ferdig"] = False
+    _lag6 = next(iter(_t6["lag"]))
+    _t6["lag"][_lag6]["soner"] = [{"key": "europa", "navn": "topp 4", "vist": "<1 %", "andel": 0, "avgjort": 0}]
+    _t6["lag"][_lag6]["aapnest"] = "europa"
+    _h6 = [{"nr": n, "runde": n, "merke": str(n), "laget": "x", "lag": {_lag6: {"europa": a}}} for n, a in ((26, 0.06), (27, 0.02), (28, 0.0))]
+    _l6, _ = lag_sider._historikk_html("eliteserien", _t6, _lag6, _h6)
+    _h7 = _h6 + [{"nr": 29, "runde": 29, "merke": "29", "laget": "y", "lag": {_lag6: {"europa": 0.03}}}]
+    _, _f7 = lag_sider._historikk_html("eliteserien", _t6, _lag6, _h7)
+    _l6 = _l6 + html_mod.unescape(re.sub(r"<[^>]+>", " ", _f7))
+    check("lagside: historikken (tekst og figur) skriver «<1 %» for 0 av N i en sone som fortsatt er mulig, ikke «0 %»",
+          "<1\u00a0%" in html_mod.unescape(_l6) and "0\u00a0%" not in html_mod.unescape(_l6).replace("<1\u00a0%", ""), _l6)
     # Banneret (keymatch.json) har én skriver: lag_grunnlag.js, fra
     # grunnlagsfilen, i grunnlag.yml. To jobber som committer samme fil, kan
     # gi rebasekonflikt, og da kan en datajobb miste commiten sin.
