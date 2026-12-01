@@ -2012,6 +2012,94 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
   // som for en bruker. Også "Simuler runden", "Simuler tomme kamper",
   // avkryssingsboksen og rundetabellen. Kjøres med resten av suiten, eller alene:
   //   node tests/regression.js --bare fyllrunden
+  // LAGBOKSEN (1.12.2026): en sone laget ikke kan nå, vises ikke. «Trygg
+  // plass» står først når ingen sone foran kan nås og kvalik eller nedrykk er
+  // 1 % eller mer, og da summerer tallene til 100. Ellers står linja
+  // «Ingenting er i spill» som før. Alle lag i begge ligaene, i bildet.
+  //   node tests/regression.js --bare lagboks
+  const lagboks = async () => {
+    setGroup('Lagboksen: ingen soner laget ikke kan nå, «Trygg plass» for lag i bunnen');
+    for (const [sti, liga] of [['/eliteserien/', 'Eliteserien'], ['/obos/', 'OBOS']]) {
+      const pg = await open(1400, 900, base.replace('/eliteserien/', sti) + '#team=');
+      await settle(pg);
+      if (await pg.evaluate(() => !matches.some(isEmpty))) {
+        check(`${liga}: sesongen er ferdigspilt, lagboksen har ingen soner å vise (hoppet over)`, true, ''); await pg.close(); continue;
+      }
+      // Alt unntatt de tre siste rundene fylt (frø 1): da kan lag i bunnen ikke
+      // lenger nå topp 4/topp 6, og noen lag har ingenting i spill.
+      await pg.evaluate(async () => {
+        document.getElementById('autoFillToggle').checked = false;
+        const maxR = Math.max(...matches.map(m => m.round));
+        await simulateTypicalAsync(matches.filter(m => isEmpty(m) && m.round <= maxR - 3), 1);
+        render();
+      });
+      await pg.waitForFunction(() => lastMCFinal === true && lastMCScenarioKey === qaScenarioKey(), {timeout: 120000});
+      const lagene = await pg.evaluate(() => TEAMS.slice());
+      const feil = [], sett = {trygg: 0, ingenting: 0, umulig: 0, summer: 0, kopi: 0, klikk: 0};
+      for (const lag of lagene) {
+        await pg.select('#teamSelect', lag);
+        await pg.waitForFunction(lag => SELECTED_TEAM === lag && lastMCFinal && lastMCScenarioKey === qaScenarioKey() && document.querySelector('#odds .odds-row'), {timeout: 60000}, lag).catch(() => feil.push(`${lag}: lagboksen ble ikke tegnet`));
+        const r = await pg.evaluate(lag => {
+          const d = lastMC[lag], soner = lagboksSoner(d, lag);
+          const knapper = [...document.querySelectorAll('#odds .odds-jump')].map(b => ({tall: b.querySelector('strong').textContent, tekst: b.textContent.replace(b.querySelector('strong').textContent, '')}));
+          const flat = document.querySelector('#odds .odds-row.flat');
+          const umulige = ZONE_KEYS.filter(k => LEAGUE.zones[k] && LEAGUE.zones[k].boxLabel && soneStatus(lag, k) === -1);
+          const foran = ZONE_KEYS.some(k => LEAGUE.zones[k] && LEAGUE.zones[k].lo === 1 && soneStatus(lag, k) !== -1);
+          const bakP = ['kvalik', 'nedrykk'].filter(k => LEAGUE.zones[k]).map(k => sonesjanse(d, k));
+          const soneAttr = [...document.querySelectorAll('#odds .odds-jump')].map(b => b.dataset.zone);
+          const tryggMulig = matStatus(lag, 1, (LEAGUE.zones.kvalik || {}).boundary || 13) !== -1;
+          return {soner, knapper, flat: flat ? flat.textContent : null, umulige: umulige.map(k => LEAGUE.zones[k].boxLabel), foran, bakMaks: Math.max(...bakP), soneAttr, tryggMulig};
+        }, lag);
+        // Hver knapp har sin egen sone: tester og kode som slår opp
+        // .odds-jump[data-zone="kvalik"], skal treffe kvalik-tallet (reviewer 1.12.).
+        if (new Set(r.soneAttr).size !== r.soneAttr.length) feil.push(`${lag}: to knapper har samme data-zone (${r.soneAttr.join(', ')})`);
+        const etiketter = r.knapper.map(k => k.tekst);
+        if (r.umulige.some(e => etiketter.includes(e))) feil.push(`${lag}: viser en sone laget ikke kan nå (${r.umulige.join(', ')})`);
+        if (r.umulige.length) sett.umulig++;
+        const trygg = etiketter.includes('Trygg plass');
+        const skal = !r.foran && r.bakMaks >= 0.01 && r.tryggMulig;
+        if (trygg !== skal) feil.push(`${lag}: «Trygg plass» ${trygg ? 'vises' : 'mangler'} (foran ${r.foran}, kvalik/nedrykk ${r.bakMaks})`);
+        if (trygg) {
+          sett.trygg++;
+          if (etiketter[0] !== 'Trygg plass') feil.push(`${lag}: «Trygg plass» står ikke først`);
+          const hele = r.knapper.map(k => /^\d+ %$/.test(k.tall) ? +k.tall.slice(0, -2) : null);
+          if (hele.every(v => v != null)) {
+            sett.summer++;
+            if (hele.reduce((x, y) => x + y, 0) !== 100) feil.push(`${lag}: summen er ${hele.reduce((x, y) => x + y, 0)} (${r.knapper.map(k => k.tall).join(' + ')})`);
+          }
+          // «Kopier tekst» følger boksen, og klikk på Trygg plass åpner «Hvorfor» for kvalik.
+          const kk = await pg.evaluate(async lag => {
+            const kopi = await kopiTekstLagboks(lag);
+            const ekte = qaJumpToWhy; let sone = null;
+            qaJumpToWhy = z => { sone = z; };
+            try { [...document.querySelectorAll('#odds .odds-jump')].find(b => /Trygg plass/.test(b.textContent)).click(); } finally { qaJumpToWhy = ekte; }
+            const tall = document.querySelector('#odds .odds-jump strong').textContent;
+            return {kopi, sone, tall};
+          }, lag);
+          if (kk.kopi.includes(`Trygg plass ${kk.tall}`)) sett.kopi++; else feil.push(`${lag}: «Kopier tekst» uten «Trygg plass ${kk.tall}»: ${kk.kopi.split('\n').slice(0, 3).join(' / ')}`);
+          if (kk.sone === 'kvalik') sett.klikk++; else feil.push(`${lag}: klikk på Trygg plass åpnet sonen ${kk.sone}`);
+        }
+        if (r.flat) sett.ingenting++;
+        if (r.flat && trygg) feil.push(`${lag}: både «Ingenting er i spill» og «Trygg plass»`);
+      }
+      check(`${liga}: lagboksen viser ingen soner laget ikke kan nå, og «Trygg plass» bare i bunnen når kvalik eller nedrykk er i spill, med sum 100 (${sett.trygg} med Trygg plass, ${sett.ingenting} med «Ingenting er i spill», ${sett.umulig} med en umulig sone)`,
+        !feil.length && sett.trygg > 0 && sett.umulig > 0 && sett.summer > 0 && sett.kopi === sett.trygg && sett.klikk === sett.trygg, feil.slice(0, 4).join(' | '));
+      // Summen når Trygg plass ville blitt 0 % (reviewer 1.12.): 0,8 % trygg,
+      // 9,6 % kvalik og 89,6 % nedrykk. «0 %» betyr umulig, så Trygg plass står
+      // som «<1 %».
+      const sum0 = await pg.evaluate(() => {
+        // Et lag der både kvalik og nedrykk er mulige, så alle tre sonene gjelder.
+        const lag = TEAMS.find(t => lagboksSoner(lastMC[t], t).includes(LAGBOKS_TRYGG) && soneStatus(t, 'kvalik') !== -1 && soneStatus(t, 'nedrykk') !== -1);
+        if (!lag) return null;
+        const g = lagboksTryggGrense(), d = new Array(TEAMS.length).fill(0);
+        d[g - 1] = 0.008; d[g] = 0.096; d[g + 1] = 0.448; d[g + 2] = 0.448;
+        return {lag, tekster: lagboksTekster(lag, d, [LAGBOKS_TRYGG, 'kvalik', 'nedrykk'])};
+      });
+      check(`${liga}: Trygg plass 0,8 %, kvalik 9,6 % og nedrykk 89,6 % gir «<1 %», ikke «1 %» eller «0 %»`,
+        sum0 && sum0.tekster.trygg === '<1 %', JSON.stringify(sum0));
+      await pg.close();
+    }
+  };
   const fyllrunden = async () => {
     setGroup('Fyll ut runden: bare kampene i samme runde, også med flyttede kamper');
     for (const [sti, liga] of [['/obos/', 'OBOS'], ['/eliteserien/', 'Eliteserien']]) {
@@ -5095,6 +5183,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       else if (BARE === 'kanter') await overskriftKanter();
       else if (BARE === 'tidsrekkefolge') await tidsrekkefolge();
       else if (BARE === 'fyllrunden') await fyllrunden();
+      else if (BARE === 'lagboks') await lagboks();
       else if (BARE === 'rundeslutt') await rundeslutt();
       else if (BARE === 'tabellbilde') await tabellbilde();
       else if (BARE === 'nyedata') await nyedata();
@@ -5971,6 +6060,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
     await overskriftKanter();
     await tidsrekkefolge();
     await fyllrunden();
+    await lagboks();
     await rundeslutt();
     await tabellbilde();
     await nyedata();
@@ -6246,7 +6336,9 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       const fareSoner = x => x.key === 'kvalik' || x.key === 'nedrykk';
       const under = x => x.pct === '<1 %' || x.pct === '0 %';
       const fare = lb.soner.some(x => fareSoner(x) && !under(x));
-      return lb.soner.filter(x => !under(x) || (fare && fareSoner(x))).map(x => `${x.label} ${x.pct}`).join(', ');
+      // «Trygg plass» (data-zone trygg, 1.12.2026) tas med når laget er i fare,
+      // som bakSone i kopiTekstLagboks.
+      return lb.soner.filter(x => !under(x) || (fare && (fareSoner(x) || x.key === 'trygg'))).map(x => `${x.label} ${x.pct}`).join(', ');
     };
     for (const [url, liga, mappe, lag, qid, lag2, qid2] of [[base, 'Eliteserien', 'eliteserien', 'Bodø/Glimt', 'nextmatch', '', 'keyround'],
                                                          [obosUrl, 'OBOS', 'obos', 'Kongsvinger', 'howto', '', 'luck']]) {

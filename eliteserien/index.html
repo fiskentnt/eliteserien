@@ -4044,15 +4044,15 @@ function fillOdds(){
   // qaJumpToWhy()/qaZoneByKey().
   // Tallene i boksen: én per sone som er i spill. boxRange begrenser når
   // sonen vises (Champions League bare mellom 1 og 99 prosent).
-  const zoneVal = key => medStatus(sonesjanse(d, key), soneStatus(SELECTED_TEAM, key));
-  const zoneTxt = key => pctTxt(zoneVal(key), soneStatus(SELECTED_TEAM, key));
-  const shown = lagboksSoner(d);
+  const zoneVal = key => { const x = lagboksVerdi(SELECTED_TEAM, d, key); return medStatus(x.v, x.s); };
+  const zoneTxt = key => pctTxt(zoneVal(key), lagboksVerdi(SELECTED_TEAM, d, key).s);
+  const shown = lagboksSoner(d, SELECTED_TEAM), tekster = lagboksTekster(SELECTED_TEAM, d, shown);
   // Etter siste runde sier setningen om simuleringene ingenting (10.11.2026).
   const row = (shown.every(k=>zoneVal(k)<0.01))
     ? (!matches.some(isEmpty) ? ''
       : `<div class="odds-row flat" title="Sannsynlighet for sluttplassering, ut fra modellen">${ingentingISpill(SELECTED_TEAM, d)}</div>`)
     : `<div class="odds-row" title="Sannsynlighet for sluttplassering, ut fra modellen. Klikk et tall for å se hvorfor.">
-      ${shown.map(k=>`<button class="odds-jump${k==='nedrykk'?' n':''}" data-zone="${k}"><strong>${zoneTxt(k)}</strong>${LEAGUE.zones[k].boxLabel}</button>`).join('')}</div>`;
+      ${shown.map(k=>`<button class="odds-jump${k==='nedrykk'?' n':''}" data-zone="${k}"><strong>${tekster[k]}</strong>${lagboksEtikett(k)}</button>`).join('')}</div>`;
   // Fordelingsstripen over alle 16 plassene sier lite når Europa, kvalik og
   // nedrykk alle er fjerne — 12 nesten like små stolper mellom to knapt synlige.
   // Vis den bare når noe av det faktisk er i spill (over 5 %), ellers holder
@@ -4125,13 +4125,57 @@ let stripeVist = {lag:null, vist:false};
 // Sonene lagboksen viser for en fordeling. boxAlways: vises uansett verdi
 // (Topp 4, Kvalik, Nedrykk). De andre bare når de er i spill: Gull over 1
 // prosent, Champions League mellom 1 og 99. Brukes også av "Kopier tekst".
-function lagboksSoner(d){
-  return ZONE_KEYS.filter(k=>{
+//   SONER LAGET IKKE KAN NÅ (1.12.2026): en sone som er matematisk umulig for
+// laget (soneStatus -1), vises ikke; "0 % Topp 4" for Kristiansund sa
+// ingenting. Kan laget ikke nå noen sone foran (lo 1), og er kvalik eller
+// nedrykk 1 % eller mer, står "Trygg plass" (plass 1 til grensen, 13) først, så tallene
+// summerer til 100 %: Trygg plass + Kvalik + Nedrykk. Er trygg plass også
+// umulig, vises den ikke.
+const LAGBOKS_TRYGG = 'trygg';
+function lagboksTryggGrense(){ return (LEAGUE.zones.kvalik || LEAGUE.zones.nedrykk || {}).boundary || 13; }
+// Verdien og statusen for en sone i lagboksen, også "Trygg plass".
+function lagboksVerdi(team, d, k){
+  if(k===LAGBOKS_TRYGG){
+    const g = lagboksTryggGrense();
+    return {v: d.slice(0, g).reduce((x, y)=>x+y, 0), s: matStatus(team, 1, g)};
+  }
+  return {v: sonesjanse(d, k), s: soneStatus(team, k)};
+}
+const lagboksEtikett = k => k===LAGBOKS_TRYGG ? 'Trygg plass' : LEAGUE.zones[k].boxLabel;
+// Teksten for hvert tall i lagboksen. "Trygg plass" er resten opp til 100 når
+// de tre tallene er hele prosenter og resten avviker bare med avrundingen
+// (Aalesund: 1,6 % trygg, 10 % kvalik og 89 % nedrykk gir "1 %", ikke "2 %"),
+// så de tre summerer til 100 og kvalik og nedrykk er de samme som i tabellen.
+function lagboksTekster(team, d, soner){
+  const ut = {};
+  soner.forEach(k=>{ const x = lagboksVerdi(team, d, k); ut[k] = pctTxt(medStatus(x.v, x.s), x.s); });
+  if(soner.includes(LAGBOKS_TRYGG)){
+    const hel = t => /^\d+ %$/.test(t) ? +t.slice(0, -2) : null;
+    const andre = soner.filter(k=>k!==LAGBOKS_TRYGG).map(k=>hel(ut[k])), egen = hel(ut[LAGBOKS_TRYGG]);
+    if(egen!=null && andre.every(v=>v!=null)){
+      const rest = 100 - andre.reduce((x, y)=>x+y, 0);
+      if(rest>=1 && rest<=99 && Math.abs(rest-egen)<=1) ut[LAGBOKS_TRYGG] = `${rest} %`;
+      // Resten blir 0, men trygg plass er mulig: "0 %" betyr umulig, så den står
+      // som "<1 %" (0,8 % trygg, 10 % kvalik og 90 % nedrykk), ikke "1 %".
+      else if(rest===0 && egen===1) ut[LAGBOKS_TRYGG] = '<1 %';
+    }
+  }
+  return ut;
+}
+function lagboksSoner(d, team=SELECTED_TEAM){
+  const soner = ZONE_KEYS.filter(k=>{
     const z = LEAGUE.zones[k]; if(!z || !z.boxLabel) return false;
+    if(team && soneStatus(team, k)===-1) return false;
     if(z.boxAlways) return true;
     const v = sonesjanse(d, k), rng = z.boxRange || [0.01, 1.01];
     return v > rng[0] && v < rng[1];
   });
+  // Bare når kvalik eller nedrykk er i spill (1 % eller mer): ellers står
+  // linja «Ingenting er i spill» som før (Brann: ikke «100 % Trygg plass»).
+  const bak = soner.some(k=>LEAGUE.zones[k].boundary!=null && sonesjanse(d, k)>=0.01);
+  const foran = ZONE_KEYS.some(k=>LEAGUE.zones[k] && LEAGUE.zones[k].lo===1 && team && soneStatus(team, k)!==-1);
+  if(team && bak && !foran && lagboksVerdi(team, d, LAGBOKS_TRYGG).s!==-1) soner.unshift(LAGBOKS_TRYGG);
+  return soner;
 }
 // Setningen når ingen av sonene er i spill (alle under 1 %).
 function ingentingISpill(team, d){
@@ -8478,7 +8522,10 @@ document.getElementById('verdict').addEventListener('click', async e=>{
   if(kopiBtn){ const t = await kopiTekstLagboks(SELECTED_TEAM); if(t) kopier(kopiBtn, t, 'Kopiert'); return; }
   if(e.target.closest('.lastmatch')){ qaJumpToSection(); runQaQuestion('lastmatch'); return; }
   const btn = e.target.closest('.odds-jump'); if(!btn) return;
-  qaJumpToWhy(btn.dataset.zone);
+  // "Trygg plass" har sin egen data-zone (så .odds-jump[data-zone="kvalik"]
+  // treffer kvalik-tallet), men åpner "Hvorfor" for kvalik: den sonen handler
+  // om å unngå både kvalik og nedrykk (1.12.2026).
+  qaJumpToWhy(btn.dataset.zone===LAGBOKS_TRYGG ? 'kvalik' : btn.dataset.zone);
 });
 
 // ---- Knappene: to uavhengige, rent datadrevne tilstander (ikke "hvilken
@@ -9018,10 +9065,11 @@ async function kopiTekstLagboks(team){
     const z = qaTargetZone(team), key = z && forrigeLinjeKey(team, qaScenarioKey(), z.key);
     while(key && forrigeLinjeVenter===key && Date.now()-t0 < 20000) await new Promise(r=>setTimeout(r, 100));
   }
-  const soner = lagboksSoner(d);
-  const fare = soner.some(k=>LEAGUE.zones[k].boundary!=null && sonesjanse(d, k)>=0.005);
-  const med = soner.filter(k=>sonesjanse(d, k)>=0.005 || (fare && LEAGUE.zones[k].boundary!=null));
-  const sjanser = med.length ? med.map(k=>`${LEAGUE.zones[k].boxLabel} ${pctTxt(sonesjanse(d, k), soneStatus(team, k))}`).join(', ')
+  const soner = lagboksSoner(d, team), bakSone = k => k===LAGBOKS_TRYGG || LEAGUE.zones[k].boundary!=null;
+  const fare = soner.some(k=>k!==LAGBOKS_TRYGG && LEAGUE.zones[k].boundary!=null && sonesjanse(d, k)>=0.005);
+  const med = soner.filter(k=>lagboksVerdi(team, d, k).v>=0.005 || (fare && bakSone(k)));
+  const tekster = lagboksTekster(team, d, med);
+  const sjanser = med.length ? med.map(k=>`${lagboksEtikett(k)} ${tekster[k]}`).join(', ')
     : !matches.some(isEmpty) ? null : ingentingISpill(team, d);
   const lm = qaLastMatchLine(team, lastMatchEntry(team));
   const tekst = html => { const el = document.createElement('div'); el.innerHTML = html; return el.textContent.trim(); };
