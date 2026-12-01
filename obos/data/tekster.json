@@ -1,7 +1,7 @@
 {
  "versjon": 1,
  "side": "obos",
- "laget": "2026-12-01T21:30:03Z",
+ "laget": "2026-12-01T23:51:45Z",
  "sesonger": 100000,
  "note": "Hentet av scripts/lag_grunnlag.js fra siden selv med grunnlagsfilen i bruk. scripts/lag_sider.py lager de statiske sidene fra denne filen.",
  "liga": {
@@ -621,7 +621,7 @@
   "kort": {
    "gull": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8v5a4 4 0 0 1-8 0V4Z\"></path><path d=\"M8 6H5a2 2 0 0 0 2 4M16 6h3a2 2 0 0 1-2 4M12 13v4M8.5 20h7M10 17h4\"></path></svg><span class=\"card-title\">Direkte opprykk</span><a class=\"card-link\" data-side=\"gull\" href=\"/obos/hvem-rykker-opp/\">Se alle →</a></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Haugesund</span><b class=\"card-pct\">100 %</b></li><li><span class=\"card-team\">Strømsgodset</span><b class=\"card-pct\">100 %</b></li></ul>",
    "europa": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"m12 8 3.6 2.6-1.4 4.2H9.8l-1.4-4.2L12 8ZM12 3.5V8M20 10.2l-4.4.4M17 18.4l-2.8-3.6M7 18.4l2.8-3.6M4 10.2l4.4.4\"></path></svg><span class=\"card-title\">Topp 6</span><button type=\"button\" class=\"card-link\" data-sort=\"europa\">Se alle →</button></div>\n        <ul class=\"card-list\"><li class=\"empty\">Ingen kamp om plassene</li></ul>",
-   "ned": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5v8M8.5 12.5 12 16l3.5-3.5\"></path></svg><span class=\"card-title\">Nedrykk</span><a class=\"card-link\" data-side=\"ned\" href=\"/obos/hvem-rykker-ned/\">Se alle →</a></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Raufoss</span><b class=\"card-pct\">100 %</b></li><li><span class=\"card-team\">Åsane</span><b class=\"card-pct\">100 %</b></li><li><span class=\"card-team\">Bryne</span><b class=\"card-pct\">0 %</b></li></ul>",
+   "ned": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5v8M8.5 12.5 12 16l3.5-3.5\"></path></svg><span class=\"card-title\">Nedrykk</span><a class=\"card-link\" data-side=\"ned\" href=\"/obos/hvem-rykker-ned/\">Se alle →</a></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Raufoss</span><b class=\"card-pct\">100 %</b></li><li><span class=\"card-team\">Åsane</span><b class=\"card-pct\">100 %</b></li></ul>",
    "form": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3.5 16.5 5.5-5.5 3.5 3.5 7.5-8\"></path><path d=\"M15.5 6.5h5v5\"></path></svg><span class=\"card-title\">Styrke</span><button type=\"button\" class=\"card-link\" data-sort=\"form\">Se alle →</button></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Strømsgodset</span><b class=\"card-pct\">7,1</b></li><li><span class=\"card-team\">Haugesund</span><b class=\"card-pct\">6,7</b></li><li><span class=\"card-team\">Stabæk</span><b class=\"card-pct\">6,3</b></li></ul>"
   }
  },
@@ -697,7 +697,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Bryne?",
-     "svar": "Seieren 3-1 mot Kongsvinger økte Brynes sjanse for topp 6 med 23 prosentpoeng, til 100 %. Før kampen var den 77 %.\n\nFør kampen ga siden Bryne 43 % sjanse til å vinne kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Seieren 3-1 mot Kongsvinger økte Brynes sjanse for topp 6 med 23 prosentpoeng, til 100 %: nå er topp 6 sikret. Før kampen var den 77 %.\n\nFør kampen ga siden Bryne 43 % sjanse til å vinne kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -777,7 +777,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Egersund?",
-     "svar": "Seieren 2-0 mot Raufoss endret lite på Egersunds kvalikfare. Den er 0 %, det samme som før kampen.\n\nFør kampen ga siden Egersund 60 % sjanse til å vinne kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Seieren 2-0 mot Raufoss endret ingenting: Egersund kunne ikke havne på kvalikplass før kampen heller.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -857,7 +857,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Haugesund?",
-     "svar": "Tapet 2-3 mot Odd endret lite på Haugesunds opprykkssjanse. Den er 100 %, det samme som før kampen.\n\nFør kampen ga siden Haugesund 19 % sjanse for tap.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Tapet 2-3 mot Odd endret ingenting: Haugesund hadde alt sikret direkte opprykk før kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -937,7 +937,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Hødd?",
-     "svar": "Uavgjort 0-0 mot Sogndal endret lite på Hødds kvalikfare. Den er 0 %, det samme som før kampen.\n\nFør kampen ga siden Hødd 19 % sjanse for uavgjort.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Uavgjort 0-0 mot Sogndal endret ingenting: Hødd kunne ikke havne på kvalikplass før kampen heller.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1017,7 +1017,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Kongsvinger?",
-     "svar": "Tapet 1-3 mot Bryne endret lite på Kongsvingers sjanse for topp 6. Den er 100 %, det samme som før kampen.\n\nFør kampen ga siden Kongsvinger 43 % sjanse for tap.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Tapet 1-3 mot Bryne endret ingenting: Kongsvinger hadde alt sikret topp 6 før kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1097,7 +1097,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Lyn?",
-     "svar": "Tapet 0-2 mot Strømmen endret lite på Lyns kvalikfare. Den er 0 %, det samme som før kampen.\n\nFør kampen ga siden Lyn 42 % sjanse for tap.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Tapet 0-2 mot Strømmen endret ingenting: Lyn kunne ikke havne på kvalikplass før kampen heller.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1177,7 +1177,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Moss?",
-     "svar": "Seieren 3-1 mot Ranheim senket Moss' kvalikfare med 79 prosentpoeng, til 0 %. Før kampen var den 79 %.\n\nFør kampen ga siden Moss 38 % sjanse til å vinne kampen. Med uavgjort ville kvalikfaren vært >99 %, med tap >99 %.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Seieren 3-1 mot Ranheim senket Moss' kvalikfare med 79 prosentpoeng: før kampen var den 79 %, og nå kan Moss ikke lenger havne på kvalikplass.\n\nFør kampen ga siden Moss 38 % sjanse til å vinne kampen. Med uavgjort ville kvalikfaren vært >99 %, med tap >99 %.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1257,7 +1257,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Odd?",
-     "svar": "Seieren 3-2 mot Haugesund endret lite på Odds sjanse for topp 6. Den er 100 %, det samme som før kampen.\n\nFør kampen ga siden Odd 19 % sjanse til å vinne kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Seieren 3-2 mot Haugesund endret ingenting: Odd hadde alt sikret topp 6 før kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1337,7 +1337,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Ranheim?",
-     "svar": "Tapet 1-3 mot Moss endret lite på Ranheims kvalikfare. Den er 0 %, det samme som før kampen.\n\nFør kampen ga siden Ranheim 38 % sjanse for tap.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Tapet 1-3 mot Moss endret ingenting: Ranheim kunne ikke havne på kvalikplass før kampen heller.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1417,7 +1417,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Raufoss?",
-     "svar": "Tapet 0-2 mot Egersund endret lite på Raufoss' nedrykksfare. Den er 100 %, det samme som før kampen.\n\nFør kampen ga siden Raufoss 60 % sjanse for tap.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Tapet 0-2 mot Egersund endret ingenting: Raufoss var alt rykket ned før kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1497,7 +1497,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Sandnes Ulf?",
-     "svar": "Seieren 3-1 mot Åsane senket Sandnes Ulfs kvalikfare med 11 prosentpoeng, til 0 %. Før kampen var den 11 %.\n\nFør kampen ga siden Sandnes Ulf 68 % sjanse til å vinne kampen. Med uavgjort ville kvalikfaren vært >99 %, med tap >99 %.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Seieren 3-1 mot Åsane senket Sandnes Ulfs kvalikfare med 11 prosentpoeng: før kampen var den 11 %, og nå kan Sandnes Ulf ikke lenger havne på kvalikplass.\n\nFør kampen ga siden Sandnes Ulf 68 % sjanse til å vinne kampen. Med uavgjort ville kvalikfaren vært >99 %, med tap >99 %.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1577,7 +1577,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Sogndal?",
-     "svar": "Uavgjort 0-0 mot Hødd økte Sogndals kvalikfare med 89 prosentpoeng, til 100 %. Før kampen var den 11 %.\n\nFør kampen ga siden Sogndal 19 % sjanse for uavgjort. Med seier ville kvalikfaren vært <1 %.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Uavgjort 0-0 mot Hødd økte Sogndals kvalikfare med 89 prosentpoeng, til 100 %: nå er Sogndal sikker på kvalikplass. Før kampen var den 11 %.\n\nFør kampen ga siden Sogndal 19 % sjanse for uavgjort. Med seier ville kvalikfaren vært <1 %.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1657,7 +1657,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Stabæk?",
-     "svar": "Tapet 2-3 mot Strømsgodset endret lite på Stabæks sjanse for topp 6. Den er 100 %, det samme som før kampen.\n\nFør kampen ga siden Stabæk 38 % sjanse for tap.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Tapet 2-3 mot Strømsgodset endret ingenting: Stabæk hadde alt sikret topp 6 før kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1737,7 +1737,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Strømmen?",
-     "svar": "Seieren 2-0 mot Lyn endret lite på Strømmens kvalikfare. Den er 0 %, det samme som før kampen.\n\nFør kampen ga siden Strømmen 42 % sjanse til å vinne kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Seieren 2-0 mot Lyn endret ingenting: Strømmen kunne ikke havne på kvalikplass før kampen heller.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1817,7 +1817,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Strømsgodset?",
-     "svar": "Seieren 3-2 mot Stabæk endret lite på Strømsgodsets opprykkssjanse. Den er 100 %, det samme som før kampen.\n\nFør kampen ga siden Strømsgodset 38 % sjanse til å vinne kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Seieren 3-2 mot Stabæk endret ingenting: Strømsgodset hadde alt sikret direkte opprykk før kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
@@ -1897,7 +1897,7 @@
     {
      "id": "lastmatch",
      "sporsmal": "Hva betydde forrige kamp for Åsane?",
-     "svar": "Tapet 1-3 mot Sandnes Ulf endret lite på Åsanes nedrykksfare. Den er 100 %, det samme som før kampen.\n\nFør kampen ga siden Åsane 68 % sjanse for tap.\n\nHva de andre resultatene ville gitt, er et anslag."
+     "svar": "Tapet 1-3 mot Sandnes Ulf endret ingenting: Åsane var alt rykket ned før kampen.\n\nHva de andre resultatene ville gitt, er et anslag."
     },
     {
      "id": "teamluck",
