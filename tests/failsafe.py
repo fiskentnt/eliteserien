@@ -961,8 +961,11 @@ def main():
             if innhold["art"] == "lag":
                 r_ = next(r for r in tk["tabell"]["rader"] if r["lag"] == innhold["navn"])
                 prosa = lambda v: {">99 %": "over 99 %", "<1 %": "under 1 %"}.get(v, v)
+                # 0 av N (23.11.2026): siden sier at det ikke skjedde i noen
+                # simulering, ikke «under 1 %»; bildet viser tallet som tabellen.
+                ingen_ = lambda z: _html.escape(lag_sider._ingen_sim_setning(tk, innhold["navn"], z["sone"]), quote=False) in side_t
                 tall_ok = innhold["tall_venstre"] == [[f"{r_['plass']}.", "plass"], [str(r_["poeng"]), "poeng"]] and all(
-                    z["sone"] == "plass" or lag_sider._nb(prosa(z["tall"])) in side_t for z in innhold["tall"])
+                    z["sone"] == "plass" or lag_sider._nb(prosa(z["tall"])) in side_t or ingen_(z) for z in innhold["tall"])
             else:
                 tall_ok = f'<p class="svar">{lag_sider._nb(_html.escape(innhold["svar"]))}</p>' in side_t
             if not (data.startswith(b"\x89PNG") and mal and len(data) < 25 * 1024 and lag_sider.les_bilde(fil) == lag_sider.bilde_tekst(innhold)
@@ -1318,6 +1321,57 @@ def main():
     check("søk: meta description er høyst 155 tegn på forsiden, ligasidene, lag-, spørsmåls- og modellsjekk-sidene, og et for langt svar kortes til første setning (ikke ved «3. plass»)",
           not _lange and all(len(x) <= 155 for x in _korte) and _korte[1] == _plass
           and lag_sider.kort_beskrivelse("Kort svar.") == "Kort svar.", _lange[:5] + _korte)
+    # Etter sesongslutt (23.11.2026, Bing: for korte på OBOS-sidene): lag- og
+    # spørsmålssidene har rundt 150 tegn med plass, poeng, seire, uavgjort og
+    # tap og hva plassen ga. Prøvd på begge ligaene som om sesongen var ferdig.
+    import copy as _copy
+    _korte_slutt = []
+    for _liga in ("eliteserien", "obos"):
+        _t = _copy.deepcopy(lag_sider.les(_liga)); _t["liga"]["ferdig"] = True
+        _b = [(lag, lag_sider.lag_beskrivelse(_t, lag)) for lag in _t["lag"]]
+        _b += [(sti, lag_sider.sporsmal_beskrivelse(_t, sti, sone)) for sti, sone in lag_sider.SPORSMAL.get(_liga, [])]
+        for _hva, _d in _b:
+            _r = next((r for r in _t["tabell"]["rader"] if r["lag"] == _hva), None)
+            _ok = 120 <= len(_d) <= lag_sider.BESKRIVELSE_MAKS and (
+                _r is None or (f"{_r['plass']}. plass" in _d and f"{_r['poeng']} poeng" in _d and f"{_r['t']} tap" in _d))
+            if not _ok:
+                _korte_slutt.append(f"{_liga} {_hva} ({len(_d)}): {_d}")
+    check("søk: etter sesongslutt har lag- og spørsmålssidene 120 til 155 tegn i meta description, med plass, poeng og tap",
+          not _korte_slutt, _korte_slutt[:4])
+    # 0 av N (23.11.2026): som svarene i kalkulatoren, ikke «under 1 %».
+    _t0 = _copy.deepcopy(lag_sider.les("eliteserien")); _t0["liga"]["ferdig"] = False
+    _lag0 = next(iter(_t0["lag"])); _d0 = _t0["lag"][_lag0]
+    _d0["aapnest"] = "kvalik"
+    for _s in _d0["soner"]:
+        _s.update({"avgjort": 0, "andel": 0, "vist": "<1 %"} if _s["key"] == "kvalik" else {"avgjort": 1 if _s["key"] == "nedrykk" else -1})
+    _sv0 = lag_sider.lag_svar(_t0, _lag0)
+    check("lagside: en sone med 0 av N sesonger sies som «… i noen av de 100 000 simuleringene», ikke «under 1 %»",
+          "under 1 %" not in _sv0 and _sv0.endswith(f"{_lag0} havner ikke på kvalikplass i noen av de 100 000 simuleringene."), _sv0)
+    # Reviewer 1.12.2026: lange lagnavn i «Hvem rykker opp» ga over 155 tegn og
+    # en beskrivelse kuttet med «…» midt i setningen; likt på poeng og
+    # målforskjell ga «på målforskjell»; 0 av N på spørsmålssiden hadde ingen test.
+    _t1 = _copy.deepcopy(lag_sider.les("obos")); _t1["liga"]["ferdig"] = True
+    _navn1 = {r["lag"]: n for r, n in zip(_t1["tabell"]["rader"], ["Lillestrøm", "Kristiansund", "Strømsgodset", "Sandnes Ulf", "Mjøndalen", "Sogndal"])}
+    for _r in _t1["tabell"]["rader"]: _r["lag"] = _navn1.get(_r["lag"], _r["lag"])
+    for _sp in _t1["sporsmal"].values():
+        for _x in _sp["lag"]: _x["lag"] = _navn1.get(_x["lag"], _x["lag"])
+    _d1 = lag_sider.sporsmal_beskrivelse(_t1, "hvem-rykker-opp", "gull")
+    check("søk: «Hvem rykker opp» med lange lagnavn er hele setninger innenfor 155 tegn",
+          len(_d1) <= lag_sider.BESKRIVELSE_MAKS and _d1.endswith("opprykkskvalifiseringen.") and "…" not in _d1, _d1)
+    _t2 = _copy.deepcopy(lag_sider.les("eliteserien")); _t2["liga"]["ferdig"] = True
+    _a, _b = _t2["tabell"]["rader"][0], _t2["tabell"]["rader"][1]
+    _b.update({"poeng": _a["poeng"], "diff": _a["diff"], "maal_for": _a["maal_for"] - 3})
+    _d2 = lag_sider.sporsmal_beskrivelse(_t2, "hvem-vinner", "gull")
+    _b["maal_for"] = _a["maal_for"]
+    _d3 = lag_sider.sporsmal_beskrivelse(_t2, "hvem-vinner", "gull")
+    check("søk: «Hvem vinner» ved likt på poeng sier det som skilte (målforskjell, scorede mål, innbyrdes oppgjør)",
+          f"på flere scorede mål foran {_b['lag']}" in _d2 and f"på innbyrdes oppgjør foran {_b['lag']}" in _d3, [_d2, _d3])
+    _t4 = _copy.deepcopy(lag_sider.les("eliteserien")); _t4["liga"]["ferdig"] = False
+    _sp4 = _t4["sporsmal"]["nedrykk"]; _rad4 = {r["lag"]: r for r in _t4["tabell"]["rader"]}
+    _siste = _sp4["lag"][-1]["lag"]; _rad4[_siste]["sjanser"]["ned"].update({"andel": 0, "avgjort": 0, "vist": "<1 %"})
+    _sv4 = lag_sider.sporsmal_svar(_t4, "hvem-rykker-ned", "nedrykk")
+    check("spørsmålsside: et lag med 0 av N sies som «… rykker ikke ned i noen av de 100 000 simuleringene», ikke «under 1 %»",
+          f"{_siste} rykker ikke ned i noen av de 100 000 simuleringene." in _sv4 and f"{_siste} under 1 %" not in _sv4, _sv4)
     # Banneret (keymatch.json) har én skriver: lag_grunnlag.js, fra
     # grunnlagsfilen, i grunnlag.yml. To jobber som committer samme fil, kan
     # gi rebasekonflikt, og da kan en datajobb miste commiten sin.

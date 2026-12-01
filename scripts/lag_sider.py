@@ -221,14 +221,69 @@ def sporsmal_svar(t, sti, sone):
     deler = []
     if sikre:
         deler.append(f"{liste(sikre)} {sikret_txt[1] if ferdig else sikret_txt[0]}.")
+    ingen = [r for r in aapne if _ingen_sim(r["sjanser"][kol])]   # 0 av N (23.11.2026)
+    aapne = [r for r in aapne if r not in ingen]
     if aapne and not ferdig:
         v = lambda r: _prosa(r["sjanser"][kol]["vist"])
         deler.append(_rekke(f"{aapne[0]['lag']} har {v(aapne[0])} {mal}", [f"{r['lag']} {v(r)}" for r in aapne[1:]]) + ".")
         if aapne[0]["sjanser"][kol]["vist"].startswith(">"):
             deler.append("Det er så godt som avgjort.")
+    if ingen and not ferdig:
+        deler += [_ingen_sim_setning(t, r["lag"], kol) for r in ingen]
     if not deler:
         deler.append(f"Ingen lag har en reell sjanse lenger.")
     return " ".join(deler)
+
+
+def _skilte(r1, r2):
+    """Hva som skilte to lag med like mange poeng, i sidens rekkefølge: målforskjell,
+    scorede mål, ellers innbyrdes oppgjør."""
+    if r1["diff"] != r2["diff"]:
+        return "på målforskjell"
+    if r1["maal_for"] != r2["maal_for"]:
+        return "på flere scorede mål"
+    return "på innbyrdes oppgjør"
+
+
+def sporsmal_beskrivelse(t, sti, sone):
+    """meta description for spørsmålssiden. Etter sesongslutt (23.11.2026)
+    lagene med poeng, og hvem som fikk plassene rett etter (opprykk:
+    opprykkskvalifiseringen; nedrykk: kvalik), innenfor 155 tegn."""
+    svar = sporsmal_svar(t, sti, sone)
+    if not t["liga"]["ferdig"]:
+        return kort_beskrivelse(svar)
+    liga, aar = t["liga"]["navn"], t["liga"]["sesong"]
+    rader = t["tabell"]["rader"]
+    baand = t.get("regler", {}).get("baand", [])
+    i_baand = lambda navn: next(([r for r in rader if b["lo"] <= r["plass"] <= b["hi"]] for b in baand if b["tekst"].startswith(navn)), [])
+    poeng = lambda rs: _rekke(f"{rs[0]['lag']} ({rs[0]['poeng']} poeng)", [f"{r['lag']} ({r['poeng']})" for r in rs[1:]])
+    if sti == "hvem-vinner":
+        r1, r2 = rader[0], rader[1]
+        forsk = r1["poeng"] - r2["poeng"]
+        tekst = (f"{r1['lag']} vant {liga} {aar} med {r1['poeng']} poeng etter {_rekord(r1)}, "
+                 + (f"{_vunnet(forsk, 'poeng', 'poeng')} foran {r2['lag']}." if forsk else f"{_skilte(r1, r2)} foran {r2['lag']}."))
+        ga = _plassen_ga(t, r1["lag"], r1)
+        if len(tekst) + 1 + len(ga) <= BESKRIVELSE_MAKS:
+            tekst += " " + ga
+    elif sti == "hvem-rykker-opp":
+        opp, kval = i_baand("Direkte opprykk"), i_baand("Opprykkskvalifisering")
+        tekst = f"{poeng(opp)} rykket direkte opp fra {liga} {aar}." if opp else svar
+        if kval:
+            # Lagene ved navn når det er plass, ellers plassene (lange navn kunne
+            # gi over 155 tegn og en beskrivelse kuttet midt i setningen).
+            for setn in (f" {liste([r['lag'] for r in kval])} gikk til opprykkskvalifiseringen.",
+                         f" Lagene på {kval[0]['plass']}. til {kval[-1]['plass']}. plass gikk til opprykkskvalifiseringen."):
+                if len(tekst + setn) <= BESKRIVELSE_MAKS:
+                    tekst += setn
+                    break
+    else:
+        ned = sorted(i_baand("Nedrykk"), key=lambda r: r["plass"], reverse=True)
+        kv = i_baand("Kvalik")
+        tekst = f"{poeng(ned)} rykket ned fra {liga} {aar}." if ned else svar
+        if kv:
+            tekst += f" {liste([r['lag'] for r in kv])} endte på {kv[0]['plass']}. plass med {kv[0]['poeng']} poeng og gikk til kvalik"
+            tekst += " for å beholde plassen." if len(tekst) + 23 <= BESKRIVELSE_MAKS else "."
+    return tekst if len(tekst) <= BESKRIVELSE_MAKS else kort_beskrivelse(tekst)
 
 
 def _kamper_html(tekst):
@@ -446,7 +501,7 @@ def sporsmal_side(liga, sti, sone, t):
     if forst:
         knapper += f' <a class="knapp lys" href="/{liga}/#team={quote(forst, safe="")}">Følg {html.escape(forst)}</a>'
     andre = " · ".join(f'<a href="/{liga}/{s2}/">{html.escape(sporsmal_tittel(t, s2))}</a>' for s2, _ in SPORSMAL.get(liga, []) if s2 != sti)
-    beskrivelse = html.escape(kort_beskrivelse(svar), quote=True)
+    beskrivelse = html.escape(sporsmal_beskrivelse(t, sti, sone), quote=True)
     return f"""<!DOCTYPE html>
 <html lang="nb">
 <head>
@@ -554,6 +609,53 @@ def lag_tittel(t, lag):
     return f"{lag} {aar}: sjanse for {liste([s['navn'] for s in soner])}" if soner else f"{lag} {aar}: tabellen og sjansene"
 
 
+# ---- 0 av N simuleringer (23.11.2026) ----
+# Som svarene i kalkulatoren (qaIngenSim): skjedde noe i 0 av de simulerte
+# sesongene uten å være matematisk avgjort, sies det, ikke «under 1 %».
+# andel i tekster.json er avrundet til seks desimaler, så 0 er 0 av N.
+def _ingen_sim(sone_eller_sjanse):
+    return sone_eller_sjanse["avgjort"] == 0 and sone_eller_sjanse["andel"] == 0
+
+
+def _tall_med_mellomrom(n):
+    return f"{n:,}".replace(",", " ")
+
+
+def _ingen_sim_setning(t, lag, key):
+    """«Brann havner ikke på kvalikplass i noen av de 100 000 simuleringene.»"""
+    obos = t.get("_liga") == "obos" or t["liga"]["navn"].startswith("OBOS")
+    label = (t.get("regler", {}).get("soner", {}).get(key) or {}).get("label", key)
+    hva = {"kvalik": "havner ikke på kvalikplass", "nedrykk": "rykker ikke ned", "ned": "rykker ikke ned",
+           "gull": "rykker ikke direkte opp" if obos else "vinner ikke serien",
+           "cl": "tar ikke Champions League-plass"}.get(key, f"ender ikke i {label}")
+    return f"{lag} {hva} i noen av de {_tall_med_mellomrom(t.get('sesonger') or 100000)} simuleringene."
+
+
+def _vunnet(n, en, flere):
+    return f"{n} {en if n == 1 else flere}"
+
+
+def _rekord(r):
+    """«20 seire, 6 uavgjort og 4 tap»"""
+    return f"{_vunnet(r['v'], 'seier', 'seire')}, {r['u']} uavgjort og {r['t']} tap"
+
+
+def _plassen_ga(t, lag, r):
+    """Hva sluttplassen betyr, fra båndene på siden (regler.baand)."""
+    liga, aar = t["liga"]["navn"], t["liga"]["sesong"]
+    for b in t.get("regler", {}).get("baand", []):
+        if b["lo"] <= r["plass"] <= b["hi"]:
+            navn = b["tekst"].split(" (")[0]
+            return {"Direkte opprykk": "Det ga direkte opprykk til Eliteserien.",
+                    "Opprykkskvalifisering": "Det ga plass i opprykkskvalifiseringen.",
+                    "Kvalik": f"Det ga kvalik for å beholde plassen i {liga}.",
+                    "Nedrykk": f"{lag} rykket ned til {'2. divisjon' if liga.startswith('OBOS') else 'OBOS-ligaen'}.",
+                    "Champions League-kvalifisering": "Det ga plass i Champions League-kvalifiseringen.",
+                    "Conference League-kvalifisering": "Det ga plass i Conference League-kvalifiseringen."}.get(
+                        navn, f"Det ga {navn[:1].lower() + navn[1:]}.")
+    return f"{lag} spiller i {liga} også i {aar + 1}."
+
+
 def lag_svar(t, lag):
     """Første setning(er): plassen, poengene og sjansen i sonene i tittelen."""
     r, liga = _rad(t, lag), f'{t["liga"]["navn"]} {t["liga"]["sesong"]}'
@@ -561,10 +663,27 @@ def lag_svar(t, lag):
         return f"{lag} endte på {r['plass']}. plass i {liga} med {r['poeng']} poeng."
     deler = [f"{lag} ligger på {r['plass']}. plass i {liga} med {r['poeng']} poeng etter {r['kamper']} kamper."]
     soner = _lagets_soner(t["lag"][lag])
-    if soner:
-        deler.append(_rekke(f"Sjansen for {soner[0]['navn']} er {_prosa(soner[0]['vist'])}",
-                            [f"for {s['navn']} {_prosa(s['vist'])}" for s in soner[1:]]) + ".")
+    vanlige = [s for s in soner if not _ingen_sim(s)]
+    if vanlige:
+        deler.append(_rekke(f"Sjansen for {vanlige[0]['navn']} er {_prosa(vanlige[0]['vist'])}",
+                            [f"for {s['navn']} {_prosa(s['vist'])}" for s in vanlige[1:]]) + ".")
+    deler += [_ingen_sim_setning(t, lag, s["key"]) for s in soner if _ingen_sim(s)]
     return " ".join(deler)
+
+
+def lag_beskrivelse(t, lag):
+    """meta description for lagsiden. Etter sesongslutt (23.11.2026: Bing,
+    for korte på OBOS-sidene) plassen, poengene, seire, uavgjort og tap, og
+    hva plassen ga; målene med når det er plass innenfor 155 tegn."""
+    if not t["liga"]["ferdig"]:
+        return kort_beskrivelse(lag_svar(t, lag))
+    r, liga = _rad(t, lag), f'{t["liga"]["navn"]} {t["liga"]["sesong"]}'
+    start = f"{lag} endte på {r['plass']}. plass i {liga} med {r['poeng']} poeng etter {_rekord(r)}"
+    slutt = " " + _plassen_ga(t, lag, r)
+    for midt in (f" (mål {r['maal_for']}-{r['maal_mot']}).", "."):
+        if len(start + midt + slutt) <= BESKRIVELSE_MAKS:
+            return start + midt + slutt
+    return kort_beskrivelse(start + "." + slutt)
 
 
 def _avsnitt(tekst):
@@ -855,7 +974,7 @@ def lag_side(liga, lag, t):
     utsnitt = _lag_utsnitt_html(t, lag)
     om = (f"Sjansene for {liste([sone_navn(t, k['key']) for k in t['tabell']['kolonner']])} er de samme som i tabellen på "
           "ligasiden." + (" «–» betyr at det ikke lenger er mulig." if "<td>–</td>" in utsnitt else ""))
-    beskrivelse = html.escape(kort_beskrivelse(svar), quote=True)
+    beskrivelse = html.escape(lag_beskrivelse(t, lag), quote=True)
     return f"""<!DOCTYPE html>
 <html lang="nb">
 <head>
