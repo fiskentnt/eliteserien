@@ -2108,6 +2108,28 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       check(`${liga}: slått på etterpå: rundene ${I.R} og ${I.neste} fylles, ingen andre`,
         ids(s) === [...I.idR.split(' '), ...I.idNeste.split(' ')].sort().join(' '), `runder ${runder(s)}, ${s.length} kamper`);
 
+      // 6b. "<lag> vinner/taper resten" (23.11.2026): med boksen av fylles
+      // bare lagets egne kamper, og sjansene regnes over simuleringene. Med
+      // boksen på fylles de andre kampene som før.
+      for (const [paa, knapp] of [[false, 'followLose'], [false, 'followWin'], [true, 'followLose']]) {
+        await tom(paa);
+        const lag = await pg.evaluate(() => TEAMS.find(t => matches.some(m => m.hg == null && (m.home === t || m.away === t))));
+        await pg.select('#teamSelect', lag); await rolig();
+        await klikk(pg, `#${knapp}`); await rolig();
+        const r = await pg.evaluate(lag => {
+          const egen = m => m.home === lag || m.away === lag, f = m => m.hg != null && m.ag != null;
+          return {egne: matches.filter(egen).length, egneFylt: matches.filter(m => egen(m) && f(m)).length,
+            andre: matches.filter(m => !egen(m)).length, andreFylt: matches.filter(m => !egen(m) && f(m)).length,
+            linje: document.getElementById('scenarioLine').textContent, tittel: document.querySelector('#followLose').title};
+        }, lag);
+        const vinner = knapp === 'followWin' ? 'vinner' : 'taper';
+        check(`${liga}: "${lag} ${vinner} resten" med "Fyll ut runden" ${paa ? 'på: de andre kampene fylles som før' : 'av: bare lagets egne kamper, de andre simuleres'}`,
+          r.egneFylt === r.egne && r.egne > 0 && (paa ? r.andreFylt === r.andre : r.andreFylt === 0)
+            && r.linje.startsWith(`Scenario: ${lag} ${vinner} resten.`) && /Andre kamper er simulert/.test(r.linje) === paa
+            && (paa ? /plausibelt scenario/.test(r.tittel) : /De andre kampene simuleres/.test(r.tittel)), JSON.stringify(r));
+        await pg.select('#teamSelect', ''); await rolig();
+      }
+
       // 7. Rundetabellen: tabellen etter runde R er tabellen på rundens
       // sluttdato (alle kamper spilt eller fylt inn til og med den), og endres
       // ikke av resultater i neste runde.

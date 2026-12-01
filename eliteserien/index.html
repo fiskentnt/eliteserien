@@ -4334,8 +4334,20 @@ function forcedDrawScoreline(home,away){
   const g=Math.round((hg+ag)/2);
   return [g,g];
 }
-document.getElementById('followLose').onclick=async ()=>{ tableSort=null; matches.filter(isFollowedMatch).forEach(m=>{ const [hg,ag]=forcedScoreline(m.home,m.away,m.home!==SELECTED_TEAM); setMatch(m,hg,ag); }); await simulateEmpty(); render(); };
-document.getElementById('followWin').onclick=async ()=>{ tableSort=null; matches.filter(isFollowedMatch).forEach(m=>{ const [hg,ag]=forcedScoreline(m.home,m.away,m.home===SELECTED_TEAM); setMatch(m,hg,ag); }); await simulateEmpty(); render(); };
+// "<lag> vinner/taper resten" (23.11.2026): lagets egne kamper fylles alltid.
+// De andre kampene fylles med et plausibelt scenario bare når "Fyll ut runden
+// når jeg legger inn et resultat" er på. Er valget av, står de tomme, og
+// sjansene regnes over alle simuleringene. Før ble alle de andre kampene
+// fylt uansett (Brann: 21 kamper), og tabellen viste én tenkt sesong.
+const followFyllerAndre = () => { const t = document.getElementById('autoFillToggle'); return !t || t.checked; };
+async function followRest(vinner){
+  tableSort=null;
+  matches.filter(isFollowedMatch).forEach(m=>{ const [hg,ag]=forcedScoreline(m.home,m.away,(m.home===SELECTED_TEAM)===vinner); setMatch(m,hg,ag); });
+  if(followFyllerAndre()) await simulateEmpty();
+  render();
+}
+document.getElementById('followLose').onclick=()=>followRest(false);
+document.getElementById('followWin').onclick=()=>followRest(true);
 // Simulering, nullstilling og endring av resultater legger tabellen tilbake i vanlig
 // rekkefølge (etter poeng): en sortering på Form/Gull/Europa/Ned overlever ikke, for da
 // ser plasseringstallene ut som de hopper.
@@ -8506,8 +8518,9 @@ function updateToolButtons(){
   if(hasTeam){
     winBtn.textContent = `${SELECTED_TEAM} vinner resten`;
     loseBtn.textContent = `${SELECTED_TEAM} taper resten`;
-    winBtn.title = `Fyller ${SELECTED_TEAM}-kampene med seier til ${SELECTED_TEAM} og resten med et plausibelt scenario`;
-    loseBtn.title = `Fyller ${SELECTED_TEAM}-kampene med tap for ${SELECTED_TEAM} og resten med et plausibelt scenario`;
+    const resten = followFyllerAndre() ? ' og resten med et plausibelt scenario' : '. De andre kampene simuleres';
+    winBtn.title = `Fyller ${SELECTED_TEAM}-kampene med seier til ${SELECTED_TEAM}${resten}`;
+    loseBtn.title = `Fyller ${SELECTED_TEAM}-kampene med tap for ${SELECTED_TEAM}${resten}`;
   }
   mark('followWin', followed==='win', 'on');
   mark('followLose', followed==='lose', 'on');
