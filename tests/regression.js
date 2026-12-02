@@ -1024,7 +1024,7 @@ async function main() {
     // heter "Simulert forrige kamp", og svaret starter med "Det simulerte
     // tapet", "Den simulerte seieren" eller "Simulert uavgjort".
     const SIM = {'Den simulerte seieren': 'Seieren', 'Simulert uavgjort': 'Uavgjort', 'Det simulerte tapet': 'Tapet'};
-    const boksRe = /^(?<pre>Simulert forrige kamp|Forrige kamp): (?<res>\d+-\d+) mot (?<opp>[^.]+)\.(?: (?<ord>Seieren|Uavgjort|Tapet) (?<verb>økte|senket) (?<sone>.+) med (?<n>\d+) prosentpoeng\.| Resultatet endret lite på (?<liteSone>.+)\.)?$/;
+    const boksRe = /^(?<pre>Simulert forrige kamp|Forrige kamp): (?<res>\d+-\d+) mot (?<opp>[^.]+)\.(?: (?<ord>Seieren|Uavgjort|Tapet) (?<verb>økte|senket) (?<sone>.+) med (?<n>\d+) prosentpoeng\.| Resultatet endret lite på (?<liteSone>.+)\.| Resultatet endret ingenting\.)?$/;
     const PC = '(?:<1|>99|\\d+)';
     const svarRe = new RegExp(`^(?<ord>Seieren|Uavgjort|Tapet|${Object.keys(SIM).join('|')}) (?<res>\\d+-\\d+) mot (?<opp>.+?) (?:(?<verb>økte|senket) (?<sone>.+) med (?<n>\\d+) prosentpoeng, til (?<naa>${PC}) %\\. Før kampen var den (?<foer>${PC}) %\\.|endret lite på (?<liteSone>.+)\\. Den er (?<liteNaa>${PC}) %(?:, det samme som før kampen|, og før kampen var den (?<liteFoer>${PC}) %)\\.)$`);
     // Leser boksen, første avsnitt i svaret, kortets tall for sonen og
@@ -1045,8 +1045,43 @@ async function main() {
     const ingenRe = /: før kampen var den ((?:<1|>99|\d+) %), og nå .+ ikke .+ i noen av de [\d\s\u00a0\u202f]+ simuleringene\.$/;
     const somFoer = svar => svar.replace(ingenRe, (_, fo) => / prosentpoeng: før kampen/.test(svar)
       ? `, til <1 %. Før kampen var den ${fo}.` : `. Den er <1 %, og før kampen var den ${fo}.`);
+    // Avgjort sone (2.12.2026): «… endret ingenting: …» (alt avgjort før
+    // kampen), «… sikret X topp 6. Før kampen var sjansen 77 %.», «… gjorde at
+    // …» og «Etter … har/er/kan …». Svaret sier ikke tall nå; det samme spørsmål
+    // og kamp sjekkes, og at boksen ikke viser en endring når svaret sier at
+    // ingenting ble endret. Selve ordlyden sjekkes i gruppen «nedkort».
+    const AVGJORT_SVAR = /endret ingenting: |^\S.* (sikret .+|gjorde(, sammen med de andre resultatene i runden,)? at .+)\. Før kampen var \S+ (<1|>99|\d+) %\.$|^Etter .+ (har .+ sikret .+|er det klart at .+|er .+ rykket ned|kan .+ ikke .+)\.$/;
+    // Tallet etter kampen i et «avgjort i kampen»-svar: 100 % når sonen ble
+    // sikret (også «… at Sogndal havner på kvalikplass.»), 0 % når laget ikke
+    // lenger kan nå den.
+    const naaFraSvar = svar => !/ikke lenger kan /.test(svar) && / sikret | det nå er klart at | rykket ned\.| havner på kvalikplass\./.test(svar) ? 100 : 0;
+    check('«forrige kamp»: «sammen med»-formen med kvalik sikret leses som 100 %',
+      naaFraSvar('Uavgjort 0-0 mot Hødd gjorde, sammen med de andre resultatene i runden, at Sogndal havner på kvalikplass. Før kampen var kvalikfaren 11 %.') === 100);
+    check('«forrige kamp»: «ikke lenger kan havne på kvalikplass» leses som 0 %',
+      naaFraSvar('Seieren 3-1 mot Ranheim gjorde, sammen med de andre resultatene i runden, at Moss ikke lenger kan havne på kvalikplass. Før kampen var kvalikfaren 79 %.') === 0
+      && naaFraSvar('Seieren 3-1 mot Kongsvinger sikret Bryne topp 6. Før kampen var sjansen 77 %.') === 100);
+    const vurderAvgjort = (r, simulert, bm) => {
+      const f = [], b = bm.groups;
+      if (/scenari/i.test(r.boks + r.helt)) f.push('"scenario" i boksen eller svaret');
+      if (/simulert/i.test(r.svar) !== simulert) f.push(`svaret skulle ${simulert ? '' : 'ikke '}sagt "simulert": "${r.svar}"`);
+      if ((b.pre === 'Simulert forrige kamp') !== simulert) f.push(`boksen skulle ${simulert ? '' : 'ikke '}sagt "Simulert forrige kamp"`);
+      if (r.spm !== `Hva betydde ${simulert ? 'simulert forrige kamp' : 'forrige kamp'} for ${r.lag}?`) f.push(`spørsmålet: "${r.spm}"`);
+      // Samme kamp i boksen og svaret.
+      if (!r.svar.includes(` ${b.res} mot ${b.opp}`)) f.push(`ulik kamp: boksen ${b.res} mot ${b.opp}, svaret «${r.svar}»`);
+      if (/endret ingenting/.test(r.svar) && b.verb) f.push(`boksen har en endring («${r.boks}»), svaret «${r.svar}»`);
+      // Avgjort i kampen: endringen i boksen går fra tallet før kampen til 100 %
+      // (sikret) eller 0 % (umulig), i riktig retning.
+      const fo = r.svar.match(/Før kampen var \S+ (\d+) %\.$/);
+      if (fo && b.verb) {
+        const naa = naaFraSvar(r.svar), N = +b.n * (b.verb === 'økte' ? 1 : -1);
+        if (N !== naa - +fo[1]) f.push(`boksen ${b.verb} ${b.n}, men svaret går fra ${fo[1]} % til ${naa} %`);
+      }
+      return {f, ord: null, verb: null, n: 0};
+    };
     const vurder = (r, simulert) => {
-      const bm = r.boks.match(boksRe), sm = somFoer(r.svar).match(svarRe), f = [];
+      const bm0 = r.boks.match(boksRe);
+      if (bm0 && AVGJORT_SVAR.test(r.svar)) return vurderAvgjort(r, simulert, bm0);
+      const bm = bm0, sm = somFoer(r.svar).match(svarRe), f = [];
       if (!bm) return {f: [`boksen: "${r.boks}"`]};
       if (!sm) return {f: [`svaret: "${r.svar}"`]};
       const b = bm.groups, s = sm.groups;
@@ -1077,7 +1112,7 @@ async function main() {
       await pg.select('#teamSelect', lag);
       await settle(pg);
       await pg.waitForFunction(() => { const el = document.querySelector('#odds .lastmatch');
-        return !!el && /prosentpoeng\.$|endret lite på .+\.$/.test(el.textContent.trim()); }, {timeout: 30000}).catch(() => {});
+        return !!el && /prosentpoeng\.$|endret lite på .+\.$|endret ingenting\.$/.test(el.textContent.trim()); }, {timeout: 30000}).catch(() => {});
     };
     // Alle lagene, som valgt lag i boksen.
     const alleLag = async (pg, iScen) => {
@@ -1260,7 +1295,7 @@ async function main() {
         return {home: m.home, away: m.away, skrevet: m.id === i, opp: h ? m.away : m.home, res: `${h ? m.hg : m.ag}-${h ? m.ag : m.hg}`,
           ord: m.hg === m.ag ? 'Simulert uavgjort' : (m.hg > m.ag) === h ? 'Den simulerte seieren' : 'Det simulerte tapet'};
       }, id, lag);
-      await pg.waitForFunction(() => { const el = document.querySelector('#odds .lastmatch'); return !!el && /prosentpoeng\.$|endret lite på .+\.$/.test(el.textContent.trim()); }, {timeout: 30000}).catch(() => {});
+      await pg.waitForFunction(() => { const el = document.querySelector('#odds .lastmatch'); return !!el && /prosentpoeng\.$|endret lite på .+\.$|endret ingenting\.$/.test(el.textContent.trim()); }, {timeout: 30000}).catch(() => {});
       const b2 = await boksen(pg);
       const svar2 = await pg.evaluate(async t => (await qaLastMatch(t)).split('\n')[0], lag);
       check(`${liga}: kamp skrevet inn: kortet viser ${r2.ventet}, ikke den innfylte kampen`,
@@ -1462,7 +1497,7 @@ async function main() {
           && nmImpactKey === `${t}|${z.key}|${document.getElementById('nextMatch').dataset.id}|${qaScenarioKey()}|${GRUNNLAG ? 'fil' : ''}`;
       }, {timeout: 60000}, t).catch(() => {});
       await pg.waitForFunction(() => { const el = document.querySelector('#odds .lastmatch');
-        return !!el && /prosentpoeng\.$|endret lite på .+\.$/.test(el.textContent.trim()); }, {timeout: 30000}).catch(() => {});
+        return !!el && /prosentpoeng\.$|endret lite på .+\.$|endret ingenting\.$/.test(el.textContent.trim()); }, {timeout: 30000}).catch(() => {});
     };
     // Kortet, svaret, boksen og linja svarets tall gir, filens tall for
     // kortets kamp, og kjøringene i poolen siden laget ble valgt (fra).
@@ -1522,7 +1557,11 @@ async function main() {
       if (r.fraSvar === null || r.boks !== r.fraSvar) f.push(`forrige kamp: boksen "${r.boks}", svaret gir "${r.fraSvar}"`);
       // Og tallet i boksen står i selve svaret (qaLastMatch).
       const pp = r.boks.match(/med (\d+) prosentpoeng\.$/);
-      if (pp ? !new RegExp(`med ${pp[1]} prosentpoeng`).test(r.forrigeSvar) : !/endret lite på/.test(r.forrigeSvar))
+      // Avgjort sone (2.12.2026): svaret sier ikke prosentpoeng; «endret
+      // ingenting» i svaret krever at boksen ikke viser en endring.
+      const avgjortSvar = /endret ingenting: |^\S.* (sikret .+|gjorde(, sammen med de andre resultatene i runden,)? at .+)\. Før kampen var \S+ (<1|>99|\d+) %\.$|^Etter .+ (har .+ sikret|er det klart at|er .+ rykket ned|kan .+ ikke )/.test((r.forrigeSvar || '').split('\n\n')[0]);
+      if (avgjortSvar ? (/endret ingenting/.test(r.forrigeSvar) && pp)
+          : (pp ? !new RegExp(`med ${pp[1]} prosentpoeng`).test(r.forrigeSvar) : !/endret lite på/.test(r.forrigeSvar)))
         f.push(`forrige kamp: boksen "${r.boks}", svaret "${r.forrigeSvar}"`);
       if (medFil && r.lagret) f.push('boksen bygger på lastmatch.json, ikke filen');
       const grupper = new Set(r.kjor.map(x => x.gruppe));
@@ -2111,6 +2150,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
   //   node tests/regression.js --bare nedkort
   const nedkort = async () => {
     setGroup('Nedrykkskortet: bare lag som kan rykke ned');
+    const avrundetProvd = [];
     for (const [sti, liga] of [['/eliteserien/', 'Eliteserien'], ['/obos/', 'OBOS']]) {
       const pg = await open(1400, 900, base.replace('/eliteserien/', sti) + '#team=');
       await settle(pg);
@@ -2144,38 +2184,120 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       // «var alt … før kampen», ikke «endret lite» eller «Den er 100 %».
       // Avgjort i kampen: «nå er … sikret» eller «nå kan … ikke lenger».
       const avgj = await pg.evaluate(async () => {
-        const ut = {feil: [], foerUmulig: 0, foerSikret: 0, iKampen: 0};
+        const ut = {feil: [], foerUmulig: 0, foerSikret: 0, iKampen: 0, iRunden: 0, noytral: 0, linjer: 0};
         const nokkel = x => `${x.date} ${x.time || '00:00'}`;
         for (const t of TEAMS) {
           const z = qaTargetZone(t), m = sisteKampFor(t);
           if (!z || !m) continue;
           const naa = soneStatus(t, z.key);
           if (naa === 0) continue;
-          const alle = MATCHES.concat(matches), t0 = nokkel(m);
-          const tab = {}; TEAMS.forEach(n => tab[n] = {name: n, pts: poengJust(n, m.date), gd: 0, gf: 0, left: 0});
-          alle.forEach(x => {
-            const spilt = x.hg != null && x.ag != null && nokkel(x) < t0;
-            if (!spilt) { tab[x.home].left++; tab[x.away].left++; return; }
-            const h = tab[x.home], a = tab[x.away];
-            h.gf += x.hg; a.gf += x.ag; h.gd += x.hg - x.ag; a.gd += x.ag - x.hg;
-            if (x.hg > x.ag) h.pts += 3; else if (x.hg < x.ag) a.pts += 3; else { h.pts++; a.pts++; }
-          });
-          Object.values(tab).forEach(r => r.max = r.pts + 3 * r.left);
-          const y = enkleYtterpunkter(tab, false, t), sone = LEAGUE.zones[z.key];
-          const foer = y.verst <= sone.hi && y.best >= sone.lo ? 1 : (y.verst < sone.lo || y.best > sone.hi) ? -1 : 0;
+          const alle = MATCHES.concat(matches), t0 = nokkel(m), sone = LEAGUE.zones[z.key];
+          // Statusen fra de enkle ytterpunktene på tabellen ved avspark, og rett
+          // etter kampen (bare kampen selv lagt til, ikke samtidige eller senere).
+          const status = (medKampen, medSamtidige = false) => {
+            const tab = {}; TEAMS.forEach(n => tab[n] = {name: n, pts: poengJust(n, m.date), gd: 0, gf: 0, left: 0});
+            alle.forEach(x => {
+              const spilt = x.hg != null && x.ag != null && (nokkel(x) < t0 || (medKampen && x === m) || (medSamtidige && nokkel(x) === t0 && x !== m));
+              if (!spilt) { tab[x.home].left++; tab[x.away].left++; return; }
+              const h = tab[x.home], a = tab[x.away];
+              h.gf += x.hg; a.gf += x.ag; h.gd += x.hg - x.ag; a.gd += x.ag - x.hg;
+              if (x.hg > x.ag) h.pts += 3; else if (x.hg < x.ag) a.pts += 3; else { h.pts++; a.pts++; }
+            });
+            Object.values(tab).forEach(r => r.max = r.pts + 3 * r.left);
+            const y = enkleYtterpunkter(tab, false, t);
+            return y.verst <= sone.hi && y.best >= sone.lo ? 1 : (y.verst < sone.lo || y.best > sone.hi) ? -1 : 0;
+          };
+          // etterAndre: bare de samtidige kampene, uten egen kamp. Avgjorde de det
+          // alene, var egen kamp ikke med på det (gjennomgang 2.12.).
+          const foer = status(false), etter = status(true), etterRunde = status(true, true), etterAndre = status(false, true);
           const sv = String(await qaLastMatch(t)).split('\n\n')[0];
-          const galt = /Den er (100|0) %|til 0 %/.test(sv);
+          // Tallet før kampen (2.12.2026): mellom 0 og 100 % betyr at sonen var
+          // åpen, og da er «gjorde at … ikke lenger» og «sikret» riktig. Var det
+          // 0 eller 100 % (eller ukjent) og grensene ikke viser det, står det uten.
+          const data = await qaLastMatchData(t), lg = lagretForrige(t, data.m, data.zone.key);
+          // Gjennomgang 2.12.: tall innenfor 0,001 fra 0 eller 1 er avrundet, ikke
+          // åpent; og «sikret»/«gjorde at» bare når kampen selv avgjorde det
+          // (statusen rett etter kampen er avgjort), ikke en senere kamp.
+          const foerTall = lg ? lagretFoer(lg) : data.foer, aapen = foerTall != null && foerTall > 0.001 && foerTall < 0.999;
+          const linje = (qaLastMatchLine(t, lastMatchEntry(t)) || {}).html || '';
+          const galt = /Den er (100|0) %|til 0 %|sikker på kvalikplass|: nå (er|kan) /.test(sv);
           if (foer === -1) { ut.foerUmulig++; if (galt || !/kunne ikke .* før kampen heller\./.test(sv)) ut.feil.push(`${t} (umulig før): ${sv}`); }
-          else if (foer === 1) { ut.foerSikret++; if (galt || !/ alt .* før kampen\./.test(sv)) ut.feil.push(`${t} (sikret før): ${sv}`); }
-          else { ut.iKampen++; if (galt || !(naa === 1 ? /: nå (er|har) /.test(sv) : /nå kan .* ikke lenger/.test(sv))) ut.feil.push(`${t} (avgjort i kampen): ${sv}`); }
+          else if (foer === 1) {
+            ut.foerSikret++;
+            const ok = z.key === 'kvalik' ? /endret ingenting: det var alt klart før kampen at .+ havner på kvalikplass\./.test(sv) : /endret ingenting: .+ alt .+ før kampen\./.test(sv);
+            if (galt || !ok) ut.feil.push(`${t} (sikret før): ${sv}`);
+          } else if (aapen && etter !== naa && etterRunde === naa && etterAndre !== naa) {
+            // Avgjort når de samtidige kampene er tatt med, og egen kamp var med
+            // på det (2.12.2026).
+            ut.iRunden++;
+            const navn = sone.boundary != null ? `${sone.lagSone}n` : 'sjansen';
+            const at = naa === -1 ? `at ${t} ikke lenger kan ` : z.key === 'kvalik' ? `at ${t} havner på kvalikplass.`
+              : z.key === 'nedrykk' ? `at ${t} rykket ned.` : `at ${t} sikret `;
+            if (galt || !sv.includes(`, sammen med de andre resultatene i runden, ${at}`) || !sv.includes(`Før kampen var ${navn} `)) ut.feil.push(`${t} (avgjort i runden, ${Math.round(foerTall * 100)} % før): ${sv}`);
+          } else if (aapen && etter === naa) {
+            ut.iKampen++;
+            if (sv.includes('sammen med')) ut.feil.push(`${t} (egen kamp avgjorde): ${sv}`);
+            const navn = sone.boundary != null ? `${sone.lagSone}n` : 'sjansen';
+            const ok = (naa === 1
+              ? (z.key === 'kvalik' ? /gjorde at det nå er klart at .+ havner på kvalikplass\./ : z.key === 'nedrykk' ? /gjorde at .+ rykket ned\./ : new RegExp(` sikret ${t} .+\\.`)).test(sv)
+              : sv.includes(`gjorde at ${t} ikke lenger kan `)) && sv.includes(`Før kampen var ${navn} `);
+            if (galt || !ok) ut.feil.push(`${t} (avgjort i kampen, ${Math.round(foerTall * 100)} % før): ${sv}`);
+          } else {
+            ut.noytral++;
+            if (galt || / nå er |ikke lenger/.test(sv) || !/^Etter /.test(sv)) ut.feil.push(`${t} (avgjort, ${aapen ? 'ikke i kampen' : 'ukjent før'}, tallet ${foerTall}, etter kampen ${etter}): ${sv}`);
+          }
+          // Et avrundet tall før kampen (0,9999) gir ikke «sikret i kampen».
+          if (foer === 0 && (etter === naa || (etterRunde === naa && etterAndre !== naa)) && !ut.avrundet) {
+            const sv2 = qaForrigeAvgjort(t, m, Object.assign({}, z, {mat: naa}), 'Seieren 1-0 mot X', 'seieren 1-0 mot X', 0.9999);
+            ut.avrundet = sv2;
+            if (!/^Etter /.test(sv2)) ut.feil.push(`${t} med tallet 0,9999 før kampen: ${sv2}`);
+          }
+          // Linja i lagboksen sier det samme når sonen alt var avgjort, også når
+          // tallet før kampen (fra et eldre bilde) sier noe annet (2.12.2026).
+          if (foer !== 0 && foer === naa) {
+            const e2 = Object.assign({}, lastMatchEntry(t), {zone: z.key, naa: z.pct, foer: naa === 1 ? 0.9 : 0.1});
+            const l2 = ((qaLastMatchLine(t, e2) || {}).html || '').replace(/<[^>]+>/g, '');
+            if (!/Resultatet endret ingenting\.$/.test(l2)) ut.feil.push(`${t}: linja med tall før kampen «${l2}», svaret «${sv}»`);
+            ut.linjer++;
+          }
+          if (/endret ingenting/.test(sv) && /prosentpoeng|endret lite/.test(linje)) ut.feil.push(`${t}: linja i lagboksen «${linje.replace(/<[^>]+>/g, '')}» mot svaret «${sv}»`);
         }
         return ut;
       });
-      check(`${liga}, hele sesongen fylt: «forrige kamp» sier om sonen var avgjort før kampen eller ble avgjort i den (${avgj.foerUmulig} umulig før, ${avgj.foerSikret} sikret før, ${avgj.iKampen} avgjort i kampen)`,
-        !avgj.feil.length && avgj.foerUmulig + avgj.foerSikret > 0, avgj.feil.slice(0, 3).join(' | '));
+      check(`${liga}, hele sesongen fylt: «forrige kamp» sier om sonen var avgjort før kampen eller ble avgjort i den (${avgj.foerUmulig} umulig før, ${avgj.foerSikret} sikret før, ${avgj.iKampen} avgjort i kampen, ${avgj.iRunden} i runden, ${avgj.noytral} nøytrale)`,
+        !avgj.feil.length && avgj.foerUmulig + avgj.foerSikret > 0 && avgj.linjer > 0, avgj.feil.slice(0, 3).join(' | '));
+      if (avgj.avrundet) avrundetProvd.push(liga);
       const ned = (await pg.evaluate(() => LEAGUE.zones.nedrykk.hi - LEAGUE.zones.nedrykk.lo + 1));
       check(`${liga}, hele sesongen fylt: nedrykkskortet viser bare de ${ned} som rykker ned, med 100 % (${slutt.kort.join(' | ')})`,
         slutt.kort.length === ned && slutt.kort.every(x => / 100 %$/.test(x)), slutt.kort.join(' | '));
+      await pg.close();
+    }
+    check(`«forrige kamp»: et avrundet tall før kampen (0,9999) gir ikke «sikret i kampen» (prøvd i ${avrundetProvd.join(', ') || 'ingen liga'})`, avrundetProvd.length > 0, '');
+    // Valget i qaForrigeAvgjort med statusene satt direkte (gjennomgang 2.12.):
+    // avgjorde de samtidige kampene det alene, var egen kamp ikke med, og da
+    // står den nøytrale formen, ikke «sammen med de andre resultatene i runden».
+    // Kvalik sikret i «sammen med»-formen: «at Sogndal havner på kvalikplass».
+    {
+      const pg = await open(1400, 900, base + '#team=');
+      await settle(pg);
+      const r = await pg.evaluate(() => {
+        const ekte = sonestatusFoerKamp, ut = {};
+        const z = Object.assign({}, qaZoneByKey(TEAMS[0], 'kvalik'), {key: 'kvalik', mat: 1});
+        const prov = (alene, runden, andre) => {
+          sonestatusFoerKamp = (t, m, k, medKampen = false, medSamtidige = false) =>
+            !medKampen && !medSamtidige ? 0 : medKampen && !medSamtidige ? alene : medKampen ? runden : andre;
+          try { return qaForrigeAvgjort('Sogndal', {date: '2026-12-13', time: '17:00'}, z, 'Uavgjort 0-0 mot Hødd', 'uavgjort 0-0 mot Hødd', 0.11); }
+          finally { sonestatusFoerKamp = ekte; }
+        };
+        ut.andreAlene = prov(0, 1, 1);
+        ut.sammen = prov(0, 1, 0);
+        ut.alene = prov(1, 1, 1);
+        return ut;
+      });
+      check('«forrige kamp»: avgjort av de samtidige kampene alene gir den nøytrale formen', /^Etter uavgjort 0-0 mot Hødd /.test(r.andreAlene) && !/sammen med/.test(r.andreAlene), r.andreAlene);
+      check('«forrige kamp»: egen kamp sammen med de samtidige gir «… gjorde, sammen med de andre resultatene i runden, at Sogndal havner på kvalikplass»',
+        r.sammen === 'Uavgjort 0-0 mot Hødd gjorde, sammen med de andre resultatene i runden, at Sogndal havner på kvalikplass. Før kampen var kvalikfaren 11 %.', r.sammen);
+      check('«forrige kamp»: egen kamp alene gir «gjorde at det nå er klart at …»', r.alene.startsWith('Uavgjort 0-0 mot Hødd gjorde at det nå er klart at Sogndal havner på kvalikplass.'), r.alene);
       await pg.close();
     }
   };
