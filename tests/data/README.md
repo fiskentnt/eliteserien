@@ -23,6 +23,15 @@ står da helt likt (53 poeng, +36, 56 scorede mål), og gruppen «Innbyrdes
 oppgjør i tabellen» bruker det til å sjekke at Viking står først (innbyrdes
 5-0, kampreglementet § 5-3).
 
+`2026-12-02/` er Eliteserien-filene fra commit 8908b3c0 (2.12.2026, før
+runde 29, 16 kamper igjen): matches, fixtures, model, justeringer,
+odds_upcoming og status. Vålerenga (32 poeng, 9. plass) kan da ende på
+kvalikplass, men under 1 %, og Brann og Fredrikstad har alt avgjort. Gruppen
+«lagboks» bruker det til å sjekke at boksen viser «Trygg plass >99 %» og
+«Kvalik <1 %» for Vålerenga, og lagets eget spenn i «Ingenting er i spill»
+for Brann (5.-8.) og Fredrikstad (7.-13.). Brukerens lenke, der Vålerenga
+ender på 14. plass, står i testen.
+
 Slik brukes det (se `DATA_DAG` i `tests/regression.js`):
 
 - Testserveren svarer `/<liga>/data/<fil>.json` fra bildet, og 404 for filer som ikke er med.

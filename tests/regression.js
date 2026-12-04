@@ -126,6 +126,33 @@ function serve(rot = ROOT) {
   return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
 }
 
+// Uavhengig kontroll av plass-spennet i lagboksen (3.12.2026): alle utfall
+// av de gjenstående kampene, regnet her i Node og ikke med sidens kode.
+// Alle 3^n utfall av de gjenstående kampene, bare poeng: verste plass (likt
+// teller som foran) og beste plass (likt teller som bak) for noen lag.
+function ytterBrute(pts, kamper, lagene) {
+  const navn = Object.keys(pts), idx = Object.fromEntries(navn.map((n, i) => [n, i]));
+  const p = navn.map(n => pts[n]), K = kamper.map(([h, a]) => [idx[h], idx[a]]);
+  const mål = lagene.map(l => idx[l]), ut = lagene.map(() => ({verst: 0, best: 99}));
+  const rek = i => {
+    if (i === K.length) {
+      for (let j = 0; j < mål.length; j++) {
+        const t = mål[j], me = p[t]; let ge = 0, gt = 0;
+        for (let k = 0; k < p.length; k++) if (k !== t) { if (p[k] >= me) ge++; if (p[k] > me) gt++; }
+        if (1 + ge > ut[j].verst) ut[j].verst = 1 + ge;
+        if (1 + gt < ut[j].best) ut[j].best = 1 + gt;
+      }
+      return;
+    }
+    const [h, a] = K[i];
+    p[h] += 3; rek(i + 1); p[h] -= 3;
+    p[h] += 1; p[a] += 1; rek(i + 1); p[h] -= 1; p[a] -= 1;
+    p[a] += 3; rek(i + 1); p[a] -= 3;
+  };
+  rek(0);
+  return Object.fromEntries(lagene.map((l, j) => [l, ut[j]]));
+}
+
 function chromePath() {
   const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
     '/usr/bin/chromium', '/usr/bin/chromium-browser',
@@ -2053,8 +2080,10 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
   //   node tests/regression.js --bare fyllrunden
   // LAGBOKSEN (1.12.2026): en sone laget ikke kan nå, vises ikke. «Trygg
   // plass» står først når ingen sone foran kan nås og kvalik eller nedrykk er
-  // 1 % eller mer, og da summerer tallene til 100. Ellers står linja
-  // «Ingenting er i spill» som før. Alle lag i begge ligaene, i bildet.
+  // 1 % eller mer, og da summerer tallene til 100. «Ingenting er i spill»
+  // står bare når alle sonene laget kan nå er avgjort (3.12.2026), med lagets
+  // faktiske verste og beste plass. Alle lag i begge ligaene, i bildet, og det
+  // ekte tilfellet med Vålerenga fra 2.12.2026.
   //   node tests/regression.js --bare lagboks
   const lagboks = async () => {
     setGroup('Lagboksen: ingen soner laget ikke kan nå, «Trygg plass» for lag i bunnen');
@@ -2077,7 +2106,8 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       const feil = [], sett = {trygg: 0, ingenting: 0, umulig: 0, summer: 0, kopi: 0, klikk: 0};
       for (const lag of lagene) {
         await pg.select('#teamSelect', lag);
-        await pg.waitForFunction(lag => SELECTED_TEAM === lag && lastMCFinal && lastMCScenarioKey === qaScenarioKey() && document.querySelector('#odds .odds-row'), {timeout: 60000}, lag).catch(() => feil.push(`${lag}: lagboksen ble ikke tegnet`));
+        // Også merke-Workeren: spennet og om sonene er avgjort kommer fra ytterNaa (reviewer 3.12.).
+        await pg.waitForFunction(lag => SELECTED_TEAM === lag && lastMCFinal && lastMCScenarioKey === qaScenarioKey() && document.querySelector('#odds .odds-row') && lastYtterSig === badgeSignatureOf(compute().rows, matches.filter(isEmpty).map(m => [m.home, m.away])), {timeout: 60000}, lag).catch(() => feil.push(`${lag}: lagboksen ble ikke tegnet`));
         const r = await pg.evaluate(lag => {
           const d = lastMC[lag], soner = lagboksSoner(d, lag);
           const knapper = [...document.querySelectorAll('#odds .odds-jump')].map(b => ({tall: b.querySelector('strong').textContent, tekst: b.textContent.replace(b.querySelector('strong').textContent, '')}));
@@ -2087,7 +2117,10 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
           const bakP = ['kvalik', 'nedrykk'].filter(k => LEAGUE.zones[k]).map(k => sonesjanse(d, k));
           const soneAttr = [...document.querySelectorAll('#odds .odds-jump')].map(b => b.dataset.zone);
           const tryggMulig = matStatus(lag, 1, (LEAGUE.zones.kvalik || {}).boundary || 13) !== -1;
-          return {soner, knapper, flat: flat ? flat.textContent : null, umulige: umulige.map(k => LEAGUE.zones[k].boxLabel), foran, bakMaks: Math.max(...bakP), soneAttr, tryggMulig};
+          const aapne = ZONE_KEYS.filter(k => LEAGUE.zones[k] && LEAGUE.zones[k].boxLabel && soneStatus(lag, k) === 0).map(k => LEAGUE.zones[k].boxLabel);
+          const bakAapen = ['kvalik', 'nedrykk'].some(k => LEAGUE.zones[k] && soneStatus(lag, k) === 0);
+          const y = ytterNaa()[lag];
+          return {soner, knapper, flat: flat ? flat.textContent : null, umulige: umulige.map(k => LEAGUE.zones[k].boxLabel), foran, bakMaks: Math.max(...bakP), soneAttr, tryggMulig, aapne, bakAapen, y};
         }, lag);
         // Hver knapp har sin egen sone: tester og kode som slår opp
         // .odds-jump[data-zone="kvalik"], skal treffe kvalik-tallet (reviewer 1.12.).
@@ -2096,7 +2129,9 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
         if (r.umulige.some(e => etiketter.includes(e))) feil.push(`${lag}: viser en sone laget ikke kan nå (${r.umulige.join(', ')})`);
         if (r.umulige.length) sett.umulig++;
         const trygg = etiketter.includes('Trygg plass');
-        const skal = !r.foran && r.bakMaks >= 0.01 && r.tryggMulig;
+        // Også når kvalik eller nedrykk er mulig, men under 1 % (Vålerenga 2.12.:
+        // «Trygg plass >99 %, Kvalik <1 %»), ikke «Ingenting er i spill».
+        const skal = !r.foran && (r.bakMaks >= 0.01 || r.bakAapen) && r.tryggMulig;
         if (trygg !== skal) feil.push(`${lag}: «Trygg plass» ${trygg ? 'vises' : 'mangler'} (foran ${r.foran}, kvalik/nedrykk ${r.bakMaks})`);
         if (trygg) {
           sett.trygg++;
@@ -2118,7 +2153,16 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
           if (kk.kopi.includes(`Trygg plass ${kk.tall}`)) sett.kopi++; else feil.push(`${lag}: «Kopier tekst» uten «Trygg plass ${kk.tall}»: ${kk.kopi.split('\n').slice(0, 3).join(' / ')}`);
           if (kk.sone === 'kvalik') sett.klikk++; else feil.push(`${lag}: klikk på Trygg plass åpnet sonen ${kk.sone}`);
         }
-        if (r.flat) sett.ingenting++;
+        if (r.flat) {
+          sett.ingenting++;
+          // «Ingenting er i spill» bare når alle sonene laget kan nå er avgjort,
+          // spennet er lagets faktiske verste og beste plass, og ingen «N av 100
+          // simuleringer» laget av en prosent (3.12.2026).
+          if (r.aapne.length) feil.push(`${lag}: «Ingenting er i spill», men ${r.aapne.join(', ')} er mulig: ${r.flat}`);
+          if (/ av 100 simuleringer/.test(r.flat)) feil.push(`${lag}: «N av 100 simuleringer»: ${r.flat}`);
+          const spenn = r.y.verst === r.y.best ? `ender på ${r.y.best}. plass` : `ender mellom ${r.y.best}. og ${r.y.verst}. plass`;
+          if (!r.flat.includes(spenn)) feil.push(`${lag}: spennet er ikke ${r.y.best}.-${r.y.verst}. plass: ${r.flat}`);
+        }
         // «Kopier tekst» viser det samme som boksen, med samme grense (1 %), for
         // alle lag (1.12.2026). Før tok kopien bort soner under 0,5 % som boksen viste.
         const kopiLinje = await pg.evaluate(async lag => { const l = (await kopiTekstLagboks(lag)).split('\n'); return l[l.indexOf(lag) + 1]; }, lag);
@@ -2143,6 +2187,88 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
         sum0 && sum0.tekster.trygg === '<1 %', JSON.stringify(sum0));
       await pg.close();
     }
+    // Det ekte tilfellet (tests/data/2026-12-02, før runde 29): boksen sa
+    // «Ingenting er i spill: Vålerenga ender mellom 5. og 13. plass i 100 av 100
+    // simuleringer.», men Vålerenga (32 poeng) kan ende på kvalikplass:
+    // brukerens lenke under gir 14. plass. Kvalik skjedde i 0,3 % av
+    // simuleringene. Boksen skal vise «Trygg plass >99 %» og «Kvalik <1 %», og
+    // for Brann og Fredrikstad (alt avgjort) lagets faktiske spenn, ikke 5.-13.
+    const bilde = DATA_DAG;
+    DATA_DAG = '2026-12-02';
+    try {
+      const VIF_LENKE = '#s=7.13.2.0s_15.0.2.3s_14.8.0.3_10.1.4.1s_4.2.2.1_5.6.2.0_12.11.2.0s_3.9.1.0_0.10.2.1s_1.15.2.2s_2.7.2.3s_6.12.2.0s_8.4.5.2_9.14.3.1_11.5.2.5_13.3.7.1s&team=V%C3%A5lerenga';
+      const lesBoks = async hash => {
+        const lag = decodeURIComponent(hash.split('team=')[1]);
+        const pg = await open(1400, 900, base + hash);
+        await pg.waitForFunction(lag => SELECTED_TEAM === lag && lastMCFinal && lastMCScenarioKey === qaScenarioKey() && document.querySelector('#odds .odds-row') && lastYtterSig === badgeSignatureOf(compute().rows, matches.filter(isEmpty).map(m => [m.home, m.away])), {timeout: 60000}, lag);
+        const r = await pg.evaluate(async lag => {
+          const row = document.querySelector('#odds .odds-row');
+          const kopi = (await kopiTekstLagboks(lag)).split('\n');
+          return {plass: compute().rows.findIndex(x => x.name === lag) + 1, tomme: matches.filter(isEmpty).length,
+            flat: row.classList.contains('flat') ? row.textContent.trim() : null,
+            knapper: [...row.querySelectorAll('.odds-jump')].map(b => `${b.textContent.replace(b.querySelector('strong').textContent, '')} ${b.querySelector('strong').textContent}`),
+            kopi: kopi[kopi.indexOf(lag) + 1], kvalik: sonesjanse(lastMC[lag], 'kvalik'), y: ytterNaa()[lag],
+            pts: Object.fromEntries(compute().rows.map(x => [x.name, x.pts])), igjen: matches.filter(isEmpty).map(m => [m.home, m.away])};
+        }, lag);
+        await pg.close(); return r;
+      };
+      const lenke = await lesBoks(VIF_LENKE);
+      check('eliteserien 2.12.: brukerens lenke gir Vålerenga 14. plass (kvalik er mulig)', lenke.tomme === 0 && lenke.plass === 14, JSON.stringify(lenke));
+      const vif = await lesBoks('#team=V%C3%A5lerenga');
+      // Spennet er lagets faktiske verste og beste plass: det samme som alle
+      // 3^16 utfall av de 16 kampene gir, regnet her uten sidens kode (likt på
+      // poeng teller som foran for verste og bak for beste plass).
+      const fasit = ytterBrute(vif.pts, vif.igjen, ['Vålerenga', 'Brann', 'Fredrikstad']);
+      check('eliteserien 2.12.: alle 3^16 utfall gir Vålerenga 8.-14., Brann 5.-8. og Fredrikstad 7.-13.',
+        vif.igjen.length === 16 && JSON.stringify(fasit) === JSON.stringify({'Vålerenga': {verst: 14, best: 8}, 'Brann': {verst: 8, best: 5}, 'Fredrikstad': {verst: 13, best: 7}}), JSON.stringify(fasit));
+      check('eliteserien 2.12.: Vålerenga (kvalik mulig, under 1 %) får «Trygg plass >99 %» og «Kvalik <1 %», ikke «Ingenting er i spill»',
+        vif.tomme === 16 && vif.kvalik > 0 && vif.kvalik < 0.01 && !vif.flat && vif.knapper.join(', ') === 'Trygg plass >99 %, Kvalik <1 %'
+        && vif.kopi === 'Trygg plass >99 %, Kvalik <1 %', JSON.stringify(vif));
+      for (const [lag, best, verst] of [['Brann', 5, 8], ['Fredrikstad', 7, 13]]) {
+        const r = await lesBoks('#team=' + encodeURIComponent(lag));
+        check(`eliteserien 2.12.: ${lag} (alt avgjort) får «Ingenting er i spill» med lagets eget spenn (${best}.-${verst}.), uten «N av 100 simuleringer», og samme i «Kopier tekst»`,
+          r.y.best === best && r.y.verst === verst && !!r.flat && r.flat.includes(`ender mellom ${best}. og ${verst}. plass`)
+          && !/simuleringer/.test(r.flat) && r.kopi === r.flat, JSON.stringify(r));
+      }
+      // Etter siste runde (reviewer 3.12., funn 1): to lag som står helt likt,
+      // teller begge veier i ytterpunktene (innbyrdes er ikke regnet inn), så
+      // kvalik står som åpen (0) for laget på 13. plass. Boksen skal likevel
+      // ikke vise «Trygg plass» og «Kvalik <1 %» når sesongen er ferdig, men
+      // ingen rad, som før. Statusen er satt for hånd: et ekte helt likt
+      // tilfelle ved grensen finnes ikke i bildet.
+      const ferdig = await (async () => {
+        const pg = await open(1400, 900, base + '#team=V%C3%A5lerenga');
+        await pg.evaluate(async () => {
+          document.getElementById('autoFillToggle').checked = false;
+          await simulateTypicalAsync(matches.filter(isEmpty), 1);
+          render();
+        });
+        await pg.waitForFunction(() => lastMCFinal && lastMCScenarioKey === qaScenarioKey() && lastYtterSig === badgeSignatureOf(compute().rows, []), {timeout: 120000});
+        const r = await pg.evaluate(() => {
+          const lag = compute().rows[12].name, ekte = soneStatus;
+          soneStatus = (t, k) => t === lag && k === 'kvalik' ? 0 : ekte(t, k);
+          try {
+            const d = lastMC[lag], soner = lagboksSoner(d, lag);
+            return {lag, tomme: matches.filter(isEmpty).length, soner, flat: lagboksFlat(lag, d, soner)};
+          } finally { soneStatus = ekte; }
+        });
+        await pg.close(); return r;
+      })();
+      check('eliteserien 2.12.: ferdig sesong, helt likt ved kvalikgrensen: ingen «Trygg plass»/«Kvalik <1 %» i boksen',
+        ferdig.tomme === 0 && ferdig.flat && !ferdig.soner.includes('trygg'), JSON.stringify(ferdig));
+      // Låst plass: «ender på 8. plass», ikke «mellom 8. og 8. plass».
+      const laast = await (async () => {
+        const pg = await open(1400, 900, base + '#team=Brann');
+        const t = await pg.evaluate(() => {
+          const ekte = ytterNaa;
+          ytterNaa = () => ({Brann: {verst: 8, best: 8}});
+          try { return ingentingISpill('Brann'); } finally { ytterNaa = ekte; }
+        });
+        await pg.close(); return t;
+      })();
+      check('lagboksen: låst plass gir «Brann ender på 8. plass, uansett …»',
+        laast === 'Ingenting er i spill: Brann ender på 8. plass, uansett hvordan resten av kampene går.', laast);
+    } finally { DATA_DAG = bilde; }
   };
   // NEDRYKKSKORTET (1.12.2026): et lag som ikke kan rykke ned, står ikke i
   // kortet. Med hele sesongen fylt står bare de to som rykket ned (100 %), ikke

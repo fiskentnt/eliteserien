@@ -4050,7 +4050,7 @@ function fillOdds(){
   // Etter siste runde sier setningen om simuleringene ingenting (10.11.2026).
   const row = lagboksFlat(SELECTED_TEAM, d, shown)
     ? (!matches.some(isEmpty) ? ''
-      : `<div class="odds-row flat" title="Sannsynlighet for sluttplassering, ut fra modellen">${ingentingISpill(SELECTED_TEAM, d)}</div>`)
+      : `<div class="odds-row flat" title="Sannsynlighet for sluttplassering, ut fra modellen">${ingentingISpill(SELECTED_TEAM)}</div>`)
     : `<div class="odds-row" title="Sannsynlighet for sluttplassering, ut fra modellen. Klikk et tall for å se hvorfor.">
       ${shown.map(k=>`<button class="odds-jump${k==='nedrykk'?' n':''}" data-zone="${k}"><strong>${tekster[k]}</strong>${lagboksEtikett(k)}</button>`).join('')}</div>`;
   // Fordelingsstripen over alle 16 plassene sier lite når Europa, kvalik og
@@ -4144,7 +4144,16 @@ function lagboksVerdi(team, d, k){
 const lagboksEtikett = k => k===LAGBOKS_TRYGG ? 'Trygg plass' : LEAGUE.zones[k].boxLabel;
 // Ingen av sonene er 1 % eller mer: boksen og "Kopier tekst" viser da linja
 // "Ingenting er i spill" (eller ingenting etter siste runde) i stedet for tallene.
-const lagboksFlat = (team, d, soner) => soner.every(k=>{ const x = lagboksVerdi(team, d, k); return medStatus(x.v, x.s)<0.01; });
+//   BARE NÅR ALT ER AVGJORT (3.12.2026): er en sone laget kan nå fortsatt åpen
+// (matStatus 0), vises sonene som ellers, også under 1 %. Vålerenga 2.12. fikk
+// «Ingenting er i spill», men kunne ende på kvalikplass (0,3 % av
+// simuleringene); nå står «Trygg plass >99 %» og «Kvalik <1 %».
+// Etter siste runde er ingenting åpent: to lag som står helt likt, teller
+// begge veier i ytterpunktene (innbyrdes er ikke regnet inn), og ga før
+// «Trygg plass» og «Kvalik <1 %» i en ferdig sesong (reviewer 3.12.).
+const lagboksAapen = team => matches.some(isEmpty) && ZONE_KEYS.some(k=>LEAGUE.zones[k] && LEAGUE.zones[k].boxLabel && soneStatus(team, k)===0);
+const lagboksFlat = (team, d, soner) => !soner.length
+  || (!lagboksAapen(team) && soner.every(k=>{ const x = lagboksVerdi(team, d, k); return medStatus(x.v, x.s)<0.01; }));
 // Teksten for hvert tall i lagboksen. "Trygg plass" er resten opp til 100 når
 // de tre tallene er hele prosenter og resten avviker bare med avrundingen
 // (Aalesund: 1,6 % trygg, 10 % kvalik og 89 % nedrykk gir "1 %", ikke "2 %"),
@@ -4173,18 +4182,24 @@ function lagboksSoner(d, team=SELECTED_TEAM){
     const v = sonesjanse(d, k), rng = z.boxRange || [0.01, 1.01];
     return v > rng[0] && v < rng[1];
   });
-  // Bare når kvalik eller nedrykk er i spill (1 % eller mer): ellers står
-  // linja «Ingenting er i spill» som før (Brann: ikke «100 % Trygg plass»).
-  const bak = soner.some(k=>LEAGUE.zones[k].boundary!=null && sonesjanse(d, k)>=0.01);
+  // Bare når kvalik eller nedrykk er i spill (1 % eller mer, eller mulig under
+  // 1 %, 3.12.2026): ellers står linja «Ingenting er i spill» (Brann: ikke
+  // «100 % Trygg plass»).
+  const bak = soner.some(k=>LEAGUE.zones[k].boundary!=null && (sonesjanse(d, k)>=0.01 || (team && matches.some(isEmpty) && soneStatus(team, k)===0)));
   const foran = ZONE_KEYS.some(k=>LEAGUE.zones[k] && LEAGUE.zones[k].lo===1 && team && soneStatus(team, k)!==-1);
   if(team && bak && !foran && lagboksVerdi(team, d, LAGBOKS_TRYGG).s!==-1) soner.unshift(LAGBOKS_TRYGG);
   return soner;
 }
-// Setningen når ingen av sonene er i spill (alle under 1 %).
-function ingentingISpill(team, d){
-  const midLo = LEAGUE.zones.europa.hi, midHi = LEAGUE.zones.kvalik.boundary || 13;
-  const midtP = d.slice(midLo, midHi).reduce((x,y)=>x+y, 0);
-  return `Ingenting er i spill: ${team} ender mellom ${midLo+1}. og ${midHi}. plass i ${Math.round(midtP*100)} av 100 simuleringer.`;
+// Setningen når ingen av sonene er i spill (alle avgjort, ingen sikret).
+// Spennet er lagets faktiske verste og beste plass (ytterNaa), ikke
+// sonegrensene, og gjelder uansett resultat, så det står ingen
+// simuleringsandel (3.12.2026). Før: «ender mellom 5. og 13. plass i 100 av
+// 100 simuleringer», laget av en prosent og med sonegrensene som spenn.
+function ingentingISpill(team){
+  const y = ytterNaa()[team];
+  if(!y) return 'Ingenting er i spill.';
+  const hvor = y.best===y.verst ? `på ${y.best}. plass` : `mellom ${y.best}. og ${y.verst}. plass`;
+  return `Ingenting er i spill: ${team} ender ${hvor}, uansett hvordan resten av kampene går.`;
 }
 // Antall simulerte sesonger for Europa/Ned/lagboksen. 10 000 gir Monte Carlo-støy på
 // rundt 1 prosentpoeng (95 %-margin ved 50 %); målt ca. 0,4 s på en PC i Workeren
@@ -9187,7 +9202,7 @@ async function kopiTekstLagboks(team){
   // i kopien og "Ingenting er i spill" i boksen.
   const soner = lagboksSoner(d, team), tekster = lagboksTekster(team, d, soner);
   const sjanser = !lagboksFlat(team, d, soner) ? soner.map(k=>`${lagboksEtikett(k)} ${tekster[k]}`).join(', ')
-    : !matches.some(isEmpty) ? null : ingentingISpill(team, d);
+    : !matches.some(isEmpty) ? null : ingentingISpill(team);
   const lm = qaLastMatchLine(team, lastMatchEntry(team));
   const tekst = html => { const el = document.createElement('div'); el.innerHTML = html; return el.textContent.trim(); };
   let hva = null;
