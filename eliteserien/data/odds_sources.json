@@ -2726,18 +2726,24 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-04T09:01:34+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 3,
+    "ag": 5,
+    "utfall": "B"
+   },
+   "frosset": true
   },
   "2026|Aalesund|Bodø/Glimt": {
    "home": "Aalesund",
    "away": "Bodø/Glimt",
    "kilder": {
     "oddsapi": {
-     "H": 0.0862,
-     "U": 0.1223,
-     "B": 0.7915,
-     "n_bookmakers": 20,
-     "hentet": "2026-12-04T09:01:34+00:00"
+     "H": 0.0807,
+     "U": 0.1166,
+     "B": 0.8026,
+     "n_bookmakers": 21,
+     "hentet": "2026-12-04T23:13:48+00:00"
     }
    }
   },
@@ -2746,11 +2752,11 @@
    "away": "Rosenborg",
    "kilder": {
     "oddsapi": {
-     "H": 0.2365,
-     "U": 0.2123,
-     "B": 0.5512,
-     "n_bookmakers": 20,
-     "hentet": "2026-12-04T09:01:34+00:00"
+     "H": 0.2175,
+     "U": 0.2054,
+     "B": 0.5771,
+     "n_bookmakers": 21,
+     "hentet": "2026-12-04T23:13:48+00:00"
     }
    }
   },
@@ -2759,11 +2765,11 @@
    "away": "Brann",
    "kilder": {
     "oddsapi": {
-     "H": 0.4499,
-     "U": 0.2316,
-     "B": 0.3185,
-     "n_bookmakers": 19,
-     "hentet": "2026-12-04T09:01:34+00:00"
+     "H": 0.4488,
+     "U": 0.233,
+     "B": 0.3182,
+     "n_bookmakers": 20,
+     "hentet": "2026-12-04T23:13:48+00:00"
     }
    }
   },
@@ -2772,11 +2778,11 @@
    "away": "Fredrikstad",
    "kilder": {
     "oddsapi": {
-     "H": 0.3815,
-     "U": 0.2591,
-     "B": 0.3594,
-     "n_bookmakers": 19,
-     "hentet": "2026-12-04T09:01:34+00:00"
+     "H": 0.3856,
+     "U": 0.2518,
+     "B": 0.3626,
+     "n_bookmakers": 20,
+     "hentet": "2026-12-04T23:13:48+00:00"
     }
    }
   },
@@ -2786,10 +2792,10 @@
    "kilder": {
     "oddsapi": {
      "H": 0.6215,
-     "U": 0.2117,
-     "B": 0.1668,
-     "n_bookmakers": 19,
-     "hentet": "2026-12-04T09:01:34+00:00"
+     "U": 0.2115,
+     "B": 0.167,
+     "n_bookmakers": 20,
+     "hentet": "2026-12-04T23:13:48+00:00"
     }
    }
   },
@@ -2798,11 +2804,11 @@
    "away": "Lillestrøm",
    "kilder": {
     "oddsapi": {
-     "H": 0.3692,
-     "U": 0.2388,
-     "B": 0.392,
-     "n_bookmakers": 19,
-     "hentet": "2026-12-04T09:01:34+00:00"
+     "H": 0.3707,
+     "U": 0.2362,
+     "B": 0.3931,
+     "n_bookmakers": 20,
+     "hentet": "2026-12-04T23:13:48+00:00"
     }
    }
   },
@@ -2811,15 +2817,15 @@
    "away": "Sandefjord",
    "kilder": {
     "oddsapi": {
-     "H": 0.3836,
-     "U": 0.2669,
-     "B": 0.3495,
-     "n_bookmakers": 19,
-     "hentet": "2026-12-04T09:01:34+00:00"
+     "H": 0.3826,
+     "U": 0.2688,
+     "B": 0.3487,
+     "n_bookmakers": 20,
+     "hentet": "2026-12-04T23:13:48+00:00"
     }
    }
   }
  },
  "note": "Kildene side om side for hver kamp, med margin fjernet. Modellen bruker fortsatt The Odds API; denne filen finnes for å sammenligne dem. Raden fryses når kampen er spilt.",
- "updated": "2026-12-04T09:04:11+00:00"
+ "updated": "2026-12-04T23:16:15+00:00"
 }
