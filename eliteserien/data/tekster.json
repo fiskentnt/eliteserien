@@ -1,7 +1,7 @@
 {
  "versjon": 1,
  "side": "eliteserien",
- "laget": "2026-12-04T23:18:05Z",
+ "laget": "2026-12-05T17:13:27Z",
  "sesonger": 100000,
  "note": "Hentet av scripts/lag_grunnlag.js fra siden selv med grunnlagsfilen i bruk. scripts/lag_sider.py lager de statiske sidene fra denne filen.",
  "liga": {
@@ -34,27 +34,27 @@
    }
   ],
   "kolonner_html": "<th class=\"sortable hide-xs hh\" id=\"gullHeader\" data-sort=\"gull\" title=\"Sannsynlighet for å vinne serien. Klikk for å sortere.\">Gull</th>\n          <th class=\"sortable hh\" id=\"europaHeader\" data-sort=\"europa\" title=\"Sannsynlighet for 1. til 4. plass, altså Champions League- eller Conference League-kvalifisering. Europa kan også nås gjennom cupen, og det er ikke med i tallet. Klikk for å sortere.\">Topp 4</th>\n          <th class=\"sortable hh\" id=\"nedHeader\" data-sort=\"ned\" title=\"Sannsynlighet for 15. eller 16. plass. Kvalik på 14. plass er ikke regnet med. Klikk for å sortere.\"><span class=\"lg\">Nedrykk</span><span class=\"sm\"> Nedr.</span></th>",
-  "rader_html": "<tr data-team=\"Viking\" class=\"cl\"><td class=\"pos\" title=\"Champions League: playoff-runden\">1</td><td class=\"team\"><span class=\"teamname\" data-team=\"Viking\" role=\"button\" tabindex=\"0\" title=\"Følg Viking\"><span class=\"lg\">Viking</span><span class=\"sm\"> Viking</span></span><span class=\"badge europe\" title=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret topp 4</span></span></td><td class=\"spilt\">29</td>\n      <td class=\"hide-s\">22</td><td class=\"hide-s\">2</td><td class=\"hide-s\">5</td><td class=\"hide-s\">83-35</td>\n      <td class=\"gd hide-diff\">+48</td><td class=\"pts\" title=\"68 poeng nå. Maks mulig sluttsum: 71.\">68</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox green\" data-team=\"Viking\" title=\"6,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 6,9 av 10 for Viking. Vis styrkegrafen.\">6,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"9 av 15 poeng i de fem siste\">6,0</b></td><td class=\"odds gull hide-xs pc-mid\">12 %</td><td class=\"odds p3 pc-hi\">100 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Bodø/Glimt\" class=\"cl\"><td class=\"pos\" title=\"Champions League: andre kvalifiseringsrunde\">2</td><td class=\"team\"><span class=\"teamname\" data-team=\"Bodø/Glimt\" role=\"button\" tabindex=\"0\" title=\"Følg Bodø/Glimt\"><span class=\"lg\">Bodø/Glimt</span><span class=\"sm\"> Glimt</span></span><span class=\"badge europe\" title=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret topp 4</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">22</td><td class=\"hide-s\">2</td><td class=\"hide-s\">4</td><td class=\"hide-s\">73-25</td>\n      <td class=\"gd hide-diff\">+48</td><td class=\"pts\" title=\"68 poeng nå. Maks mulig sluttsum: 74.\">68</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox green\" data-team=\"Bodø/Glimt\" title=\"7,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 7,7 av 10 for Bodø/Glimt. Vis styrkegrafen.\">7,7</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"12 av 15 poeng i de fem siste\">8,0</b></td><td class=\"odds gull hide-xs pc-hi\">88 %</td><td class=\"odds p3 pc-hi\">100 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Lillestrøm\" class=\"eu\"><td class=\"pos\" title=\"Conference League: andre kvalifiseringsrunde\">3</td><td class=\"team\"><span class=\"teamname\" data-team=\"Lillestrøm\" role=\"button\" tabindex=\"0\" title=\"Følg Lillestrøm\"><span class=\"lg\">Lillestrøm</span><span class=\"sm\"> LSK</span></span><span class=\"badge europe\" title=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret topp 4</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">16</td><td class=\"hide-s\">3</td><td class=\"hide-s\">9</td><td class=\"hide-s\">43-35</td>\n      <td class=\"gd hide-diff\">+8</td><td class=\"pts\" title=\"51 poeng nå. Maks mulig sluttsum: 57.\">51</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Lillestrøm\" title=\"4,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,9 av 10 for Lillestrøm. Vis styrkegrafen.\">4,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"15 av 15 poeng i de fem siste\">10,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-hi\">100 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Rosenborg\" class=\"eu  cut\"><td class=\"pos\" title=\"Conference League: kvalifisering\">4</td><td class=\"team\"><span class=\"teamname\" data-team=\"Rosenborg\" role=\"button\" tabindex=\"0\" title=\"Følg Rosenborg\"><span class=\"lg\">Rosenborg</span><span class=\"sm\"> RBK</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">15</td><td class=\"hide-s\">5</td><td class=\"hide-s\">8</td><td class=\"hide-s\">57-35</td>\n      <td class=\"gd hide-diff\">+22</td><td class=\"pts\" title=\"50 poeng nå. Maks mulig sluttsum: 56.\">50</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox lightgreen\" data-team=\"Rosenborg\" title=\"6,3 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 6,3 av 10 for Rosenborg. Vis styrkegrafen.\">6,3</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"13 av 15 poeng i de fem siste\">8,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-hi\">&gt;99 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Molde\" class=\"\"><td class=\"pos\">5</td><td class=\"team\"><span class=\"teamname\" data-team=\"Molde\" role=\"button\" tabindex=\"0\" title=\"Følg Molde\"><span class=\"lg\">Molde</span><span class=\"sm\"> Molde</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">29</td>\n      <td class=\"hide-s\">13</td><td class=\"hide-s\">5</td><td class=\"hide-s\">11</td><td class=\"hide-s\">70-55</td>\n      <td class=\"gd hide-diff\">+15</td><td class=\"pts\" title=\"44 poeng nå. Maks mulig sluttsum: 47.\">44</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox lightgreen\" data-team=\"Molde\" title=\"5,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 5,7 av 10 for Molde. Vis styrkegrafen.\">5,7</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"1 av 15 poeng i de fem siste\">0,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Tromsø\" class=\"\"><td class=\"pos\">6</td><td class=\"team\"><span class=\"teamname\" data-team=\"Tromsø\" role=\"button\" tabindex=\"0\" title=\"Følg Tromsø\"><span class=\"lg\">Tromsø</span><span class=\"sm\"> Tromsø</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">12</td><td class=\"hide-s\">8</td><td class=\"hide-s\">8</td><td class=\"hide-s\">48-44</td>\n      <td class=\"gd hide-diff\">+4</td><td class=\"pts\" title=\"44 poeng nå. Maks mulig sluttsum: 50.\">44</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Tromsø\" title=\"5,1 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 5,1 av 10 for Tromsø. Vis styrkegrafen.\">5,1</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b></span><b class=\"form5\" title=\"4 av 15 poeng i de fem siste\">2,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">&lt;1 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Brann\" class=\"\"><td class=\"pos\">7</td><td class=\"team\"><span class=\"teamname\" data-team=\"Brann\" role=\"button\" tabindex=\"0\" title=\"Følg Brann\"><span class=\"lg\">Brann</span><span class=\"sm\"> Brann</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">12</td><td class=\"hide-s\">3</td><td class=\"hide-s\">13</td><td class=\"hide-s\">53-47</td>\n      <td class=\"gd hide-diff\">+6</td><td class=\"pts\" title=\"39 poeng nå. Maks mulig sluttsum: 45.\">39</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Brann\" title=\"5,2 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 5,2 av 10 for Brann. Vis styrkegrafen.\">5,2</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"10 av 15 poeng i de fem siste\">6,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Fredrikstad\" class=\"\"><td class=\"pos\">8</td><td class=\"team\"><span class=\"teamname\" data-team=\"Fredrikstad\" role=\"button\" tabindex=\"0\" title=\"Følg Fredrikstad\"><span class=\"lg\">Fredrikstad</span><span class=\"sm\"> FFK</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">9</td><td class=\"hide-s\">7</td><td class=\"hide-s\">12</td><td class=\"hide-s\">35-49</td>\n      <td class=\"gd hide-diff\">-14</td><td class=\"pts\" title=\"34 poeng nå. Maks mulig sluttsum: 40.\">34</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Fredrikstad\" title=\"4,3 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,3 av 10 for Fredrikstad. Vis styrkegrafen.\">4,3</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"5 av 15 poeng i de fem siste\">3,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Vålerenga\" class=\"\"><td class=\"pos\">9</td><td class=\"team\"><span class=\"teamname\" data-team=\"Vålerenga\" role=\"button\" tabindex=\"0\" title=\"Følg Vålerenga\"><span class=\"lg\">Vålerenga</span><span class=\"sm\"> VIF</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">9</td><td class=\"hide-s\">5</td><td class=\"hide-s\">14</td><td class=\"hide-s\">46-56</td>\n      <td class=\"gd hide-diff\">-10</td><td class=\"pts\" title=\"32 poeng nå. Maks mulig sluttsum: 38.\">32</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Vålerenga\" title=\"4,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,7 av 10 for Vålerenga. Vis styrkegrafen.\">4,7</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"6 av 15 poeng i de fem siste\">4,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Sarpsborg 08\" class=\"\"><td class=\"pos\">10</td><td class=\"team\"><span class=\"teamname\" data-team=\"Sarpsborg 08\" role=\"button\" tabindex=\"0\" title=\"Følg Sarpsborg 08\"><span class=\"lg\">Sarpsborg 08</span><span class=\"sm\"> S08</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">8</td><td class=\"hide-s\">7</td><td class=\"hide-s\">13</td><td class=\"hide-s\">33-46</td>\n      <td class=\"gd hide-diff\">-13</td><td class=\"pts\" title=\"31 poeng nå. Maks mulig sluttsum: 37.\">31</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Sarpsborg 08\" title=\"4,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,9 av 10 for Sarpsborg 08. Vis styrkegrafen.\">4,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"3 av 15 poeng i de fem siste\">2,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">&lt;1 %</td></tr><tr data-team=\"HamKam\" class=\"\"><td class=\"pos\">11</td><td class=\"team\"><span class=\"teamname\" data-team=\"HamKam\" role=\"button\" tabindex=\"0\" title=\"Følg HamKam\"><span class=\"lg\">HamKam</span><span class=\"sm\"> HamKam</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">8</td><td class=\"hide-s\">7</td><td class=\"hide-s\">13</td><td class=\"hide-s\">38-55</td>\n      <td class=\"gd hide-diff\">-17</td><td class=\"pts\" title=\"31 poeng nå. Maks mulig sluttsum: 37.\">31</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox red\" data-team=\"HamKam\" title=\"3,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 3,9 av 10 for HamKam. Vis styrkegrafen.\">3,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"5 av 15 poeng i de fem siste\">3,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">&lt;1 %</td></tr><tr data-team=\"KFUM Oslo\" class=\"\"><td class=\"pos\">12</td><td class=\"team\"><span class=\"teamname\" data-team=\"KFUM Oslo\" role=\"button\" tabindex=\"0\" title=\"Følg KFUM Oslo\"><span class=\"lg\">KFUM Oslo</span><span class=\"sm\"> KFUM</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">8</td><td class=\"hide-s\">7</td><td class=\"hide-s\">13</td><td class=\"hide-s\">36-56</td>\n      <td class=\"gd hide-diff\">-20</td><td class=\"pts\" title=\"31 poeng nå. Maks mulig sluttsum: 37.\">31</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"KFUM Oslo\" title=\"4,0 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,0 av 10 for KFUM Oslo. Vis styrkegrafen.\">4,0</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"2 av 15 poeng i de fem siste\">1,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">&lt;1 %</td></tr><tr data-team=\"Sandefjord\" class=\"cut\"><td class=\"pos\">13</td><td class=\"team\"><span class=\"teamname\" data-team=\"Sandefjord\" role=\"button\" tabindex=\"0\" title=\"Følg Sandefjord\"><span class=\"lg\">Sandefjord</span><span class=\"sm\"> Sandefjord</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">7</td><td class=\"hide-s\">9</td><td class=\"hide-s\">12</td><td class=\"hide-s\">35-43</td>\n      <td class=\"gd hide-diff\">-8</td><td class=\"pts\" title=\"30 poeng nå. Maks mulig sluttsum: 36.\">30</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Sandefjord\" title=\"4,4 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,4 av 10 for Sandefjord. Vis styrkegrafen.\">4,4</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b></span><b class=\"form5\" title=\"6 av 15 poeng i de fem siste\">4,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">&lt;1 %</td></tr><tr data-team=\"Kristiansund\" class=\"playoff\"><td class=\"pos\">14</td><td class=\"team\"><span class=\"teamname\" data-team=\"Kristiansund\" role=\"button\" tabindex=\"0\" title=\"Følg Kristiansund\"><span class=\"lg\">Kristiansund</span><span class=\"sm\"> KBK</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">7</td><td class=\"hide-s\">6</td><td class=\"hide-s\">15</td><td class=\"hide-s\">32-55</td>\n      <td class=\"gd hide-diff\">-23</td><td class=\"pts\" title=\"27 poeng nå. Maks mulig sluttsum: 33.\">27</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox red\" data-team=\"Kristiansund\" title=\"3,8 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 3,8 av 10 for Kristiansund. Vis styrkegrafen.\">3,8</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"8 av 15 poeng i de fem siste\">5,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-mid\">34 %</td></tr><tr data-team=\"Aalesund\" class=\"ned\"><td class=\"pos\">15</td><td class=\"team\"><span class=\"teamname\" data-team=\"Aalesund\" role=\"button\" tabindex=\"0\" title=\"Følg Aalesund\"><span class=\"lg\">Aalesund</span><span class=\"sm\"> Aalesund</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">5</td><td class=\"hide-s\">10</td><td class=\"hide-s\">13</td><td class=\"hide-s\">50-66</td>\n      <td class=\"gd hide-diff\">-16</td><td class=\"pts\" title=\"25 poeng nå. Maks mulig sluttsum: 31.\">25</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Aalesund\" title=\"4,3 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,3 av 10 for Aalesund. Vis styrkegrafen.\">4,3</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"1 av 15 poeng i de fem siste\">0,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-hi\">89 %</td></tr><tr data-team=\"Start\" class=\"ned\"><td class=\"pos\">16</td><td class=\"team\"><span class=\"teamname\" data-team=\"Start\" role=\"button\" tabindex=\"0\" title=\"Følg Start\"><span class=\"lg\">Start</span><span class=\"sm\"> Start</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">7</td><td class=\"hide-s\">4</td><td class=\"hide-s\">17</td><td class=\"hide-s\">31-61</td>\n      <td class=\"gd hide-diff\">-30</td><td class=\"pts\" title=\"25 poeng nå. Maks mulig sluttsum: 31.\">25</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox red\" data-team=\"Start\" title=\"4,0 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,0 av 10 for Start. Vis styrkegrafen.\">4,0</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"9 av 15 poeng i de fem siste\">6,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-hi\">76 %</td></tr>",
+  "rader_html": "<tr data-team=\"Bodø/Glimt\" class=\"cl\"><td class=\"pos\" title=\"Champions League: playoff-runden\">1</td><td class=\"team\"><span class=\"teamname\" data-team=\"Bodø/Glimt\" role=\"button\" tabindex=\"0\" title=\"Følg Bodø/Glimt\"><span class=\"lg\">Bodø/Glimt</span><span class=\"sm\"> Glimt</span></span><span class=\"badge europe\" title=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret topp 4</span></span></td><td class=\"spilt\">29</td>\n      <td class=\"hide-s\">23</td><td class=\"hide-s\">2</td><td class=\"hide-s\">4</td><td class=\"hide-s\">77-26</td>\n      <td class=\"gd hide-diff\">+51</td><td class=\"pts\" title=\"71 poeng nå. Maks mulig sluttsum: 74.\">71</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox green\" data-team=\"Bodø/Glimt\" title=\"7,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 7,7 av 10 for Bodø/Glimt. Vis styrkegrafen.\">7,7</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"15 av 15 poeng i de fem siste\">10,0</b></td><td class=\"odds gull hide-xs pc-hi\">95 %</td><td class=\"odds p3 pc-hi\">100 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Viking\" class=\"cl\"><td class=\"pos\" title=\"Champions League: andre kvalifiseringsrunde\">2</td><td class=\"team\"><span class=\"teamname\" data-team=\"Viking\" role=\"button\" tabindex=\"0\" title=\"Følg Viking\"><span class=\"lg\">Viking</span><span class=\"sm\"> Viking</span></span><span class=\"badge europe\" title=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret topp 4</span></span></td><td class=\"spilt\">29</td>\n      <td class=\"hide-s\">22</td><td class=\"hide-s\">2</td><td class=\"hide-s\">5</td><td class=\"hide-s\">83-35</td>\n      <td class=\"gd hide-diff\">+48</td><td class=\"pts\" title=\"68 poeng nå. Maks mulig sluttsum: 71.\">68</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox green\" data-team=\"Viking\" title=\"6,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 6,9 av 10 for Viking. Vis styrkegrafen.\">6,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"9 av 15 poeng i de fem siste\">6,0</b></td><td class=\"odds gull hide-xs pc-mid\">5 %</td><td class=\"odds p3 pc-hi\">100 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Lillestrøm\" class=\"eu\"><td class=\"pos\" title=\"Conference League: andre kvalifiseringsrunde\">3</td><td class=\"team\"><span class=\"teamname\" data-team=\"Lillestrøm\" role=\"button\" tabindex=\"0\" title=\"Følg Lillestrøm\"><span class=\"lg\">Lillestrøm</span><span class=\"sm\"> LSK</span></span><span class=\"badge europe\" title=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret topp 4: kan ikke havne lavere enn 4. plass.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret topp 4</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">16</td><td class=\"hide-s\">3</td><td class=\"hide-s\">9</td><td class=\"hide-s\">43-35</td>\n      <td class=\"gd hide-diff\">+8</td><td class=\"pts\" title=\"51 poeng nå. Maks mulig sluttsum: 57.\">51</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Lillestrøm\" title=\"4,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,9 av 10 for Lillestrøm. Vis styrkegrafen.\">4,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"15 av 15 poeng i de fem siste\">10,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-hi\">100 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Rosenborg\" class=\"eu  cut\"><td class=\"pos\" title=\"Conference League: kvalifisering\">4</td><td class=\"team\"><span class=\"teamname\" data-team=\"Rosenborg\" role=\"button\" tabindex=\"0\" title=\"Følg Rosenborg\"><span class=\"lg\">Rosenborg</span><span class=\"sm\"> RBK</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">15</td><td class=\"hide-s\">5</td><td class=\"hide-s\">8</td><td class=\"hide-s\">57-35</td>\n      <td class=\"gd hide-diff\">+22</td><td class=\"pts\" title=\"50 poeng nå. Maks mulig sluttsum: 56.\">50</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox lightgreen\" data-team=\"Rosenborg\" title=\"6,2 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 6,2 av 10 for Rosenborg. Vis styrkegrafen.\">6,2</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"13 av 15 poeng i de fem siste\">8,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-hi\">&gt;99 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Molde\" class=\"\"><td class=\"pos\">5</td><td class=\"team\"><span class=\"teamname\" data-team=\"Molde\" role=\"button\" tabindex=\"0\" title=\"Følg Molde\"><span class=\"lg\">Molde</span><span class=\"sm\"> Molde</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">29</td>\n      <td class=\"hide-s\">13</td><td class=\"hide-s\">5</td><td class=\"hide-s\">11</td><td class=\"hide-s\">70-55</td>\n      <td class=\"gd hide-diff\">+15</td><td class=\"pts\" title=\"44 poeng nå. Maks mulig sluttsum: 47.\">44</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox lightgreen\" data-team=\"Molde\" title=\"5,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 5,7 av 10 for Molde. Vis styrkegrafen.\">5,7</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"1 av 15 poeng i de fem siste\">0,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Tromsø\" class=\"\"><td class=\"pos\">6</td><td class=\"team\"><span class=\"teamname\" data-team=\"Tromsø\" role=\"button\" tabindex=\"0\" title=\"Følg Tromsø\"><span class=\"lg\">Tromsø</span><span class=\"sm\"> Tromsø</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">12</td><td class=\"hide-s\">8</td><td class=\"hide-s\">8</td><td class=\"hide-s\">48-44</td>\n      <td class=\"gd hide-diff\">+4</td><td class=\"pts\" title=\"44 poeng nå. Maks mulig sluttsum: 50.\">44</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Tromsø\" title=\"5,1 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 5,1 av 10 for Tromsø. Vis styrkegrafen.\">5,1</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b></span><b class=\"form5\" title=\"4 av 15 poeng i de fem siste\">2,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">&lt;1 %</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Brann\" class=\"\"><td class=\"pos\">7</td><td class=\"team\"><span class=\"teamname\" data-team=\"Brann\" role=\"button\" tabindex=\"0\" title=\"Følg Brann\"><span class=\"lg\">Brann</span><span class=\"sm\"> Brann</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">12</td><td class=\"hide-s\">3</td><td class=\"hide-s\">13</td><td class=\"hide-s\">53-47</td>\n      <td class=\"gd hide-diff\">+6</td><td class=\"pts\" title=\"39 poeng nå. Maks mulig sluttsum: 45.\">39</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Brann\" title=\"5,2 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 5,2 av 10 for Brann. Vis styrkegrafen.\">5,2</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"10 av 15 poeng i de fem siste\">6,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Fredrikstad\" class=\"\"><td class=\"pos\">8</td><td class=\"team\"><span class=\"teamname\" data-team=\"Fredrikstad\" role=\"button\" tabindex=\"0\" title=\"Følg Fredrikstad\"><span class=\"lg\">Fredrikstad</span><span class=\"sm\"> FFK</span></span><span class=\"badge safe\" title=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\" role=\"button\" tabindex=\"0\" aria-label=\"Sikret plass: kan verken rykke ned eller havne i kvalik.\"><span class=\"bi\" aria-hidden=\"true\"></span><span class=\"bt\">Sikret plass</span></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">9</td><td class=\"hide-s\">7</td><td class=\"hide-s\">12</td><td class=\"hide-s\">35-49</td>\n      <td class=\"gd hide-diff\">-14</td><td class=\"pts\" title=\"34 poeng nå. Maks mulig sluttsum: 40.\">34</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Fredrikstad\" title=\"4,3 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,3 av 10 for Fredrikstad. Vis styrkegrafen.\">4,3</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"5 av 15 poeng i de fem siste\">3,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Vålerenga\" class=\"\"><td class=\"pos\">9</td><td class=\"team\"><span class=\"teamname\" data-team=\"Vålerenga\" role=\"button\" tabindex=\"0\" title=\"Følg Vålerenga\"><span class=\"lg\">Vålerenga</span><span class=\"sm\"> VIF</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">9</td><td class=\"hide-s\">5</td><td class=\"hide-s\">14</td><td class=\"hide-s\">46-56</td>\n      <td class=\"gd hide-diff\">-10</td><td class=\"pts\" title=\"32 poeng nå. Maks mulig sluttsum: 38.\">32</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Vålerenga\" title=\"4,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,7 av 10 for Vålerenga. Vis styrkegrafen.\">4,7</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"6 av 15 poeng i de fem siste\">4,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Sarpsborg 08\" class=\"\"><td class=\"pos\">10</td><td class=\"team\"><span class=\"teamname\" data-team=\"Sarpsborg 08\" role=\"button\" tabindex=\"0\" title=\"Følg Sarpsborg 08\"><span class=\"lg\">Sarpsborg 08</span><span class=\"sm\"> S08</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">8</td><td class=\"hide-s\">7</td><td class=\"hide-s\">13</td><td class=\"hide-s\">33-46</td>\n      <td class=\"gd hide-diff\">-13</td><td class=\"pts\" title=\"31 poeng nå. Maks mulig sluttsum: 37.\">31</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Sarpsborg 08\" title=\"4,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,9 av 10 for Sarpsborg 08. Vis styrkegrafen.\">4,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"3 av 15 poeng i de fem siste\">2,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"HamKam\" class=\"\"><td class=\"pos\">11</td><td class=\"team\"><span class=\"teamname\" data-team=\"HamKam\" role=\"button\" tabindex=\"0\" title=\"Følg HamKam\"><span class=\"lg\">HamKam</span><span class=\"sm\"> HamKam</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">8</td><td class=\"hide-s\">7</td><td class=\"hide-s\">13</td><td class=\"hide-s\">38-55</td>\n      <td class=\"gd hide-diff\">-17</td><td class=\"pts\" title=\"31 poeng nå. Maks mulig sluttsum: 37.\">31</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox red\" data-team=\"HamKam\" title=\"3,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 3,9 av 10 for HamKam. Vis styrkegrafen.\">3,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"5 av 15 poeng i de fem siste\">3,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"KFUM Oslo\" class=\"\"><td class=\"pos\">12</td><td class=\"team\"><span class=\"teamname\" data-team=\"KFUM Oslo\" role=\"button\" tabindex=\"0\" title=\"Følg KFUM Oslo\"><span class=\"lg\">KFUM Oslo</span><span class=\"sm\"> KFUM</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">8</td><td class=\"hide-s\">7</td><td class=\"hide-s\">13</td><td class=\"hide-s\">36-56</td>\n      <td class=\"gd hide-diff\">-20</td><td class=\"pts\" title=\"31 poeng nå. Maks mulig sluttsum: 37.\">31</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"KFUM Oslo\" title=\"4,0 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,0 av 10 for KFUM Oslo. Vis styrkegrafen.\">4,0</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"2 av 15 poeng i de fem siste\">1,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">–</td></tr><tr data-team=\"Sandefjord\" class=\"cut\"><td class=\"pos\">13</td><td class=\"team\"><span class=\"teamname\" data-team=\"Sandefjord\" role=\"button\" tabindex=\"0\" title=\"Følg Sandefjord\"><span class=\"lg\">Sandefjord</span><span class=\"sm\"> Sandefjord</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">7</td><td class=\"hide-s\">9</td><td class=\"hide-s\">12</td><td class=\"hide-s\">35-43</td>\n      <td class=\"gd hide-diff\">-8</td><td class=\"pts\" title=\"30 poeng nå. Maks mulig sluttsum: 36.\">30</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Sandefjord\" title=\"4,4 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,4 av 10 for Sandefjord. Vis styrkegrafen.\">4,4</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"D\" title=\"Uavgjort\"></b></span><b class=\"form5\" title=\"6 av 15 poeng i de fem siste\">4,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-zero\">&lt;1 %</td></tr><tr data-team=\"Kristiansund\" class=\"playoff\"><td class=\"pos\">14</td><td class=\"team\"><span class=\"teamname\" data-team=\"Kristiansund\" role=\"button\" tabindex=\"0\" title=\"Følg Kristiansund\"><span class=\"lg\">Kristiansund</span><span class=\"sm\"> KBK</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">7</td><td class=\"hide-s\">6</td><td class=\"hide-s\">15</td><td class=\"hide-s\">32-55</td>\n      <td class=\"gd hide-diff\">-23</td><td class=\"pts\" title=\"27 poeng nå. Maks mulig sluttsum: 33.\">27</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox red\" data-team=\"Kristiansund\" title=\"3,8 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 3,8 av 10 for Kristiansund. Vis styrkegrafen.\">3,8</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"D\" title=\"Uavgjort\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"8 av 15 poeng i de fem siste\">5,3</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-mid\">32 %</td></tr><tr data-team=\"Aalesund\" class=\"ned\"><td class=\"pos\">15</td><td class=\"team\"><span class=\"teamname\" data-team=\"Aalesund\" role=\"button\" tabindex=\"0\" title=\"Følg Aalesund\"><span class=\"lg\">Aalesund</span><span class=\"sm\"> Aalesund</span></span><span class=\"badge\"></span></td><td class=\"spilt\">29</td>\n      <td class=\"hide-s\">5</td><td class=\"hide-s\">10</td><td class=\"hide-s\">14</td><td class=\"hide-s\">51-70</td>\n      <td class=\"gd hide-diff\">-19</td><td class=\"pts\" title=\"25 poeng nå. Maks mulig sluttsum: 28.\">25</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox yellow\" data-team=\"Aalesund\" title=\"4,2 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 4,2 av 10 for Aalesund. Vis styrkegrafen.\">4,2</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"D\" title=\"Uavgjort\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b></span><b class=\"form5\" title=\"1 av 15 poeng i de fem siste\">0,7</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-hi\">93 %</td></tr><tr data-team=\"Start\" class=\"ned\"><td class=\"pos\">16</td><td class=\"team\"><span class=\"teamname\" data-team=\"Start\" role=\"button\" tabindex=\"0\" title=\"Følg Start\"><span class=\"lg\">Start</span><span class=\"sm\"> Start</span></span><span class=\"badge\"></span></td><td class=\"spilt\">28</td>\n      <td class=\"hide-s\">7</td><td class=\"hide-s\">4</td><td class=\"hide-s\">17</td><td class=\"hide-s\">31-61</td>\n      <td class=\"gd hide-diff\">-30</td><td class=\"pts\" title=\"25 poeng nå. Maks mulig sluttsum: 31.\">25</td>\n      <td class=\"formcol\"><button type=\"button\" class=\"formbox red\" data-team=\"Start\" title=\"3,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen.\" aria-label=\"Styrke 3,9 av 10 for Start. Vis styrkegrafen.\">3,9</button></td>\n      <td class=\"hide-s form5col\"><span class=\"form\"><b class=\"W\" title=\"Seier\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"L\" title=\"Tap\"></b><b class=\"W\" title=\"Seier\"></b><b class=\"W\" title=\"Seier\"></b></span><b class=\"form5\" title=\"9 av 15 poeng i de fem siste\">6,0</b></td><td class=\"odds gull hide-xs pc-zero\">–</td><td class=\"odds p3 pc-zero\">–</td><td class=\"odds ned pc-hi\">75 %</td></tr>",
   "rader": [
    {
     "plass": 1,
-    "lag": "Viking",
-    "kort": "Viking",
+    "lag": "Bodø/Glimt",
+    "kort": "Glimt",
     "kamper": 29,
-    "v": 22,
+    "v": 23,
     "u": 2,
-    "t": 5,
-    "maal_for": 83,
-    "maal_mot": 35,
-    "diff": 48,
-    "poeng": 68,
-    "poeng_vist": "68",
+    "t": 4,
+    "maal_for": 77,
+    "maal_mot": 26,
+    "diff": 51,
+    "poeng": 71,
+    "poeng_vist": "71",
     "igjen": 1,
-    "maks": 71,
+    "maks": 74,
     "sjanser": {
      "gull": {
-      "vist": "12 %",
-      "andel": 0.12422,
+      "vist": "95 %",
+      "andel": 0.94911,
       "avgjort": 0
      },
      "europa": {
@@ -71,23 +71,23 @@
    },
    {
     "plass": 2,
-    "lag": "Bodø/Glimt",
-    "kort": "Glimt",
-    "kamper": 28,
+    "lag": "Viking",
+    "kort": "Viking",
+    "kamper": 29,
     "v": 22,
     "u": 2,
-    "t": 4,
-    "maal_for": 73,
-    "maal_mot": 25,
+    "t": 5,
+    "maal_for": 83,
+    "maal_mot": 35,
     "diff": 48,
     "poeng": 68,
     "poeng_vist": "68",
-    "igjen": 2,
-    "maks": 74,
+    "igjen": 1,
+    "maks": 71,
     "sjanser": {
      "gull": {
-      "vist": "88 %",
-      "andel": 0.87578,
+      "vist": "5 %",
+      "andel": 0.05089,
       "avgjort": 0
      },
      "europa": {
@@ -360,9 +360,9 @@
       "avgjort": -1
      },
      "ned": {
-      "vist": "<1 %",
-      "andel": 0.00033,
-      "avgjort": 0
+      "vist": "–",
+      "andel": 0,
+      "avgjort": -1
      }
     }
    },
@@ -393,9 +393,9 @@
       "avgjort": -1
      },
      "ned": {
-      "vist": "<1 %",
-      "andel": 0.00096,
-      "avgjort": 0
+      "vist": "–",
+      "andel": 0,
+      "avgjort": -1
      }
     }
    },
@@ -426,9 +426,9 @@
       "avgjort": -1
      },
      "ned": {
-      "vist": "<1 %",
-      "andel": 0.00136,
-      "avgjort": 0
+      "vist": "–",
+      "andel": 0,
+      "avgjort": -1
      }
     }
    },
@@ -460,7 +460,7 @@
      },
      "ned": {
       "vist": "<1 %",
-      "andel": 0.00101,
+      "andel": 0,
       "avgjort": 0
      }
     }
@@ -492,8 +492,8 @@
       "avgjort": -1
      },
      "ned": {
-      "vist": "34 %",
-      "andel": 0.34454,
+      "vist": "32 %",
+      "andel": 0.32053,
       "avgjort": 0
      }
     }
@@ -502,17 +502,17 @@
     "plass": 15,
     "lag": "Aalesund",
     "kort": "Aalesund",
-    "kamper": 28,
+    "kamper": 29,
     "v": 5,
     "u": 10,
-    "t": 13,
-    "maal_for": 50,
-    "maal_mot": 66,
-    "diff": -16,
+    "t": 14,
+    "maal_for": 51,
+    "maal_mot": 70,
+    "diff": -19,
     "poeng": 25,
     "poeng_vist": "25",
-    "igjen": 2,
-    "maks": 31,
+    "igjen": 1,
+    "maks": 28,
     "sjanser": {
      "gull": {
       "vist": "–",
@@ -525,8 +525,8 @@
       "avgjort": -1
      },
      "ned": {
-      "vist": "89 %",
-      "andel": 0.89107,
+      "vist": "93 %",
+      "andel": 0.93412,
       "avgjort": 0
      }
     }
@@ -558,8 +558,8 @@
       "avgjort": -1
      },
      "ned": {
-      "vist": "76 %",
-      "andel": 0.76073,
+      "vist": "75 %",
+      "andel": 0.74535,
       "avgjort": 0
      }
     }
@@ -577,15 +577,15 @@
    "lag": [
     {
      "lag": "Bodø/Glimt",
-     "sporsmal": "Hvorfor har Bodø/Glimt 88 % sjanse for gull?",
-     "hvorfor": "Bodø/Glimt har like mange poeng som serieleder Viking, men har en kamp til gode. Bodø/Glimt er litt sterkere ifølge modellen (7,7 mot 6,9).\n\nI simuleringene ender Bodø/Glimt i snitt på 73 poeng mot 71 for Viking, og vinner serien i 88 % av dem.",
-     "kamper": "Disse kampene påvirker Bodø/Glimts gullsjanse mest. Nå: 88 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nSeier: 94 % (+6 prosentpoeng)\nUavgjort: 81 % (−7 prosentpoeng)\nTap: 28 % (−60 prosentpoeng)\n\nAalesund mot Bodø/Glimt, runde 29, lørdag 5. des\nSeier: 95 % (+7 prosentpoeng)\nUavgjort: 84 % (−4 prosentpoeng)\nTap: 29 % (−59 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nViking vinner: 85 % (−3 prosentpoeng)\nUavgjort: 97 % (+9 prosentpoeng)\nHamKam vinner: 99 % (+11 prosentpoeng)"
+     "sporsmal": "Hvorfor har Bodø/Glimt 95 % sjanse for gull?",
+     "hvorfor": "Bodø/Glimt ligger tre poeng foran Viking på andreplassen og er litt sterkere ifølge modellen (7,7 mot 6,9).\n\nI simuleringene ender Bodø/Glimt i snitt på 74 poeng mot 71 for Viking, og vinner serien i 95 % av dem.",
+     "kamper": "Disse kampene påvirker Bodø/Glimts gullsjanse mest. Nå: 95 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nSeier: >99 % (+5 prosentpoeng)\nUavgjort: >99 % (+5 prosentpoeng)\nTap: 30 % (−65 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nViking vinner: 94 % (endrer lite)\nUavgjort: >99 % (+5 prosentpoeng)\nHamKam vinner: >99 % (+5 prosentpoeng)"
     },
     {
      "lag": "Viking",
-     "sporsmal": "Hvorfor har Viking 12 % sjanse for gull?",
-     "hvorfor": "Viking har like mange poeng som Bodø/Glimt på andreplassen. Bodø/Glimt har en kamp til gode. Viking er litt svakere ifølge modellen (6,9 mot 7,7).\n\nI simuleringene ender Viking i snitt på 71 poeng mot 73 for Bodø/Glimt, og vinner serien i 12 % av dem.",
-     "kamper": "Disse kampene påvirker Vikings gullsjanse mest. Nå: 12 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nBodø/Glimt vinner: 6 % (−6 prosentpoeng)\nUavgjort: 19 % (+7 prosentpoeng)\nSarpsborg 08 vinner: 72 % (+60 prosentpoeng)\n\nAalesund mot Bodø/Glimt, runde 29, lørdag 5. des\nAalesund vinner: 71 % (+59 prosentpoeng)\nUavgjort: 16 % (+4 prosentpoeng)\nBodø/Glimt vinner: 5 % (−7 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nSeier: 15 % (+3 prosentpoeng)\nUavgjort: 3 % (−9 prosentpoeng)\nTap: 1 % (−11 prosentpoeng)"
+     "sporsmal": "Hvorfor har Viking 5 % sjanse for gull?",
+     "hvorfor": "Viking ligger tre poeng bak serieleder Bodø/Glimt og er litt svakere ifølge modellen (6,9 mot 7,7).\n\nI simuleringene ender Viking i snitt på 71 poeng mot 74 for Bodø/Glimt, og vinner serien i 5 % av dem.",
+     "kamper": "Disse kampene påvirker Vikings gullsjanse mest. Nå: 5 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nBodø/Glimt vinner: <1 % (−5 prosentpoeng)\nUavgjort: <1 % (−5 prosentpoeng)\nSarpsborg 08 vinner: 70 % (+65 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nSeier: 6 % (endrer lite)\nUavgjort: <1 % (−5 prosentpoeng)\nTap: <1 % (−5 prosentpoeng)"
     }
    ]
   },
@@ -594,45 +594,45 @@
    "lag": [
     {
      "lag": "Aalesund",
-     "sporsmal": "Hvorfor har Aalesund 89 % sjanse for nedrykk?",
-     "hvorfor": "Aalesund ligger fem poeng bak Sandefjord på 13. plass og er omtrent like sterke ifølge modellen (4,3 mot 4,4). Kristiansund er også med i kampen om å unngå nedrykk. Aalesund har også et tøffere restprogram: motstanderne har i snitt 67 % vinnersjanse, mot 35 % for Sandefjord.\n\nI simuleringene ender Aalesund i snitt på 26 poeng mot 33 for Sandefjord, og rykker ned direkte i 89 % av dem.",
-     "kamper": "Disse kampene påvirker Aalesunds nedrykksfare mest. Nå: 89 %\n\nAalesund mot Bodø/Glimt, runde 29, lørdag 5. des\nSeier: 53 % (−36 prosentpoeng)\nUavgjort: 90 % (endrer lite)\nTap: 93 % (+4 prosentpoeng)\n\nBrann mot Aalesund, runde 30, søndag 13. des\nSeier: 65 % (−24 prosentpoeng)\nUavgjort: 96 % (+7 prosentpoeng)\nTap: 97 % (+8 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 98 % (+9 prosentpoeng)\nUavgjort: 87 % (−2 prosentpoeng)\nLillestrøm vinner: 83 % (−6 prosentpoeng)"
+     "sporsmal": "Hvorfor kan Aalesund ikke lenger unngå både nedrykk og kvalik?",
+     "hvorfor": "Aalesund ligger på 15. plass med 25 poeng, fem bak Sandefjord på 13. plass. Selv om Aalesund vinner den siste kampen, ender de på 28 poeng. Av de 14 lagene foran har 13 allerede mer enn 28 poeng. Det er matematisk avgjort.",
+     "kamper": "Aalesund kan ikke lenger unngå både nedrykk og kvalik. Aalesund ligger på 15. plass med 25 poeng, fem bak Sandefjord på 13. plass. Selv om Aalesund vinner den siste kampen, ender de på 28 poeng. Av de 14 lagene foran har 13 allerede mer enn 28 poeng. Det er matematisk avgjort."
     },
     {
      "lag": "Start",
-     "sporsmal": "Hvorfor har Start 76 % sjanse for nedrykk?",
-     "hvorfor": "Start ligger fem poeng bak Sandefjord på 13. plass og er litt svakere ifølge modellen (4,0 mot 4,4). Kristiansund og Aalesund er også med i kampen om å unngå nedrykk. Start har også et tøffere restprogram: motstanderne har i snitt 46 % vinnersjanse, mot 35 % for Sandefjord.\n\nI simuleringene ender Start i snitt på 27 poeng mot 33 for Sandefjord, og rykker ned direkte i 76 % av dem.",
-     "kamper": "Disse kampene påvirker Starts nedrykksfare mest. Nå: 76 %\n\nTromsø mot Start, runde 29, søndag 6. des\nSeier: 45 % (−31 prosentpoeng)\nUavgjort: 71 % (−5 prosentpoeng)\nTap: 86 % (+10 prosentpoeng)\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: 53 % (−23 prosentpoeng)\nUavgjort: 94 % (+18 prosentpoeng)\nTap: >99 % (+24 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 92 % (+16 prosentpoeng)\nUavgjort: 82 % (+6 prosentpoeng)\nLillestrøm vinner: 59 % (−17 prosentpoeng)"
+     "sporsmal": "Hvorfor har Start 75 % sjanse for nedrykk?",
+     "hvorfor": "Start ligger fem poeng bak Sandefjord på 13. plass og er litt svakere ifølge modellen (3,9 mot 4,4). Kristiansund og Aalesund er også med i kampen om å unngå nedrykk. Start har også et tøffere restprogram: motstanderne har i snitt 46 % vinnersjanse, mot 35 % for Sandefjord.\n\nI simuleringene ender Start i snitt på 27 poeng mot 33 for Sandefjord, og rykker ned direkte i 75 % av dem.",
+     "kamper": "Disse kampene påvirker Starts nedrykksfare mest. Nå: 75 %\n\nTromsø mot Start, runde 29, søndag 6. des\nSeier: 43 % (−32 prosentpoeng)\nUavgjort: 69 % (−6 prosentpoeng)\nTap: 85 % (+10 prosentpoeng)\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: 50 % (−25 prosentpoeng)\nUavgjort: 93 % (+18 prosentpoeng)\nTap: >99 % (+25 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 92 % (+17 prosentpoeng)\nUavgjort: 81 % (+6 prosentpoeng)\nLillestrøm vinner: 56 % (−19 prosentpoeng)"
     },
     {
      "lag": "Kristiansund",
-     "sporsmal": "Hvorfor har Kristiansund 34 % sjanse for nedrykk?",
-     "hvorfor": "Kristiansund leder Aalesund 27-25 i poeng, med 2 kamper igjen. Modellen gir Aalesund et lite overtak (styrke 3,8 mot 4,3). Formen nå er 5,3 mot 0,7 av 10. Kristiansund har også et lettere restprogram: motstanderne har i snitt 44 % vinnersjanse, mot 67 % for Aalesund.\n\nI simuleringene ender Kristiansund i snitt på 29 poeng mot 26 for Aalesund, og rykker ned direkte i 34 % av dem.",
-     "kamper": "Disse kampene påvirker Kristiansunds nedrykksfare mest. Nå: 34 %\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: 1 % (−33 prosentpoeng)\nUavgjort: 20 % (−14 prosentpoeng)\nTap: 62 % (+28 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nSeier: 9 % (−25 prosentpoeng)\nUavgjort: 31 % (−3 prosentpoeng)\nTap: 59 % (+25 prosentpoeng)\n\nTromsø mot Start, runde 29, søndag 6. des\nTromsø vinner: 28 % (−6 prosentpoeng)\nUavgjort: 35 % (endrer lite)\nStart vinner: 58 % (+24 prosentpoeng)"
+     "sporsmal": "Hvorfor har Kristiansund 32 % sjanse for nedrykk?",
+     "hvorfor": "Kristiansund leder Aalesund 27-25 i poeng og har i tillegg en kamp til gode. Kristiansund har 2 kamper igjen. Modellen gir Aalesund et lite overtak (styrke 3,8 mot 4,2). Formen nå er 5,3 mot 0,7 av 10. Kristiansund har også et lettere restprogram: motstanderne har i snitt 44 % vinnersjanse, mot 55 % for Aalesund.\n\nI simuleringene ender Kristiansund i snitt på 29 poeng mot 26 for Aalesund, og rykker ned direkte i 32 % av dem.",
+     "kamper": "Disse kampene påvirker Kristiansunds nedrykksfare mest. Nå: 32 %\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: <1 % (−32 prosentpoeng)\nUavgjort: 15 % (−17 prosentpoeng)\nTap: 60 % (+28 prosentpoeng)\n\nTromsø mot Start, runde 29, søndag 6. des\nTromsø vinner: 25 % (−7 prosentpoeng)\nUavgjort: 33 % (endrer lite)\nStart vinner: 57 % (+25 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nSeier: 8 % (−24 prosentpoeng)\nUavgjort: 26 % (−6 prosentpoeng)\nTap: 56 % (+24 prosentpoeng)"
     }
    ]
   }
  },
  "statisk": {
   "ligameny": "<a href=\"/eliteserien/\" aria-current=\"page\">Eliteserien</a><a href=\"/obos/\" data-league=\"obos\" title=\"Opprykk, opprykkskvalifisering og nedrykk\">OBOS-ligaen</a>",
-  "stempel": "Alle kamper til og med fredag 4. desember er lagt inn. Neste sjekk etter kampen Aalesund-Glimt lørdag 5. desember kl. 16.00.",
+  "stempel": "Siste resultat: Aalesund 1-4 Bodø/Glimt, lørdag 5.12. Sist sjekket lørdag 5.12 kl. 18.11.",
   "forklaring": "<span class=\"cl\"><i></i>Champions League-kvalifisering (1 og 2)</span><span class=\"eu\"><i></i>Conference League-kvalifisering (3 og 4)</span><span class=\"q\"><i></i>Kvalik (14)</span><span class=\"n\"><i></i>Nedrykk (15 og 16)</span><span class=\"lnote\">Europa League-plassen går til cupvinneren, ikke til en tabellplassering.</span>",
-  "nestekamp": "<section class=\"panel nextmatch\" id=\"nextMatch\" data-id=\"m29_1\">\n      <div class=\"panel-head\">\n        <h2><span class=\"h-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"m12 8 3.6 2.6-1.4 4.2H9.8l-1.4-4.2L12 8Z\"></path></svg></span>Neste kamp</h2>\n        <button type=\"button\" class=\"head-link\" id=\"nmAll\">Se alle kamper →</button>\n      </div>\n      <div class=\"nm-body\">\n        <p class=\"nm-res\" id=\"nmRes\" hidden=\"\"></p>\n        <p class=\"nm-when\" id=\"nmWhen\">Lørdag 5. desember kl. 16:00 · runde 29</p>\n        <div class=\"nm-teams\"><span id=\"nmHome\">Aalesund</span><span class=\"nm-dash\">–</span><span id=\"nmAway\">Bodø/Glimt</span></div>\n        <div class=\"nm-hub\" id=\"nmHub\">\n          <button type=\"button\" data-q=\"H\">H 9 %</button><button type=\"button\" data-q=\"U\">U 12 %</button><button type=\"button\" data-q=\"B\">B 78 %</button>\n        </div>\n        <p class=\"nm-impact\" id=\"nmImpact\" hidden=\"\"></p>\n      </div>\n    </section>",
+  "nestekamp": "<section class=\"panel nextmatch\" id=\"nextMatch\" data-id=\"m29_2\">\n      <div class=\"panel-head\">\n        <h2><span class=\"h-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"m12 8 3.6 2.6-1.4 4.2H9.8l-1.4-4.2L12 8Z\"></path></svg></span>Neste kamp</h2>\n        <button type=\"button\" class=\"head-link\" id=\"nmAll\">Se alle kamper →</button>\n      </div>\n      <div class=\"nm-body\">\n        <p class=\"nm-res\" id=\"nmRes\" hidden=\"\"></p>\n        <p class=\"nm-when\" id=\"nmWhen\">Lørdag 5. desember kl. 18:00 · runde 29</p>\n        <div class=\"nm-teams\"><span id=\"nmHome\">Vålerenga</span><span class=\"nm-dash\">–</span><span id=\"nmAway\">Rosenborg</span></div>\n        <div class=\"nm-hub\" id=\"nmHub\">\n          <button type=\"button\" data-q=\"H\">H 25 %</button><button type=\"button\" data-q=\"U\">U 21 %</button><button type=\"button\" data-q=\"B\">B 54 %</button>\n        </div>\n        <p class=\"nm-impact\" id=\"nmImpact\" hidden=\"\"></p>\n      </div>\n    </section>",
   "sporsmalsliste": "<div class=\"qa-item\"><button data-id=\"keyround\">Hva er rundens viktigste kamp i ligaen?</button></div><div class=\"qa-item\"><button data-id=\"runin\">Hvem har det tøffeste restprogrammet?</button></div><div class=\"qa-item\"><button data-id=\"luck\">Hvem har slått oddsene, og hvem har skuffet?</button></div>",
-  "forrigerunde": "<div class=\"round\"><div class=\"match played\" data-home=\"Molde\" data-away=\"Viking\" title=\"Spilt fredag 4. desember, ligger i tabellen\"><span class=\"when\"><span class=\"t\">19:00</span></span><span class=\"home\">Molde</span><span class=\"score\">3</span><span class=\"colon\">-</span><span class=\"score\">5</span><span class=\"away\">Viking</span><span class=\"done\">4. des</span></div></div>",
+  "forrigerunde": "<div class=\"round\"><div class=\"match played\" data-home=\"Molde\" data-away=\"Viking\" title=\"Spilt fredag 4. desember, ligger i tabellen\"><span class=\"when\"><span class=\"t\">19:00</span></span><span class=\"home\">Molde</span><span class=\"score\">3</span><span class=\"colon\">-</span><span class=\"score\">5</span><span class=\"away\">Viking</span><span class=\"done\">4. des</span></div><div class=\"match played\" data-home=\"Aalesund\" data-away=\"Bodø/Glimt\" title=\"Spilt lørdag 5. desember, ligger i tabellen\"><span class=\"when\"><span class=\"t\">16:00</span></span><span class=\"home\">Aalesund</span><span class=\"score\">1</span><span class=\"colon\">-</span><span class=\"score\">4</span><span class=\"away\">Glimt</span><span class=\"done\">5. des</span></div></div>",
   "banner": "<button class=\"qa-highlight plain\" id=\"qaHighlight\" title=\"Hopp til Spør om tabellen\" data-qid=\"keyround\">Kristiansund mot Lillestrøm påvirker nedrykksstriden mest denne runden.</button>",
   "tekster": {
-   "tabellinfo": "etter fredag 4. desember",
+   "tabellinfo": "etter lørdag 5. desember",
    "runde": "Runde 29 av 30",
-   "forrigeinfo": "Runde 29, 1 av 8 spilt",
-   "kampinfo": "15 av 15 uten resultat"
+   "forrigeinfo": "Runde 29, 2 av 8 spilt",
+   "kampinfo": "14 av 14 uten resultat"
   },
-  "runder": "<div class=\"round\" data-round=\"29\"><h3><span>Runde 29</span><span class=\"when-row\"><span class=\"when\">4. til 6. des</span><button class=\"round-sim\" data-round=\"29\">Simuler runden</button></span></h3><div class=\"dayhead\">Fredag 4. desember</div><div class=\"match played\" data-home=\"Molde\" data-away=\"Viking\" title=\"Spilt fredag 4. desember, ligger i tabellen\"><span class=\"when\"><span class=\"t\">19:00</span></span><span class=\"home\">Molde</span><span class=\"score\">3</span><span class=\"colon\">-</span><span class=\"score\">5</span><span class=\"away\">Viking</span><span class=\"done\">Spilt 4. des</span></div><div class=\"dayhead\">Lørdag 5. desember</div><div class=\"match\" data-id=\"m29_1\" data-home=\"Aalesund\" data-away=\"Bodø/Glimt\">\n        <span class=\"when\"><span class=\"t\">16:00</span></span>\n        <span class=\"home\">Aalesund</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Aalesund mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Bodø/Glimt mål\">\n        <span class=\"away\">Glimt</span>\n        <span class=\"quick\" title=\"Aalesund seier 9 %, uavgjort 12 %, Bodø/Glimt seier 78 %. Forventede mål 1,2-3,3. Blandet 70 % odds (The Odds API, 21 bookmakere, hentet lørdag 5.12 kl. 00.13: 8/12/80) og 30 % modell (12/14/74).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct\" data-o=\"H\">9 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">12 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct best\" data-o=\"B\">78 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Aalesund mot Bodø/Glimt\" data-mid=\"m29_1\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_2\" data-home=\"Vålerenga\" data-away=\"Rosenborg\">\n        <span class=\"when\"><span class=\"t\">18:00</span></span>\n        <span class=\"home\">VIF</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Vålerenga mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Rosenborg mål\">\n        <span class=\"away\">RBK</span>\n        <span class=\"quick\" title=\"Vålerenga seier 25 %, uavgjort 21 %, Rosenborg seier 54 %. Forventede mål 1,4-2,2. Blandet 70 % odds (The Odds API, 21 bookmakere, hentet lørdag 5.12 kl. 00.13: 22/21/58) og 30 % modell (32/23/46).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct\" data-o=\"H\">25 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">21 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct best\" data-o=\"B\">54 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Vålerenga mot Rosenborg\" data-mid=\"m29_2\">odds</i></span></span></div><div class=\"dayhead\">Søndag 6. desember</div><div class=\"match\" data-id=\"m29_3\" data-home=\"Sarpsborg 08\" data-away=\"Brann\">\n        <span class=\"when\"><span class=\"t\">14:30</span></span>\n        <span class=\"home\">S08</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Sarpsborg 08 mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Brann mål\">\n        <span class=\"away\">Brann</span>\n        <span class=\"quick\" title=\"Sarpsborg 08 seier 44 %, uavgjort 23 %, Brann seier 33 %. Forventede mål 1,8-1,6. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 45/23/32) og 30 % modell (42/22/36).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">44 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">23 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">33 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Sarpsborg 08 mot Brann\" data-mid=\"m29_3\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_4\" data-home=\"KFUM Oslo\" data-away=\"Fredrikstad\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">KFUM</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"KFUM Oslo mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Fredrikstad mål\">\n        <span class=\"away\">FFK</span>\n        <span class=\"quick\" title=\"KFUM Oslo seier 40 %, uavgjort 25 %, Fredrikstad seier 35 %. Forventede mål 1,6-1,5. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 39/25/36) og 30 % modell (44/24/32).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">40 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">25 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">35 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for KFUM Oslo mot Fredrikstad\" data-mid=\"m29_4\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_5\" data-home=\"Kristiansund\" data-away=\"Lillestrøm\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">KBK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Kristiansund mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Lillestrøm mål\">\n        <span class=\"away\">LSK</span>\n        <span class=\"quick\" title=\"Kristiansund seier 35 %, uavgjort 24 %, Lillestrøm seier 40 %. Forventede mål 1,5-1,6. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 37/24/39) og 30 % modell (31/26/43).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct\" data-o=\"H\">35 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">24 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct best\" data-o=\"B\">40 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Kristiansund mot Lillestrøm\" data-mid=\"m29_5\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_6\" data-home=\"Tromsø\" data-away=\"Start\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Tromsø</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Tromsø mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Start mål\">\n        <span class=\"away\">Start</span>\n        <span class=\"quick\" title=\"Tromsø seier 62 %, uavgjort 21 %, Start seier 17 %. Forventede mål 2,2-1,1. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 62/21/17) og 30 % modell (62/19/18).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">62 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">21 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">17 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Tromsø mot Start\" data-mid=\"m29_6\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_7\" data-home=\"HamKam\" data-away=\"Sandefjord\">\n        <span class=\"when\"><span class=\"t\">19:15</span></span>\n        <span class=\"home\">HamKam</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"HamKam mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Sandefjord mål\">\n        <span class=\"away\">Sandefjord</span>\n        <span class=\"quick\" title=\"HamKam seier 38 %, uavgjort 26 %, Sandefjord seier 36 %. Forventede mål 1,4-1,4. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 38/27/35) og 30 % modell (38/25/38).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">38 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">26 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">36 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for HamKam mot Sandefjord\" data-mid=\"m29_7\">odds</i></span></span></div></div><div class=\"round\" data-round=\"30\"><h3><span>Runde 30</span><span class=\"when-row\"><span class=\"when\">13. des</span><button class=\"round-sim\" data-round=\"30\">Simuler runden</button></span></h3><div class=\"dayhead\">Søndag 13. desember</div><div class=\"match\" data-id=\"m30_0\" data-home=\"Bodø/Glimt\" data-away=\"Sarpsborg 08\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Glimt</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Bodø/Glimt mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Sarpsborg 08 mål\">\n        <span class=\"away\">S08</span>\n        <span class=\"quick\" title=\"Bodø/Glimt seier 81 %, uavgjort 12 %, Sarpsborg 08 seier 7 %. Forventede mål 3,3-1,0.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">81 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">12 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">7 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_1\" data-home=\"Brann\" data-away=\"Aalesund\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Brann</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Brann mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Aalesund mål\">\n        <span class=\"away\">Aalesund</span>\n        <span class=\"quick\" title=\"Brann seier 55 %, uavgjort 20 %, Aalesund seier 25 %. Forventede mål 2,4-1,6.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">55 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">20 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">25 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_2\" data-home=\"Fredrikstad\" data-away=\"Molde\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">FFK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Fredrikstad mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Molde mål\">\n        <span class=\"away\">Molde</span>\n        <span class=\"quick\" title=\"Fredrikstad seier 33 %, uavgjort 20 %, Molde seier 47 %. Forventede mål 2,1-2,5.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct\" data-o=\"H\">33 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">20 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct best\" data-o=\"B\">47 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_3\" data-home=\"Lillestrøm\" data-away=\"Tromsø\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">LSK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Lillestrøm mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Tromsø mål\">\n        <span class=\"away\">Tromsø</span>\n        <span class=\"quick\" title=\"Lillestrøm seier 43 %, uavgjort 25 %, Tromsø seier 32 %. Forventede mål 1,7-1,4.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">43 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">25 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">32 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_4\" data-home=\"Rosenborg\" data-away=\"KFUM Oslo\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">RBK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Rosenborg mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"KFUM Oslo mål\">\n        <span class=\"away\">KFUM</span>\n        <span class=\"quick\" title=\"Rosenborg seier 76 %, uavgjort 14 %, KFUM Oslo seier 10 %. Forventede mål 3,0-1,0.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">76 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">14 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">10 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_5\" data-home=\"Sandefjord\" data-away=\"Vålerenga\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Sandefjord</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Sandefjord mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Vålerenga mål\">\n        <span class=\"away\">VIF</span>\n        <span class=\"quick\" title=\"Sandefjord seier 47 %, uavgjort 21 %, Vålerenga seier 32 %. Forventede mål 2,1-1,7.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">47 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">21 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">32 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_6\" data-home=\"Start\" data-away=\"Kristiansund\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Start</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Start mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Kristiansund mål\">\n        <span class=\"away\">KBK</span>\n        <span class=\"quick\" title=\"Start seier 47 %, uavgjort 24 %, Kristiansund seier 29 %. Forventede mål 1,8-1,4.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">47 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">24 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">29 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_7\" data-home=\"Viking\" data-away=\"HamKam\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Viking</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Viking mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"HamKam mål\">\n        <span class=\"away\">HamKam</span>\n        <span class=\"quick\" title=\"Viking seier 81 %, uavgjort 11 %, HamKam seier 8 %. Forventede mål 3,6-1,2.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">81 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">11 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">8 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div></div>",
+  "runder": "<div class=\"round\" data-round=\"29\"><h3><span>Runde 29</span><span class=\"when-row\"><span class=\"when\">4. til 6. des</span><button class=\"round-sim\" data-round=\"29\">Simuler runden</button></span></h3><div class=\"dayhead\">Fredag 4. desember</div><div class=\"match played\" data-home=\"Molde\" data-away=\"Viking\" title=\"Spilt fredag 4. desember, ligger i tabellen\"><span class=\"when\"><span class=\"t\">19:00</span></span><span class=\"home\">Molde</span><span class=\"score\">3</span><span class=\"colon\">-</span><span class=\"score\">5</span><span class=\"away\">Viking</span><span class=\"done\">Spilt 4. des</span></div><div class=\"dayhead\">Lørdag 5. desember</div><div class=\"match played\" data-home=\"Aalesund\" data-away=\"Bodø/Glimt\" title=\"Spilt lørdag 5. desember, ligger i tabellen\"><span class=\"when\"><span class=\"t\">16:00</span></span><span class=\"home\">Aalesund</span><span class=\"score\">1</span><span class=\"colon\">-</span><span class=\"score\">4</span><span class=\"away\">Glimt</span><span class=\"done\">Spilt 5. des</span></div><div class=\"match\" data-id=\"m29_2\" data-home=\"Vålerenga\" data-away=\"Rosenborg\">\n        <span class=\"when\"><span class=\"t\">18:00</span></span>\n        <span class=\"home\">VIF</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Vålerenga mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Rosenborg mål\">\n        <span class=\"away\">RBK</span>\n        <span class=\"quick\" title=\"Vålerenga seier 25 %, uavgjort 21 %, Rosenborg seier 54 %. Forventede mål 1,5-2,2. Blandet 70 % odds (The Odds API, 21 bookmakere, hentet lørdag 5.12 kl. 00.13: 22/21/58) og 30 % modell (32/23/45).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct\" data-o=\"H\">25 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">21 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct best\" data-o=\"B\">54 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Vålerenga mot Rosenborg\" data-mid=\"m29_2\">odds</i></span></span></div><div class=\"dayhead\">Søndag 6. desember</div><div class=\"match\" data-id=\"m29_3\" data-home=\"Sarpsborg 08\" data-away=\"Brann\">\n        <span class=\"when\"><span class=\"t\">14:30</span></span>\n        <span class=\"home\">S08</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Sarpsborg 08 mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Brann mål\">\n        <span class=\"away\">Brann</span>\n        <span class=\"quick\" title=\"Sarpsborg 08 seier 44 %, uavgjort 23 %, Brann seier 33 %. Forventede mål 1,9-1,6. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 45/23/32) og 30 % modell (42/22/36).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">44 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">23 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">33 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Sarpsborg 08 mot Brann\" data-mid=\"m29_3\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_4\" data-home=\"KFUM Oslo\" data-away=\"Fredrikstad\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">KFUM</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"KFUM Oslo mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Fredrikstad mål\">\n        <span class=\"away\">FFK</span>\n        <span class=\"quick\" title=\"KFUM Oslo seier 40 %, uavgjort 25 %, Fredrikstad seier 35 %. Forventede mål 1,6-1,5. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 39/25/36) og 30 % modell (44/24/32).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">40 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">25 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">35 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for KFUM Oslo mot Fredrikstad\" data-mid=\"m29_4\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_5\" data-home=\"Kristiansund\" data-away=\"Lillestrøm\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">KBK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Kristiansund mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Lillestrøm mål\">\n        <span class=\"away\">LSK</span>\n        <span class=\"quick\" title=\"Kristiansund seier 35 %, uavgjort 24 %, Lillestrøm seier 41 %. Forventede mål 1,5-1,7. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 37/24/39) og 30 % modell (31/26/43).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct\" data-o=\"H\">35 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">24 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct best\" data-o=\"B\">41 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Kristiansund mot Lillestrøm\" data-mid=\"m29_5\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_6\" data-home=\"Tromsø\" data-away=\"Start\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Tromsø</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Tromsø mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Start mål\">\n        <span class=\"away\">Start</span>\n        <span class=\"quick\" title=\"Tromsø seier 62 %, uavgjort 21 %, Start seier 17 %. Forventede mål 2,2-1,1. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 62/21/17) og 30 % modell (63/19/18).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">62 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">21 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">17 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for Tromsø mot Start\" data-mid=\"m29_6\">odds</i></span></span></div><div class=\"match\" data-id=\"m29_7\" data-home=\"HamKam\" data-away=\"Sandefjord\">\n        <span class=\"when\"><span class=\"t\">19:15</span></span>\n        <span class=\"home\">HamKam</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"HamKam mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Sandefjord mål\">\n        <span class=\"away\">Sandefjord</span>\n        <span class=\"quick\" title=\"HamKam seier 38 %, uavgjort 26 %, Sandefjord seier 36 %. Forventede mål 1,4-1,4. Blandet 70 % odds (The Odds API, 20 bookmakere, hentet lørdag 5.12 kl. 00.13: 38/27/35) og 30 % modell (38/25/37).\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">38 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">26 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">36 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src odds\" role=\"button\" tabindex=\"0\" aria-label=\"Vis oddsen for HamKam mot Sandefjord\" data-mid=\"m29_7\">odds</i></span></span></div></div><div class=\"round\" data-round=\"30\"><h3><span>Runde 30</span><span class=\"when-row\"><span class=\"when\">13. des</span><button class=\"round-sim\" data-round=\"30\">Simuler runden</button></span></h3><div class=\"dayhead\">Søndag 13. desember</div><div class=\"match\" data-id=\"m30_0\" data-home=\"Bodø/Glimt\" data-away=\"Sarpsborg 08\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Glimt</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Bodø/Glimt mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Sarpsborg 08 mål\">\n        <span class=\"away\">S08</span>\n        <span class=\"quick\" title=\"Bodø/Glimt seier 81 %, uavgjort 12 %, Sarpsborg 08 seier 7 %. Forventede mål 3,3-1,0.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">81 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">12 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">7 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_1\" data-home=\"Brann\" data-away=\"Aalesund\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Brann</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Brann mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Aalesund mål\">\n        <span class=\"away\">Aalesund</span>\n        <span class=\"quick\" title=\"Brann seier 55 %, uavgjort 20 %, Aalesund seier 25 %. Forventede mål 2,4-1,6.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">55 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">20 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">25 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_2\" data-home=\"Fredrikstad\" data-away=\"Molde\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">FFK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Fredrikstad mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Molde mål\">\n        <span class=\"away\">Molde</span>\n        <span class=\"quick\" title=\"Fredrikstad seier 33 %, uavgjort 20 %, Molde seier 48 %. Forventede mål 2,0-2,4.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct\" data-o=\"H\">33 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">20 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct best\" data-o=\"B\">48 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_3\" data-home=\"Lillestrøm\" data-away=\"Tromsø\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">LSK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Lillestrøm mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Tromsø mål\">\n        <span class=\"away\">Tromsø</span>\n        <span class=\"quick\" title=\"Lillestrøm seier 43 %, uavgjort 25 %, Tromsø seier 32 %. Forventede mål 1,7-1,4.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">43 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">25 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">32 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_4\" data-home=\"Rosenborg\" data-away=\"KFUM Oslo\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">RBK</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Rosenborg mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"KFUM Oslo mål\">\n        <span class=\"away\">KFUM</span>\n        <span class=\"quick\" title=\"Rosenborg seier 76 %, uavgjort 14 %, KFUM Oslo seier 10 %. Forventede mål 3,0-1,0.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">76 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">14 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">10 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_5\" data-home=\"Sandefjord\" data-away=\"Vålerenga\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Sandefjord</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Sandefjord mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Vålerenga mål\">\n        <span class=\"away\">VIF</span>\n        <span class=\"quick\" title=\"Sandefjord seier 47 %, uavgjort 22 %, Vålerenga seier 32 %. Forventede mål 2,1-1,7.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">47 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">22 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">32 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_6\" data-home=\"Start\" data-away=\"Kristiansund\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Start</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Start mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"Kristiansund mål\">\n        <span class=\"away\">KBK</span>\n        <span class=\"quick\" title=\"Start seier 47 %, uavgjort 24 %, Kristiansund seier 29 %. Forventede mål 1,8-1,4.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">47 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">24 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">29 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div><div class=\"match\" data-id=\"m30_7\" data-home=\"Viking\" data-away=\"HamKam\">\n        <span class=\"when\"><span class=\"t\">17:00</span></span>\n        <span class=\"home\">Viking</span>\n        <input inputmode=\"numeric\" data-side=\"h\" aria-label=\"Viking mål\">\n        <span class=\"colon\">-</span>\n        <input inputmode=\"numeric\" data-side=\"a\" aria-label=\"HamKam mål\">\n        <span class=\"away\">HamKam</span>\n        <span class=\"quick\" title=\"Viking seier 81 %, uavgjort 11 %, HamKam seier 8 %. Forventede mål 3,6-1,2.\"><span class=\"q\"><button data-q=\"H\" title=\"Hjemmeseier, simulert resultat\">H</button><i class=\"pct best\" data-o=\"H\">81 %</i></span><span class=\"q\"><button data-q=\"U\" title=\"Uavgjort, simulert resultat\">U</button><i class=\"pct\" data-o=\"U\">11 %</i></span><span class=\"q\"><button data-q=\"B\" title=\"Borteseier, simulert resultat\">B</button><i class=\"pct\" data-o=\"B\">8 %</i></span><span class=\"q\"><button data-q=\"X\" class=\"x\" title=\"Tøm\">×</button><i class=\"pct src\"></i></span></span></div></div>",
   "kort": {
-   "gull": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8v5a4 4 0 0 1-8 0V4Z\"></path><path d=\"M8 6H5a2 2 0 0 0 2 4M16 6h3a2 2 0 0 1-2 4M12 13v4M8.5 20h7M10 17h4\"></path></svg><span class=\"card-title\">Seriemester</span><a class=\"card-link\" data-side=\"gull\" href=\"/eliteserien/hvem-vinner/\">Se alle →</a></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Bodø/Glimt</span><b class=\"card-pct\">88 %</b></li><li><span class=\"card-team\">Viking</span><b class=\"card-pct\">12 %</b></li></ul>",
+   "gull": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8v5a4 4 0 0 1-8 0V4Z\"></path><path d=\"M8 6H5a2 2 0 0 0 2 4M16 6h3a2 2 0 0 1-2 4M12 13v4M8.5 20h7M10 17h4\"></path></svg><span class=\"card-title\">Seriemester</span><a class=\"card-link\" data-side=\"gull\" href=\"/eliteserien/hvem-vinner/\">Se alle →</a></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Bodø/Glimt</span><b class=\"card-pct\">95 %</b></li><li><span class=\"card-team\">Viking</span><b class=\"card-pct\">5 %</b></li></ul>",
    "europa": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"m12 8 3.6 2.6-1.4 4.2H9.8l-1.4-4.2L12 8ZM12 3.5V8M20 10.2l-4.4.4M17 18.4l-2.8-3.6M7 18.4l2.8-3.6M4 10.2l4.4.4\"></path></svg><span class=\"card-title\">Topp 4</span><button type=\"button\" class=\"card-link\" data-sort=\"europa\">Se alle →</button></div>\n        <ul class=\"card-list\"><li class=\"empty\">Ingen kamp om plassene</li></ul>",
-   "ned": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5v8M8.5 12.5 12 16l3.5-3.5\"></path></svg><span class=\"card-title\">Nedrykk</span><a class=\"card-link\" data-side=\"ned\" href=\"/eliteserien/hvem-rykker-ned/\">Se alle →</a></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Aalesund</span><b class=\"card-pct\">89 %</b></li><li><span class=\"card-team\">Start</span><b class=\"card-pct\">76 %</b></li><li><span class=\"card-team\">Kristiansund</span><b class=\"card-pct\">34 %</b></li></ul>",
-   "form": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3.5 16.5 5.5-5.5 3.5 3.5 7.5-8\"></path><path d=\"M15.5 6.5h5v5\"></path></svg><span class=\"card-title\">Styrke</span><button type=\"button\" class=\"card-link\" data-sort=\"form\">Se alle →</button></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Bodø/Glimt</span><b class=\"card-pct\">7,7</b></li><li><span class=\"card-team\">Viking</span><b class=\"card-pct\">6,9</b></li><li><span class=\"card-team\">Rosenborg</span><b class=\"card-pct\">6,3</b></li></ul>"
+   "ned": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5v8M8.5 12.5 12 16l3.5-3.5\"></path></svg><span class=\"card-title\">Nedrykk</span><a class=\"card-link\" data-side=\"ned\" href=\"/eliteserien/hvem-rykker-ned/\">Se alle →</a></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Aalesund</span><b class=\"card-pct\">93 %</b></li><li><span class=\"card-team\">Start</span><b class=\"card-pct\">75 %</b></li><li><span class=\"card-team\">Kristiansund</span><b class=\"card-pct\">32 %</b></li></ul>",
+   "form": "<div class=\"card-h\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3.5 16.5 5.5-5.5 3.5 3.5 7.5-8\"></path><path d=\"M15.5 6.5h5v5\"></path></svg><span class=\"card-title\">Styrke</span><button type=\"button\" class=\"card-link\" data-sort=\"form\">Se alle →</button></div>\n        <ul class=\"card-list\"><li><span class=\"card-team\">Bodø/Glimt</span><b class=\"card-pct\">7,7</b></li><li><span class=\"card-team\">Viking</span><b class=\"card-pct\">6,9</b></li><li><span class=\"card-team\">Rosenborg</span><b class=\"card-pct\">6,2</b></li></ul>"
   }
  },
  "regler": {
@@ -709,33 +709,25 @@
    "topp": [
     {
      "id": "why",
-     "sporsmal": "Hvorfor har Bodø/Glimt 88 % sjanse for gull?",
-     "svar": "Bodø/Glimt har like mange poeng som serieleder Viking, men har en kamp til gode. Bodø/Glimt er litt sterkere ifølge modellen (7,7 mot 6,9).\n\nI simuleringene ender Bodø/Glimt i snitt på 73 poeng mot 71 for Viking, og vinner serien i 88 % av dem."
+     "sporsmal": "Hvorfor har Bodø/Glimt 95 % sjanse for gull?",
+     "svar": "Bodø/Glimt ligger tre poeng foran Viking på andreplassen og er litt sterkere ifølge modellen (7,7 mot 6,9).\n\nI simuleringene ender Bodø/Glimt i snitt på 74 poeng mot 71 for Viking, og vinner serien i 95 % av dem."
     },
     {
      "id": "howto",
      "sporsmal": "Hva må Bodø/Glimt gjøre for å vinne serien?",
-     "svar": "Bodø/Glimt må ta fire av de seks poengene som er igjen for å komme opp på 72. Ender de på 72 poeng, er sjansen for gull over 99 %. Det er fordi Viking vanligvis ender på 71 poeng."
+     "svar": "Bodø/Glimt må ta ett av de tre poengene som er igjen for å komme opp på 72. Ender de på 72 poeng, er sjansen for gull over 99 %. Det er fordi Viking vanligvis ender på 71 poeng."
     },
     {
      "id": "keymatches",
      "sporsmal": "Hvilke kamper betyr mest for Bodø/Glimt?",
-     "svar": "Disse kampene påvirker Bodø/Glimts gullsjanse mest. Nå: 88 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nSeier: 94 % (+6 prosentpoeng)\nUavgjort: 81 % (−7 prosentpoeng)\nTap: 28 % (−60 prosentpoeng)\n\nAalesund mot Bodø/Glimt, runde 29, lørdag 5. des\nSeier: 95 % (+7 prosentpoeng)\nUavgjort: 84 % (−4 prosentpoeng)\nTap: 29 % (−59 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nViking vinner: 85 % (−3 prosentpoeng)\nUavgjort: 97 % (+9 prosentpoeng)\nHamKam vinner: 99 % (+11 prosentpoeng)"
+     "svar": "Disse kampene påvirker Bodø/Glimts gullsjanse mest. Nå: 95 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nSeier: >99 % (+5 prosentpoeng)\nUavgjort: >99 % (+5 prosentpoeng)\nTap: 30 % (−65 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nViking vinner: 94 % (endrer lite)\nUavgjort: >99 % (+5 prosentpoeng)\nHamKam vinner: >99 % (+5 prosentpoeng)"
     }
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Bodø/Glimt på?",
-    "svar": "Bodø/Glimt ligger på 2. plass med 68 poeng. Matematisk kan de ende fra 1. til 2. plass. Oftest blir det 1. plass (88 %)."
+    "svar": "Bodø/Glimt ligger på 1. plass med 71 poeng. Matematisk kan de ende fra 1. til 2. plass. Oftest blir det 1. plass (95 %)."
    },
    "rest": [
-    {
-     "naar": "Runde 29, lørdag 5. des",
-     "motstander": "Aalesund",
-     "hjemme": false,
-     "seier": "78 %",
-     "uavgjort": "12 %",
-     "tap": "9 %"
-    },
     {
      "naar": "Runde 30, søndag 13. des",
      "motstander": "Sarpsborg 08",
@@ -749,8 +741,8 @@
     {
      "key": "gull",
      "navn": "gull",
-     "vist": "88 %",
-     "andel": 0.87578,
+     "vist": "95 %",
+     "andel": 0.94911,
      "avgjort": 0
     },
     {
@@ -783,23 +775,23 @@
     }
    ],
    "restprogram": {
-    "plass": 15,
+    "plass": 16,
     "av": 16,
-    "snitt": "8 %",
-    "andel": 0.084093,
-    "kamper": 2,
+    "snitt": "7 %",
+    "andel": 0.072993,
+    "kamper": 1,
     "vanskeligst": {
-     "motstander": "Aalesund",
-     "hjemme": false,
-     "dato": "2026-12-05",
-     "dato_tekst": "5. desember",
-     "naar": "Runde 29, lørdag 5. des",
-     "seier": "78 %"
+     "motstander": "Sarpsborg 08",
+     "hjemme": true,
+     "dato": "2026-12-13",
+     "dato_tekst": "13. desember",
+     "naar": "Runde 30, søndag 13. des",
+     "seier": "81 %"
     }
    },
    "fordeling": [
-    0.87578,
-    0.12422,
+    0.94911,
+    0.05089,
     0,
     0,
     0,
@@ -817,7 +809,7 @@
    ],
    "heldig": {
     "sporsmal": "Har Bodø/Glimt tatt flere eller færre poeng enn ventet?",
-    "svar": "Bodø/Glimt har 3 poeng flere enn markedet ventet: oddsene før kampene ga 65 poeng, og Bodø/Glimt har 68. Bodø/Glimt var favoritt i 28 kamper og vant 22. Største overraskelse var seieren borte mot Lillestrøm 26. april (51 % sjanse for seier). Største skuffelse var tapet hjemme mot Vålerenga 24. oktober (85 %)."
+    "svar": "Bodø/Glimt har 3 poeng flere enn markedet ventet: oddsene før kampene ga 68 poeng, og Bodø/Glimt har 71. Bodø/Glimt var favoritt i 29 kamper og vant 23. Største overraskelse var seieren borte mot Lillestrøm 26. april (51 % sjanse for seier). Største skuffelse var tapet hjemme mot Vålerenga 24. oktober (85 %)."
    }
   },
   "Brann": {
@@ -904,8 +896,8 @@
    "restprogram": {
     "plass": 10,
     "av": 16,
-    "snitt": "35 %",
-    "andel": 0.345455,
+    "snitt": "34 %",
+    "andel": 0.344397,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Sarpsborg 08",
@@ -921,10 +913,10 @@
     0,
     0,
     0,
-    0.01243,
-    0.07332,
-    0.9012,
-    0.01305,
+    0.013,
+    0.07356,
+    0.90053,
+    0.01291,
     0,
     0,
     0,
@@ -948,7 +940,7 @@
     {
      "id": "range",
      "sporsmal": "Hvilken plass ender Fredrikstad på?",
-     "svar": "Fredrikstad ligger på 8. plass med 34 poeng. Matematisk kan de ende fra 7. til 13. plass. Oftest blir det 8. plass (59 %), og i minst 90 % av simuleringene ender de mellom 8. og 11. plass."
+     "svar": "Fredrikstad ligger på 8. plass med 34 poeng. Matematisk kan de ende fra 7. til 13. plass. Oftest blir det 8. plass (60 %), og i minst 90 % av simuleringene ender de mellom 8. og 11. plass."
     },
     {
      "id": "rivals",
@@ -963,7 +955,7 @@
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Fredrikstad på?",
-    "svar": "Fredrikstad ligger på 8. plass med 34 poeng. Matematisk kan de ende fra 7. til 13. plass. Oftest blir det 8. plass (59 %), og i minst 90 % av simuleringene ender de mellom 8. og 11. plass."
+    "svar": "Fredrikstad ligger på 8. plass med 34 poeng. Matematisk kan de ende fra 7. til 13. plass. Oftest blir det 8. plass (60 %), og i minst 90 % av simuleringene ender de mellom 8. og 11. plass."
    },
    "rest": [
     {
@@ -980,7 +972,7 @@
      "hjemme": true,
      "seier": "33 %",
      "uavgjort": "20 %",
-     "tap": "47 %"
+     "tap": "48 %"
     }
    ],
    "soner": [
@@ -1024,7 +1016,7 @@
     "plass": 8,
     "av": 16,
     "snitt": "44 %",
-    "andel": 0.438957,
+    "andel": 0.438667,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Molde",
@@ -1042,13 +1034,13 @@
     0,
     0,
     0,
-    0.01305,
-    0.59164,
-    0.2262,
-    0.11066,
-    0.04804,
-    0.01015,
-    0.00026,
+    0.01291,
+    0.59518,
+    0.22295,
+    0.11134,
+    0.04748,
+    0.00984,
+    0.0003,
     0,
     0,
     0
@@ -1067,22 +1059,22 @@
     {
      "id": "why",
      "sporsmal": "Hvorfor har HamKam 5 % sjanse for kvalik?",
-     "svar": "HamKam ligger fire poeng foran Kristiansund på 14. plass og er omtrent like sterke ifølge modellen (3,9 mot 3,8). KFUM Oslo, Sandefjord, Aalesund og én annen er også med i kampen om å unngå kvalik. HamKam har også et tøffere restprogram: motstanderne har i snitt 58 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender HamKam i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 5 % av dem."
+     "svar": "HamKam ligger fire poeng foran Kristiansund på 14. plass og er omtrent like sterke ifølge modellen (3,9 mot 3,8). KFUM Oslo, Sandefjord og Start er også med i kampen om å unngå kvalik. HamKam har også et tøffere restprogram: motstanderne har i snitt 58 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender HamKam i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 5 % av dem."
     },
     {
      "id": "howto",
      "sporsmal": "Hva må HamKam gjøre for å unngå både nedrykk og kvalik?",
-     "svar": "HamKam har allerede 31 poeng. Tar de ikke flere poeng, er sjansen for å unngå både nedrykk og kvalik rundt 85 %. Med 34 poeng er den over 99 %."
+     "svar": "HamKam unngår både nedrykk og kvalik i nesten alle simuleringene. Tar de ett av de seks poengene som er igjen, er sjansen rundt 97 %."
     },
     {
      "id": "keymatches",
      "sporsmal": "Hvilke kamper betyr mest for HamKam?",
-     "svar": "Disse kampene påvirker HamKams kvalikfare mest. Nå: 5 %\n\nStart mot Kristiansund, runde 30, søndag 13. des\nStart vinner: 1 % (−4 prosentpoeng)\nUavgjort: 4 % (endrer lite)\nKristiansund vinner: 13 % (+8 prosentpoeng)\n\nHamKam mot Sandefjord, runde 29, søndag 6. des\nSeier: <1 % (−5 prosentpoeng)\nUavgjort: 2 % (−3 prosentpoeng)\nTap: 12 % (+7 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 11 % (+6 prosentpoeng)\nUavgjort: 4 % (endrer lite)\nLillestrøm vinner: 1 % (−4 prosentpoeng)"
+     "svar": "Disse kampene påvirker HamKams kvalikfare mest. Nå: 5 %\n\nStart mot Kristiansund, runde 30, søndag 13. des\nStart vinner: <1 % (−5 prosentpoeng)\nUavgjort: 4 % (endrer lite)\nKristiansund vinner: 12 % (+7 prosentpoeng)\n\nHamKam mot Sandefjord, runde 29, søndag 6. des\nSeier: <1 % (−5 prosentpoeng)\nUavgjort: 2 % (−3 prosentpoeng)\nTap: 11 % (+6 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 11 % (+6 prosentpoeng)\nUavgjort: 3 % (−2 prosentpoeng)\nLillestrøm vinner: <1 % (−5 prosentpoeng)"
     }
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender HamKam på?",
-    "svar": "HamKam ligger på 11. plass med 31 poeng. Matematisk kan de ende fra 8. til 15. plass. Oftest blir det 13. plass (26 %), og i minst 90 % av simuleringene ender de mellom 9. og 14. plass."
+    "svar": "HamKam ligger på 11. plass med 31 poeng. Matematisk kan de ende fra 8. til 14. plass. Oftest blir det 13. plass (26 %), og i minst 90 % av simuleringene ender de mellom 9. og 13. plass."
    },
    "rest": [
     {
@@ -1128,22 +1120,22 @@
      "key": "kvalik",
      "navn": "kvalik",
      "vist": "5 %",
-     "andel": 0.04995,
+     "andel": 0.0455,
      "avgjort": 0
     },
     {
      "key": "nedrykk",
      "navn": "nedrykk",
-     "vist": "<1 %",
-     "andel": 0.00096,
-     "avgjort": 0
+     "vist": "0 %",
+     "andel": 0,
+     "avgjort": -1
     }
    ],
    "restprogram": {
-    "plass": 2,
+    "plass": 1,
     "av": 16,
     "snitt": "58 %",
-    "andel": 0.582542,
+    "andel": 0.581221,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Viking",
@@ -1162,14 +1154,14 @@
     0,
     0,
     0,
-    0.03241,
-    0.11604,
-    0.18789,
-    0.16123,
-    0.18949,
-    0.26203,
-    0.04995,
-    0.00096,
+    0.03273,
+    0.11657,
+    0.18673,
+    0.16458,
+    0.1923,
+    0.26159,
+    0.0455,
+    0,
     0
    ],
    "heldig": {
@@ -1186,22 +1178,22 @@
     {
      "id": "why",
      "sporsmal": "Hvorfor har KFUM Oslo 7 % sjanse for kvalik?",
-     "svar": "KFUM Oslo ligger fire poeng foran Kristiansund på 14. plass og er omtrent like sterke ifølge modellen (4,0 mot 3,8). Sandefjord, Aalesund og Start er også med i kampen om å unngå kvalik. KFUM Oslo har også et tøffere restprogram: motstanderne har i snitt 55 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender KFUM Oslo i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 7 % av dem."
+     "svar": "KFUM Oslo ligger fire poeng foran Kristiansund på 14. plass og er omtrent like sterke ifølge modellen (4,0 mot 3,8). Sandefjord og Start er også med i kampen om å unngå kvalik. KFUM Oslo har også et tøffere restprogram: motstanderne har i snitt 55 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender KFUM Oslo i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 7 % av dem."
     },
     {
      "id": "howto",
      "sporsmal": "Hva må KFUM Oslo gjøre for å unngå både nedrykk og kvalik?",
-     "svar": "KFUM Oslo har allerede 31 poeng. Tar de ikke flere poeng, er sjansen for å unngå både nedrykk og kvalik rundt 76 %. Med 34 poeng er den over 99 %."
+     "svar": "KFUM Oslo har allerede 31 poeng. Tar de ikke flere poeng, er sjansen for å unngå både nedrykk og kvalik rundt 78 %. Med 34 poeng er den over 99 %."
     },
     {
      "id": "keymatches",
      "sporsmal": "Hvilke kamper betyr mest for KFUM Oslo?",
-     "svar": "Disse kampene påvirker KFUM Oslos kvalikfare mest. Nå: 7 %\n\nKFUM Oslo mot Fredrikstad, runde 29, søndag 6. des\nSeier: <1 % (−7 prosentpoeng)\nUavgjort: 2 % (−5 prosentpoeng)\nTap: 18 % (+11 prosentpoeng)\n\nStart mot Kristiansund, runde 30, søndag 13. des\nStart vinner: 1 % (−6 prosentpoeng)\nUavgjort: 8 % (endrer lite)\nKristiansund vinner: 15 % (+8 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 14 % (+7 prosentpoeng)\nUavgjort: 7 % (endrer lite)\nLillestrøm vinner: 1 % (−6 prosentpoeng)"
+     "svar": "Disse kampene påvirker KFUM Oslos kvalikfare mest. Nå: 7 %\n\nKFUM Oslo mot Fredrikstad, runde 29, søndag 6. des\nSeier: <1 % (−7 prosentpoeng)\nUavgjort: 2 % (−5 prosentpoeng)\nTap: 17 % (+10 prosentpoeng)\n\nStart mot Kristiansund, runde 30, søndag 13. des\nStart vinner: 1 % (−6 prosentpoeng)\nUavgjort: 7 % (endrer lite)\nKristiansund vinner: 16 % (+9 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 14 % (+7 prosentpoeng)\nUavgjort: 7 % (endrer lite)\nLillestrøm vinner: <1 % (−7 prosentpoeng)"
     }
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender KFUM Oslo på?",
-    "svar": "KFUM Oslo ligger på 12. plass med 31 poeng. Matematisk kan de ende fra 8. til 15. plass. Oftest blir det 13. plass (25 %), og i minst 90 % av simuleringene ender de mellom 9. og 14. plass."
+    "svar": "KFUM Oslo ligger på 12. plass med 31 poeng. Matematisk kan de ende fra 8. til 14. plass. Oftest blir det 13. plass (25 %), og i minst 90 % av simuleringene ender de mellom 9. og 14. plass."
    },
    "rest": [
     {
@@ -1247,22 +1239,22 @@
      "key": "kvalik",
      "navn": "kvalik",
      "vist": "7 %",
-     "andel": 0.06814,
+     "andel": 0.06673,
      "avgjort": 0
     },
     {
      "key": "nedrykk",
      "navn": "nedrykk",
-     "vist": "<1 %",
-     "andel": 0.00136,
-     "avgjort": 0
+     "vist": "0 %",
+     "andel": 0,
+     "avgjort": -1
     }
    ],
    "restprogram": {
-    "plass": 4,
+    "plass": 3,
     "av": 16,
     "snitt": "55 %",
-    "andel": 0.554794,
+    "andel": 0.554559,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Rosenborg",
@@ -1281,14 +1273,14 @@
     0,
     0,
     0,
-    0.03582,
-    0.06183,
-    0.16063,
-    0.20971,
-    0.21221,
-    0.2503,
-    0.06814,
-    0.00136,
+    0.03608,
+    0.06451,
+    0.15882,
+    0.20586,
+    0.21338,
+    0.25462,
+    0.06673,
+    0,
     0
    ],
    "heldig": {
@@ -1304,23 +1296,23 @@
    "topp": [
     {
      "id": "why",
-     "sporsmal": "Hvorfor har Kristiansund 34 % sjanse for nedrykk?",
-     "svar": "Kristiansund leder Aalesund 27-25 i poeng, med 2 kamper igjen. Modellen gir Aalesund et lite overtak (styrke 3,8 mot 4,3). Formen nå er 5,3 mot 0,7 av 10. Kristiansund har også et lettere restprogram: motstanderne har i snitt 44 % vinnersjanse, mot 67 % for Aalesund.\n\nI simuleringene ender Kristiansund i snitt på 29 poeng mot 26 for Aalesund, og rykker ned direkte i 34 % av dem."
+     "sporsmal": "Hvorfor har Kristiansund 32 % sjanse for nedrykk?",
+     "svar": "Kristiansund leder Aalesund 27-25 i poeng og har i tillegg en kamp til gode. Kristiansund har 2 kamper igjen. Modellen gir Aalesund et lite overtak (styrke 3,8 mot 4,2). Formen nå er 5,3 mot 0,7 av 10. Kristiansund har også et lettere restprogram: motstanderne har i snitt 44 % vinnersjanse, mot 55 % for Aalesund.\n\nI simuleringene ender Kristiansund i snitt på 29 poeng mot 26 for Aalesund, og rykker ned direkte i 32 % av dem."
     },
     {
      "id": "howto",
      "sporsmal": "Hva må Kristiansund gjøre for å unngå både nedrykk og kvalik?",
-     "svar": "Det skal mye til: Kristiansund unngår både nedrykk og kvalik i rundt 17 % av simuleringene. De må ta alle de seks poengene som er igjen for å komme opp på 33. Ender de på 33 poeng, er sjansen omtrent 97 %.\n\nKristiansund når minst kvalikplass i 66 % av simuleringene. De må ta to av de seks poengene som er igjen for å komme opp på 29. Ender de på 29 poeng, er sjansen for minst kvalikplass 89 %."
+     "svar": "Det skal mye til: Kristiansund unngår både nedrykk og kvalik i rundt 17 % av simuleringene. De må ta alle de seks poengene som er igjen for å komme opp på 33. Ender de på 33 poeng, er sjansen omtrent 97 %.\n\nKristiansund når minst kvalikplass i 68 % av simuleringene. De må ta ett av de seks poengene som er igjen for å komme opp på 28. Ender de på 28 poeng, er sjansen for minst kvalikplass 52 %."
     },
     {
      "id": "keymatches",
      "sporsmal": "Hvilke kamper betyr mest for Kristiansund?",
-     "svar": "Disse kampene påvirker Kristiansunds nedrykksfare mest. Nå: 34 %\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: 1 % (−33 prosentpoeng)\nUavgjort: 20 % (−14 prosentpoeng)\nTap: 62 % (+28 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nSeier: 9 % (−25 prosentpoeng)\nUavgjort: 31 % (−3 prosentpoeng)\nTap: 59 % (+25 prosentpoeng)\n\nTromsø mot Start, runde 29, søndag 6. des\nTromsø vinner: 28 % (−6 prosentpoeng)\nUavgjort: 35 % (endrer lite)\nStart vinner: 58 % (+24 prosentpoeng)"
+     "svar": "Disse kampene påvirker Kristiansunds nedrykksfare mest. Nå: 32 %\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: <1 % (−32 prosentpoeng)\nUavgjort: 15 % (−17 prosentpoeng)\nTap: 60 % (+28 prosentpoeng)\n\nTromsø mot Start, runde 29, søndag 6. des\nTromsø vinner: 25 % (−7 prosentpoeng)\nUavgjort: 33 % (endrer lite)\nStart vinner: 57 % (+25 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nSeier: 8 % (−24 prosentpoeng)\nUavgjort: 26 % (−6 prosentpoeng)\nTap: 56 % (+24 prosentpoeng)"
     }
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Kristiansund på?",
-    "svar": "Kristiansund ligger på 14. plass med 27 poeng. Matematisk kan de ende fra 9. til 16. plass. Oftest blir det 14. plass (49 %), og i minst 90 % av simuleringene ender de mellom 12. og 16. plass."
+    "svar": "Kristiansund ligger på 14. plass med 27 poeng. Matematisk kan de ende fra 9. til 16. plass. Oftest blir det 14. plass (51 %), og i minst 90 % av simuleringene ender de mellom 12. og 16. plass."
    },
    "rest": [
     {
@@ -1329,7 +1321,7 @@
      "hjemme": true,
      "seier": "35 %",
      "uavgjort": "24 %",
-     "tap": "40 %"
+     "tap": "41 %"
     },
     {
      "naar": "Runde 30, søndag 13. des",
@@ -1365,15 +1357,15 @@
     {
      "key": "kvalik",
      "navn": "kvalik",
-     "vist": "49 %",
-     "andel": 0.48858,
+     "vist": "51 %",
+     "andel": 0.50963,
      "avgjort": 0
     },
     {
      "key": "nedrykk",
      "navn": "nedrykk",
-     "vist": "34 %",
-     "andel": 0.34454,
+     "vist": "32 %",
+     "andel": 0.32053,
      "avgjort": 0
     }
    ],
@@ -1381,7 +1373,7 @@
     "plass": 7,
     "av": 16,
     "snitt": "44 %",
-    "andel": 0.439188,
+    "andel": 0.438798,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Start",
@@ -1402,13 +1394,13 @@
     0,
     0,
     0,
-    0.0065,
-    0.0296,
-    0.05274,
-    0.07804,
-    0.48858,
-    0.25743,
-    0.08711
+    0.0064,
+    0.03074,
+    0.05248,
+    0.08022,
+    0.50963,
+    0.25832,
+    0.06221
    ],
    "heldig": {
     "sporsmal": "Har Kristiansund tatt flere eller færre poeng enn ventet?",
@@ -1434,7 +1426,7 @@
     {
      "id": "hardest",
      "sporsmal": "Hvilken kamp blir vanskeligst for Lillestrøm?",
-     "svar": "Vanskeligst blir borte mot Kristiansund 6. desember, der modellen gir 40 % sjanse for seier. Lettest blir hjemme mot Tromsø 13. desember, med 43 %."
+     "svar": "Vanskeligst blir borte mot Kristiansund 6. desember, der modellen gir 41 % sjanse for seier. Lettest blir hjemme mot Tromsø 13. desember, med 43 %."
     }
    ],
    "plass": {
@@ -1446,7 +1438,7 @@
      "naar": "Runde 29, søndag 6. des",
      "motstander": "Kristiansund",
      "hjemme": false,
-     "seier": "40 %",
+     "seier": "41 %",
      "uavgjort": "24 %",
      "tap": "35 %"
     },
@@ -1500,7 +1492,7 @@
     "plass": 11,
     "av": 16,
     "snitt": "34 %",
-    "andel": 0.335512,
+    "andel": 0.335342,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Kristiansund",
@@ -1508,14 +1500,14 @@
      "dato": "2026-12-06",
      "dato_tekst": "6. desember",
      "naar": "Runde 29, søndag 6. des",
-     "seier": "40 %"
+     "seier": "41 %"
     }
    },
    "fordeling": [
     0,
     0,
-    0.4201,
-    0.5799,
+    0.42197,
+    0.57803,
     0,
     0,
     0,
@@ -1553,7 +1545,7 @@
     {
      "id": "hardest",
      "sporsmal": "Hvilken kamp blir vanskeligst for Molde?",
-     "svar": "Molde har bare én kamp igjen: borte mot Fredrikstad 13. desember, der modellen gir 47 % sjanse for seier."
+     "svar": "Molde har bare én kamp igjen: borte mot Fredrikstad 13. desember, der modellen gir 48 % sjanse for seier."
     }
    ],
    "plass": {
@@ -1565,7 +1557,7 @@
      "naar": "Runde 30, søndag 13. des",
      "motstander": "Fredrikstad",
      "hjemme": false,
-     "seier": "47 %",
+     "seier": "48 %",
      "uavgjort": "20 %",
      "tap": "33 %"
     }
@@ -1611,7 +1603,7 @@
     "plass": 12,
     "av": 16,
     "snitt": "33 %",
-    "andel": 0.3303,
+    "andel": 0.329123,
     "kamper": 1,
     "vanskeligst": {
      "motstander": "Fredrikstad",
@@ -1619,7 +1611,7 @@
      "dato": "2026-12-13",
      "dato_tekst": "13. desember",
      "naar": "Runde 30, søndag 13. des",
-     "seier": "47 %"
+     "seier": "48 %"
     }
    },
    "fordeling": [
@@ -1627,9 +1619,9 @@
     0,
     0,
     0,
-    0.33883,
-    0.60532,
-    0.05585,
+    0.33748,
+    0.60638,
+    0.05614,
     0,
     0,
     0,
@@ -1729,8 +1721,8 @@
    "restprogram": {
     "plass": 14,
     "av": 16,
-    "snitt": "17 %",
-    "andel": 0.1735,
+    "snitt": "18 %",
+    "andel": 0.175585,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Vålerenga",
@@ -1744,8 +1736,8 @@
    "fordeling": [
     0,
     0,
-    0.5799,
-    0.4201,
+    0.57803,
+    0.42197,
     0,
     0,
     0,
@@ -1773,12 +1765,12 @@
     {
      "id": "why",
      "sporsmal": "Hvorfor har Sandefjord 5 % sjanse for kvalik?",
-     "svar": "Sandefjord ligger tre poeng foran Kristiansund på 14. plass og er litt sterkere ifølge modellen (4,4 mot 3,8). Aalesund og Start er også med i kampen om å unngå kvalik. Sandefjord har også et lettere restprogram: motstanderne har i snitt 35 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender Sandefjord i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 5 % av dem."
+     "svar": "Sandefjord ligger tre poeng foran Kristiansund på 14. plass og er litt sterkere ifølge modellen (4,4 mot 3,8). Start er også med i kampen om å unngå kvalik. Sandefjord har også et lettere restprogram: motstanderne har i snitt 35 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender Sandefjord i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 5 % av dem."
     },
     {
      "id": "howto",
      "sporsmal": "Hva må Sandefjord gjøre for å unngå både nedrykk og kvalik?",
-     "svar": "Sandefjord har allerede 30 poeng. Tar de ikke flere poeng, er sjansen for å unngå både nedrykk og kvalik rundt 65 %. Med 33 poeng er den over 99 %."
+     "svar": "Sandefjord har allerede 30 poeng. Tar de ikke flere poeng, er sjansen for å unngå både nedrykk og kvalik rundt 66 %. Med 33 poeng er den over 99 %."
     },
     {
      "id": "keymatches",
@@ -1788,7 +1780,7 @@
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Sandefjord på?",
-    "svar": "Sandefjord ligger på 13. plass med 30 poeng. Matematisk kan de ende fra 8. til 16. plass. Oftest blir det 9. plass (20 %), og i minst 90 % av simuleringene ender de mellom 8. og 14. plass."
+    "svar": "Sandefjord ligger på 13. plass med 30 poeng. Matematisk kan de ende fra 8. til 15. plass. Oftest blir det 9. plass (21 %), og i minst 90 % av simuleringene ender de mellom 8. og 14. plass."
    },
    "rest": [
     {
@@ -1804,7 +1796,7 @@
      "motstander": "Vålerenga",
      "hjemme": true,
      "seier": "47 %",
-     "uavgjort": "21 %",
+     "uavgjort": "22 %",
      "tap": "32 %"
     }
    ],
@@ -1834,14 +1826,14 @@
      "key": "kvalik",
      "navn": "kvalik",
      "vist": "5 %",
-     "andel": 0.05123,
+     "andel": 0.05081,
      "avgjort": 0
     },
     {
      "key": "nedrykk",
      "navn": "nedrykk",
      "vist": "<1 %",
-     "andel": 0.00101,
+     "andel": 0,
      "avgjort": 0
     }
    ],
@@ -1849,7 +1841,7 @@
     "plass": 9,
     "av": 16,
     "snitt": "35 %",
-    "andel": 0.349572,
+    "andel": 0.350153,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "HamKam",
@@ -1868,14 +1860,14 @@
     0,
     0,
     0,
-    0.08502,
-    0.20232,
-    0.14121,
-    0.17951,
-    0.15745,
-    0.18225,
-    0.05123,
-    0.00101,
+    0.08334,
+    0.2065,
+    0.1421,
+    0.17737,
+    0.15608,
+    0.1838,
+    0.05081,
+    0,
     0
    ],
    "heldig": {
@@ -1892,7 +1884,7 @@
     {
      "id": "why",
      "sporsmal": "Hvorfor har Sarpsborg 08 2 % sjanse for kvalik?",
-     "svar": "Sarpsborg 08 ligger fire poeng foran Kristiansund på 14. plass og er litt sterkere ifølge modellen (4,9 mot 3,8). KFUM Oslo, Sandefjord, Aalesund og én annen er også med i kampen om å unngå kvalik. Sarpsborg 08 har også et tøffere restprogram: motstanderne har i snitt 57 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender Sarpsborg 08 i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 2 % av dem."
+     "svar": "Sarpsborg 08 ligger fire poeng foran Kristiansund på 14. plass og er litt sterkere ifølge modellen (4,9 mot 3,8). KFUM Oslo, Sandefjord og Start er også med i kampen om å unngå kvalik. Sarpsborg 08 har også et tøffere restprogram: motstanderne har i snitt 57 % vinnersjanse, mot 44 % for Kristiansund.\n\nI simuleringene ender Sarpsborg 08 i snitt på 33 poeng mot 29 for Kristiansund, og havner i kvalik i 2 % av dem."
     },
     {
      "id": "howto",
@@ -1907,7 +1899,7 @@
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Sarpsborg 08 på?",
-    "svar": "Sarpsborg 08 ligger på 10. plass med 31 poeng. Matematisk kan de ende fra 8. til 15. plass. Oftest blir det 10. plass (25 %), og i minst 90 % av simuleringene ender de mellom 9. og 13. plass."
+    "svar": "Sarpsborg 08 ligger på 10. plass med 31 poeng. Matematisk kan de ende fra 8. til 14. plass. Oftest blir det 10. plass (25 %), og i minst 90 % av simuleringene ender de mellom 9. og 13. plass."
    },
    "rest": [
     {
@@ -1953,22 +1945,22 @@
      "key": "kvalik",
      "navn": "kvalik",
      "vist": "2 %",
-     "andel": 0.01964,
+     "andel": 0.01767,
      "avgjort": 0
     },
     {
      "key": "nedrykk",
      "navn": "nedrykk",
-     "vist": "<1 %",
-     "andel": 0.00033,
-     "avgjort": 0
+     "vist": "0 %",
+     "andel": 0,
+     "avgjort": -1
     }
    ],
    "restprogram": {
-    "plass": 3,
+    "plass": 2,
     "av": 16,
     "snitt": "57 %",
-    "andel": 0.568978,
+    "andel": 0.57083,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Bodø/Glimt",
@@ -1987,14 +1979,14 @@
     0,
     0,
     0,
-    0.04021,
-    0.1243,
-    0.24678,
-    0.19051,
-    0.22224,
-    0.15599,
-    0.01964,
-    0.00033,
+    0.03909,
+    0.12126,
+    0.24627,
+    0.19086,
+    0.22687,
+    0.15798,
+    0.01767,
+    0,
     0
    ],
    "heldig": {
@@ -2010,23 +2002,23 @@
    "topp": [
     {
      "id": "why",
-     "sporsmal": "Hvorfor har Start 76 % sjanse for nedrykk?",
-     "svar": "Start ligger fem poeng bak Sandefjord på 13. plass og er litt svakere ifølge modellen (4,0 mot 4,4). Kristiansund og Aalesund er også med i kampen om å unngå nedrykk. Start har også et tøffere restprogram: motstanderne har i snitt 46 % vinnersjanse, mot 35 % for Sandefjord.\n\nI simuleringene ender Start i snitt på 27 poeng mot 33 for Sandefjord, og rykker ned direkte i 76 % av dem."
+     "sporsmal": "Hvorfor har Start 75 % sjanse for nedrykk?",
+     "svar": "Start ligger fem poeng bak Sandefjord på 13. plass og er litt svakere ifølge modellen (3,9 mot 4,4). Kristiansund og Aalesund er også med i kampen om å unngå nedrykk. Start har også et tøffere restprogram: motstanderne har i snitt 46 % vinnersjanse, mot 35 % for Sandefjord.\n\nI simuleringene ender Start i snitt på 27 poeng mot 33 for Sandefjord, og rykker ned direkte i 75 % av dem."
     },
     {
      "id": "howto",
      "sporsmal": "Hva må Start gjøre for å unngå både nedrykk og kvalik?",
-     "svar": "Det skal mye til: Start unngår både nedrykk og kvalik i rundt 1 % av simuleringene. De kan ikke sikre trygg plass med egne resultater alene. Selv om de tar alle poengene som er igjen og ender på 31, er sjansen bare omtrent 17 %.\n\nStart når minst kvalikplass i 24 % av simuleringene."
+     "svar": "Det skal mye til: Start unngår både nedrykk og kvalik i rundt 1 % av simuleringene. De kan ikke sikre trygg plass med egne resultater alene. Selv om de tar alle poengene som er igjen og ender på 31, er sjansen bare omtrent 17 %.\n\nStart når minst kvalikplass i 25 % av simuleringene."
     },
     {
      "id": "keymatches",
      "sporsmal": "Hvilke kamper betyr mest for Start?",
-     "svar": "Disse kampene påvirker Starts nedrykksfare mest. Nå: 76 %\n\nTromsø mot Start, runde 29, søndag 6. des\nSeier: 45 % (−31 prosentpoeng)\nUavgjort: 71 % (−5 prosentpoeng)\nTap: 86 % (+10 prosentpoeng)\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: 53 % (−23 prosentpoeng)\nUavgjort: 94 % (+18 prosentpoeng)\nTap: >99 % (+24 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 92 % (+16 prosentpoeng)\nUavgjort: 82 % (+6 prosentpoeng)\nLillestrøm vinner: 59 % (−17 prosentpoeng)"
+     "svar": "Disse kampene påvirker Starts nedrykksfare mest. Nå: 75 %\n\nTromsø mot Start, runde 29, søndag 6. des\nSeier: 43 % (−32 prosentpoeng)\nUavgjort: 69 % (−6 prosentpoeng)\nTap: 85 % (+10 prosentpoeng)\n\nStart mot Kristiansund, runde 30, søndag 13. des\nSeier: 50 % (−25 prosentpoeng)\nUavgjort: 93 % (+18 prosentpoeng)\nTap: >99 % (+25 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 92 % (+17 prosentpoeng)\nUavgjort: 81 % (+6 prosentpoeng)\nLillestrøm vinner: 56 % (−19 prosentpoeng)"
     }
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Start på?",
-    "svar": "Start ligger på 16. plass med 25 poeng. Matematisk kan de ende fra 10. til 16. plass. Oftest blir det 16. plass (39 %), og i minst 90 % av simuleringene ender de mellom 14. og 16. plass."
+    "svar": "Start ligger på 16. plass med 25 poeng. Matematisk kan de ende fra 10. til 16. plass. Oftest blir det 15. plass (40 %), og i minst 90 % av simuleringene ender de mellom 14. og 16. plass."
    },
    "rest": [
     {
@@ -2071,15 +2063,15 @@
     {
      "key": "kvalik",
      "navn": "kvalik",
-     "vist": "23 %",
-     "andel": 0.22575,
+     "vist": "24 %",
+     "andel": 0.24047,
      "avgjort": 0
     },
     {
      "key": "nedrykk",
      "navn": "nedrykk",
-     "vist": "76 %",
-     "andel": 0.76073,
+     "vist": "75 %",
+     "andel": 0.74535,
      "avgjort": 0
     }
    ],
@@ -2087,7 +2079,7 @@
     "plass": 6,
     "av": 16,
     "snitt": "46 %",
-    "andel": 0.455681,
+    "andel": 0.457756,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Tromsø",
@@ -2110,11 +2102,11 @@
     0,
     0,
     0,
-    0.00056,
-    0.01296,
-    0.22575,
-    0.37179,
-    0.38894
+    0.00065,
+    0.01353,
+    0.24047,
+    0.40178,
+    0.34357
    ],
    "heldig": {
     "sporsmal": "Har Start tatt flere eller færre poeng enn ventet?",
@@ -2206,7 +2198,7 @@
     "plass": 13,
     "av": 16,
     "snitt": "30 %",
-    "andel": 0.303534,
+    "andel": 0.302787,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Lillestrøm",
@@ -2222,9 +2214,9 @@
     0,
     0,
     0,
-    0.64874,
-    0.32136,
-    0.0299,
+    0.64952,
+    0.32006,
+    0.03042,
     0,
     0,
     0,
@@ -2248,23 +2240,23 @@
    "topp": [
     {
      "id": "why",
-     "sporsmal": "Hvorfor har Viking 12 % sjanse for gull?",
-     "svar": "Viking har like mange poeng som Bodø/Glimt på andreplassen. Bodø/Glimt har en kamp til gode. Viking er litt svakere ifølge modellen (6,9 mot 7,7).\n\nI simuleringene ender Viking i snitt på 71 poeng mot 73 for Bodø/Glimt, og vinner serien i 12 % av dem."
+     "sporsmal": "Hvorfor har Viking 5 % sjanse for gull?",
+     "svar": "Viking ligger tre poeng bak serieleder Bodø/Glimt og er litt svakere ifølge modellen (6,9 mot 7,7).\n\nI simuleringene ender Viking i snitt på 71 poeng mot 74 for Bodø/Glimt, og vinner serien i 5 % av dem."
     },
     {
      "id": "howto",
      "sporsmal": "Hva må Viking gjøre for å vinne serien?",
-     "svar": "Det skal mye til: Viking vinner serien i rundt 12 % av simuleringene. De kan ikke sikre gullet med egne resultater alene. Selv om de tar alle poengene som er igjen og ender på 71, er sjansen bare omtrent 15 %. Det avhenger også av at Bodø/Glimt taper poeng."
+     "svar": "Det skal mye til: Viking vinner serien i rundt 5 % av simuleringene. De kan ikke sikre gullet med egne resultater alene. Selv om de tar alle poengene som er igjen og ender på 71, er sjansen bare omtrent 6 %. Det avhenger også av at Bodø/Glimt taper poeng."
     },
     {
      "id": "keymatches",
      "sporsmal": "Hvilke kamper betyr mest for Viking?",
-     "svar": "Disse kampene påvirker Vikings gullsjanse mest. Nå: 12 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nBodø/Glimt vinner: 6 % (−6 prosentpoeng)\nUavgjort: 19 % (+7 prosentpoeng)\nSarpsborg 08 vinner: 72 % (+60 prosentpoeng)\n\nAalesund mot Bodø/Glimt, runde 29, lørdag 5. des\nAalesund vinner: 71 % (+59 prosentpoeng)\nUavgjort: 16 % (+4 prosentpoeng)\nBodø/Glimt vinner: 5 % (−7 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nSeier: 15 % (+3 prosentpoeng)\nUavgjort: 3 % (−9 prosentpoeng)\nTap: 1 % (−11 prosentpoeng)"
+     "svar": "Disse kampene påvirker Vikings gullsjanse mest. Nå: 5 %\n\nBodø/Glimt mot Sarpsborg 08, runde 30, søndag 13. des\nBodø/Glimt vinner: <1 % (−5 prosentpoeng)\nUavgjort: <1 % (−5 prosentpoeng)\nSarpsborg 08 vinner: 70 % (+65 prosentpoeng)\n\nViking mot HamKam, runde 30, søndag 13. des\nSeier: 6 % (endrer lite)\nUavgjort: <1 % (−5 prosentpoeng)\nTap: <1 % (−5 prosentpoeng)"
     }
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Viking på?",
-    "svar": "Viking ligger på 1. plass med 68 poeng. Matematisk kan de ende fra 1. til 2. plass. Oftest blir det 2. plass (88 %)."
+    "svar": "Viking ligger på 2. plass med 68 poeng. Matematisk kan de ende fra 1. til 2. plass. Oftest blir det 2. plass (95 %)."
    },
    "rest": [
     {
@@ -2280,8 +2272,8 @@
     {
      "key": "gull",
      "navn": "gull",
-     "vist": "12 %",
-     "andel": 0.12422,
+     "vist": "5 %",
+     "andel": 0.05089,
      "avgjort": 0
     },
     {
@@ -2314,10 +2306,10 @@
     }
    ],
    "restprogram": {
-    "plass": 16,
+    "plass": 15,
     "av": 16,
     "snitt": "8 %",
-    "andel": 0.082529,
+    "andel": 0.08271,
     "kamper": 1,
     "vanskeligst": {
      "motstander": "HamKam",
@@ -2329,8 +2321,8 @@
     }
    },
    "fordeling": [
-    0.12422,
-    0.87578,
+    0.05089,
+    0.94911,
     0,
     0,
     0,
@@ -2391,7 +2383,7 @@
      "motstander": "Sandefjord",
      "hjemme": false,
      "seier": "32 %",
-     "uavgjort": "21 %",
+     "uavgjort": "22 %",
      "tap": "47 %"
     }
    ],
@@ -2421,7 +2413,7 @@
      "key": "kvalik",
      "navn": "kvalik",
      "vist": "<1 %",
-     "andel": 0.00339,
+     "andel": 0.00331,
      "avgjort": 0
     },
     {
@@ -2436,7 +2428,7 @@
     "plass": 5,
     "av": 16,
     "snitt": "50 %",
-    "andel": 0.503479,
+    "andel": 0.502731,
     "kamper": 2,
     "vanskeligst": {
      "motstander": "Rosenborg",
@@ -2455,13 +2447,13 @@
     0,
     0,
     0,
-    0.20185,
-    0.26931,
-    0.14633,
-    0.18079,
-    0.15062,
-    0.04771,
-    0.00339,
+    0.20067,
+    0.26821,
+    0.14834,
+    0.18311,
+    0.1484,
+    0.04796,
+    0.00331,
     0,
     0
    ],
@@ -2472,39 +2464,31 @@
   },
   "Aalesund": {
    "kort": "Aalesund",
-   "tilstand": 2,
+   "tilstand": 3,
    "regel": null,
-   "aapnest": "nedrykk",
+   "aapnest": null,
    "topp": [
     {
-     "id": "why",
-     "sporsmal": "Hvorfor har Aalesund 89 % sjanse for nedrykk?",
-     "svar": "Aalesund ligger fem poeng bak Sandefjord på 13. plass og er omtrent like sterke ifølge modellen (4,3 mot 4,4). Kristiansund er også med i kampen om å unngå nedrykk. Aalesund har også et tøffere restprogram: motstanderne har i snitt 67 % vinnersjanse, mot 35 % for Sandefjord.\n\nI simuleringene ender Aalesund i snitt på 26 poeng mot 33 for Sandefjord, og rykker ned direkte i 89 % av dem."
+     "id": "range",
+     "sporsmal": "Hvilken plass ender Aalesund på?",
+     "svar": "Aalesund ligger på 15. plass med 25 poeng. Matematisk kan de ende fra 14. til 16. plass. Oftest blir det 16. plass (59 %)."
     },
     {
-     "id": "howto",
-     "sporsmal": "Hva må Aalesund gjøre for å unngå både nedrykk og kvalik?",
-     "svar": "Det skal mye til: Aalesund unngår både nedrykk og kvalik i rundt 2 % av simuleringene. De må ta alle de seks poengene som er igjen for å komme opp på 31. Ender de på 31 poeng, er sjansen omtrent 65 %.\n\nAalesund når minst kvalikplass i 11 % av simuleringene."
+     "id": "rivals",
+     "sporsmal": "Hvem kjemper Aalesund mot om plassene?",
+     "svar": "Aalesund ligger på 15. plass med 25 poeng, likt med Start. Rett over står Kristiansund, to poeng foran. Ingen andre lag kan lenger bytte plass med Aalesund."
     },
     {
-     "id": "keymatches",
-     "sporsmal": "Hvilke kamper betyr mest for Aalesund?",
-     "svar": "Disse kampene påvirker Aalesunds nedrykksfare mest. Nå: 89 %\n\nAalesund mot Bodø/Glimt, runde 29, lørdag 5. des\nSeier: 53 % (−36 prosentpoeng)\nUavgjort: 90 % (endrer lite)\nTap: 93 % (+4 prosentpoeng)\n\nBrann mot Aalesund, runde 30, søndag 13. des\nSeier: 65 % (−24 prosentpoeng)\nUavgjort: 96 % (+7 prosentpoeng)\nTap: 97 % (+8 prosentpoeng)\n\nKristiansund mot Lillestrøm, runde 29, søndag 6. des\nKristiansund vinner: 98 % (+9 prosentpoeng)\nUavgjort: 87 % (−2 prosentpoeng)\nLillestrøm vinner: 83 % (−6 prosentpoeng)"
+     "id": "hardest",
+     "sporsmal": "Hvilken kamp blir vanskeligst for Aalesund?",
+     "svar": "Aalesund har bare én kamp igjen: borte mot Brann 13. desember, der modellen gir 25 % sjanse for seier."
     }
    ],
    "plass": {
     "sporsmal": "Hvilken plass ender Aalesund på?",
-    "svar": "Aalesund ligger på 15. plass med 25 poeng. Matematisk kan de ende fra 10. til 16. plass. Oftest blir det 16. plass (52 %), og i minst 90 % av simuleringene ender de mellom 14. og 16. plass."
+    "svar": "Aalesund ligger på 15. plass med 25 poeng. Matematisk kan de ende fra 14. til 16. plass. Oftest blir det 16. plass (59 %)."
    },
    "rest": [
-    {
-     "naar": "Runde 29, lørdag 5. des",
-     "motstander": "Bodø/Glimt",
-     "hjemme": true,
-     "seier": "9 %",
-     "uavgjort": "12 %",
-     "tap": "78 %"
-    },
     {
      "naar": "Runde 30, søndag 13. des",
      "motstander": "Brann",
@@ -2539,31 +2523,31 @@
     {
      "key": "kvalik",
      "navn": "kvalik",
-     "vist": "9 %",
-     "andel": 0.09332,
+     "vist": "7 %",
+     "andel": 0.06588,
      "avgjort": 0
     },
     {
      "key": "nedrykk",
      "navn": "nedrykk",
-     "vist": "89 %",
-     "andel": 0.89107,
+     "vist": "93 %",
+     "andel": 0.93412,
      "avgjort": 0
     }
    ],
    "restprogram": {
-    "plass": 1,
+    "plass": 4,
     "av": 16,
-    "snitt": "67 %",
-    "andel": 0.665766,
-    "kamper": 2,
+    "snitt": "55 %",
+    "andel": 0.551843,
+    "kamper": 1,
     "vanskeligst": {
-     "motstander": "Bodø/Glimt",
-     "hjemme": true,
-     "dato": "2026-12-05",
-     "dato_tekst": "5. desember",
-     "naar": "Runde 29, lørdag 5. des",
-     "seier": "9 %"
+     "motstander": "Brann",
+     "hjemme": false,
+     "dato": "2026-12-13",
+     "dato_tekst": "13. desember",
+     "naar": "Runde 30, søndag 13. des",
+     "seier": "25 %"
     }
    },
    "fordeling": [
@@ -2577,16 +2561,16 @@
     0,
     0,
     0,
-    0.00061,
-    0.00454,
-    0.01046,
-    0.09332,
-    0.36712,
-    0.52395
+    0,
+    0,
+    0,
+    0.06588,
+    0.3399,
+    0.59422
    ],
    "heldig": {
     "sporsmal": "Har Aalesund tatt flere eller færre poeng enn ventet?",
-    "svar": "Aalesund har 6 poeng færre enn markedet ventet: oddsene før kampene ga 31 poeng, og Aalesund har 25. Aalesund var favoritt i 6 kamper og vant 1, og underdog i 22 og vant 4. Største overraskelse var seieren borte mot Molde 19. september (12 % sjanse for seier). Største skuffelse var tapet hjemme mot Sandefjord 31. oktober (47 %)."
+    "svar": "Aalesund har 6 poeng færre enn markedet ventet: oddsene før kampene ga 31 poeng, og Aalesund har 25. Aalesund var favoritt i 6 kamper og vant 1, og underdog i 23 og vant 4. Største overraskelse var seieren borte mot Molde 19. september (12 % sjanse for seier). Største skuffelse var tapet hjemme mot Sandefjord 31. oktober (47 %)."
    }
   }
  }
