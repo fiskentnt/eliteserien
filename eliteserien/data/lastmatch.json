@@ -18,7 +18,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.8758,
-   "expected": 0.8742
+   "expected": 0.8759
   },
   "Brann": {
    "date": "2026-11-29",
@@ -54,7 +54,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.0311,
-   "expected": 0.0167
+   "expected": 0.0153
   },
   "HamKam": {
    "date": "2026-11-30",
@@ -68,11 +68,11 @@
    "actual": "loss",
    "zone": "kvalik",
    "chance": "kvaliksjansen",
-   "pp": 2,
+   "pp": 1,
    "good": false,
    "basis": "avspark",
    "foer": 0.0323,
-   "expected": 0.0297
+   "expected": 0.0292
   },
   "KFUM Oslo": {
    "date": "2026-11-28",
@@ -90,7 +90,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.0772,
-   "expected": 0.0602
+   "expected": 0.0606
   },
   "Kristiansund": {
    "date": "2026-11-29",
@@ -108,7 +108,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.289,
-   "expected": 0.2213
+   "expected": 0.2195
   },
   "Lillestrøm": {
    "date": "2026-11-30",
@@ -126,7 +126,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.9388,
-   "expected": 0.9459
+   "expected": 0.9486
   },
   "Molde": {
    "date": "2026-12-04",
@@ -147,22 +147,22 @@
    "expected": 0
   },
   "Rosenborg": {
-   "date": "2026-11-28",
-   "home": "Rosenborg",
-   "away": "Molde",
-   "hg": 2,
-   "ag": 1,
-   "opp": "Molde",
-   "gf": 2,
-   "ga": 1,
-   "actual": "win",
+   "date": "2026-12-05",
+   "home": "Vålerenga",
+   "away": "Rosenborg",
+   "hg": 3,
+   "ag": 3,
+   "opp": "Vålerenga",
+   "gf": 3,
+   "ga": 3,
+   "actual": "draw",
    "zone": "europa",
    "chance": "topp 4-sjansen",
-   "pp": 12,
-   "good": true,
+   "pp": 0,
+   "good": false,
    "basis": "avspark",
-   "foer": 0.8785,
-   "expected": 0.9552
+   "foer": 1,
+   "expected": 1
   },
   "Sandefjord": {
    "date": "2026-11-29",
@@ -180,7 +180,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.0844,
-   "expected": 0.0652
+   "expected": 0.0678
   },
   "Sarpsborg 08": {
    "date": "2026-11-29",
@@ -198,7 +198,7 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.0246,
-   "expected": 0.0075
+   "expected": 0.0064
   },
   "Start": {
    "date": "2026-11-29",
@@ -216,7 +216,7 @@
    "good": true,
    "basis": "avspark",
    "foer": 0.9178,
-   "expected": 0.8815
+   "expected": 0.8845
   },
   "Tromsø": {
    "date": "2026-11-29",
@@ -228,13 +228,13 @@
    "gf": 2,
    "ga": 2,
    "actual": "draw",
-   "zone": "europa",
-   "chance": "topp 4-sjansen",
-   "pp": -10,
+   "zone": "kvalik",
+   "chance": "kvaliksjansen",
+   "pp": 0,
    "good": false,
    "basis": "avspark",
-   "foer": 0.0971,
-   "expected": 0.0504
+   "foer": 0,
+   "expected": 0
   },
   "Viking": {
    "date": "2026-12-04",
@@ -252,25 +252,25 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.0695,
-   "expected": 0.0253
+   "expected": 0.0243
   },
   "Vålerenga": {
-   "date": "2026-11-29",
-   "home": "Viking",
-   "away": "Vålerenga",
-   "hg": 7,
-   "ag": 2,
-   "opp": "Viking",
-   "gf": 2,
-   "ga": 7,
-   "actual": "loss",
+   "date": "2026-12-05",
+   "home": "Vålerenga",
+   "away": "Rosenborg",
+   "hg": 3,
+   "ag": 3,
+   "opp": "Rosenborg",
+   "gf": 3,
+   "ga": 3,
+   "actual": "draw",
    "zone": "kvalik",
    "chance": "kvaliksjansen",
-   "pp": -1,
-   "good": true,
+   "pp": 0,
+   "good": false,
    "basis": "avspark",
-   "foer": 0.0067,
-   "expected": 0.0024
+   "foer": 0.0034,
+   "expected": 0.0029
   },
   "Aalesund": {
    "date": "2026-12-05",
@@ -288,8 +288,8 @@
    "good": false,
    "basis": "avspark",
    "foer": 0.8911,
-   "expected": 0.8917
+   "expected": 0.8902
   }
  },
- "updated": "2026-12-05T17:21:43Z"
+ "updated": "2026-12-05T19:11:36Z"
 }
