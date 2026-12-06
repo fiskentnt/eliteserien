@@ -1,12 +1,12 @@
 {
- "checked_at": "2026-12-06T20:10:41+00:00",
+ "checked_at": "2026-12-06T20:20:42+00:00",
  "checked_date": "2026-12-06",
- "kjoring": "47695934274-1",
+ "kjoring": "47696999394-1",
  "kilde": "https://www.eliteserien.no/resultater",
  "sesong": "2026",
  "sammenlignet": true,
  "errors": 0,
- "warnings": 11,
+ "warnings": 12,
  "alle_like": false,
  "nye": [],
  "avvik": [],
@@ -14,6 +14,7 @@
   "Tabell: KFUM Oslo-Fredrikstad mangler i tabellen på eliteserien.no. Hos oss 2-1, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
   "Tabell: Kristiansund-Lillestrøm mangler i tabellen på eliteserien.no. Hos oss 4-0, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
   "Tabell: Tromsø-Start mangler i tabellen på eliteserien.no. Hos oss 5-0, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
+  "Tabell: HamKam-Sandefjord mangler i tabellen på eliteserien.no. Hos oss 3-3, bekreftet av espn og highlightly. Avspark 19:15, sjekkes på nytt i neste kjøring (frist 01:15).",
   "Tabell, Aalesund: 29 kamper hos oss, 28 hos eliteserien.no -- hentet på ulike tidspunkt, ikke sammenlignet",
   "Tabell, Bodø/Glimt: 29 kamper hos oss, 28 hos eliteserien.no -- hentet på ulike tidspunkt, ikke sammenlignet",
   "Tabell, Brann: 29 kamper hos oss, 28 hos eliteserien.no -- hentet på ulike tidspunkt, ikke sammenlignet",
@@ -60,6 +61,20 @@
    ],
    "avspark": "2026-12-06T16:00:00+00:00",
    "frist": "2026-12-06T22:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  },
+  {
+   "kamp": "HamKam|Sandefjord",
+   "resultat": [
+    3,
+    3
+   ],
+   "avspark": "2026-12-06T18:15:00+00:00",
+   "frist": "2026-12-07T00:15:00+00:00",
    "kilder": [
     "espn",
     "highlightly"
