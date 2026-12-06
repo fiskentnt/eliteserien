@@ -1,17 +1,20 @@
 {
- "checked_at": "2026-12-06T17:50:33+00:00",
+ "checked_at": "2026-12-06T18:00:37+00:00",
  "checked_date": "2026-12-06",
- "kjoring": "47681526961-1",
+ "kjoring": "47682514142-1",
  "kilde": "https://www.eliteserien.no/resultater",
  "sesong": "2026",
  "sammenlignet": true,
  "errors": 0,
- "warnings": 7,
+ "warnings": 10,
  "alle_like": false,
  "nye": [],
  "avvik": [],
  "advarsler": [
   "Tabell: Sarpsborg 08-Brann mangler i tabellen på eliteserien.no. Hos oss 3-2, bekreftet av espn. Avspark 14:30, sjekkes på nytt i neste kjøring (frist 20:30).",
+  "Tabell: KFUM Oslo-Fredrikstad mangler i tabellen på eliteserien.no. Hos oss 2-1, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
+  "Tabell: Kristiansund-Lillestrøm mangler i tabellen på eliteserien.no. Hos oss 4-0, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
+  "Tabell: Tromsø-Start mangler i tabellen på eliteserien.no. Hos oss 5-0, bekreftet av espn og highlightly. Avspark 17:00, sjekkes på nytt i neste kjøring (frist 23:00).",
   "Tabell, Aalesund: 29 kamper hos oss, 28 hos eliteserien.no -- hentet på ulike tidspunkt, ikke sammenlignet",
   "Tabell, Bodø/Glimt: 29 kamper hos oss, 28 hos eliteserien.no -- hentet på ulike tidspunkt, ikke sammenlignet",
   "Tabell, Molde: 29 kamper hos oss, 28 hos eliteserien.no -- hentet på ulike tidspunkt, ikke sammenlignet",
@@ -30,6 +33,48 @@
    "frist": "2026-12-06T19:30:00+00:00",
    "kilder": [
     "espn"
+   ],
+   "grunn": "mangler i tabellen"
+  },
+  {
+   "kamp": "KFUM Oslo|Fredrikstad",
+   "resultat": [
+    2,
+    1
+   ],
+   "avspark": "2026-12-06T16:00:00+00:00",
+   "frist": "2026-12-06T22:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  },
+  {
+   "kamp": "Kristiansund|Lillestrøm",
+   "resultat": [
+    4,
+    0
+   ],
+   "avspark": "2026-12-06T16:00:00+00:00",
+   "frist": "2026-12-06T22:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
+   ],
+   "grunn": "mangler i tabellen"
+  },
+  {
+   "kamp": "Tromsø|Start",
+   "resultat": [
+    5,
+    0
+   ],
+   "avspark": "2026-12-06T16:00:00+00:00",
+   "frist": "2026-12-06T22:00:00+00:00",
+   "kilder": [
+    "espn",
+    "highlightly"
    ],
    "grunn": "mangler i tabellen"
   }
