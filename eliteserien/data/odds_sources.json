@@ -2745,7 +2745,13 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-04T23:13:48+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 1,
+    "ag": 4,
+    "utfall": "B"
+   },
+   "frosset": true
   },
   "2026|Vålerenga|Rosenborg": {
    "home": "Vålerenga",
@@ -2758,18 +2764,24 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-04T23:13:48+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 3,
+    "ag": 3,
+    "utfall": "U"
+   },
+   "frosset": true
   },
   "2026|Sarpsborg 08|Brann": {
    "home": "Sarpsborg 08",
    "away": "Brann",
    "kilder": {
     "oddsapi": {
-     "H": 0.4488,
-     "U": 0.233,
-     "B": 0.3182,
-     "n_bookmakers": 20,
-     "hentet": "2026-12-04T23:13:48+00:00"
+     "H": 0.4571,
+     "U": 0.2283,
+     "B": 0.3146,
+     "n_bookmakers": 21,
+     "hentet": "2026-12-06T09:00:54+00:00"
     }
    }
   },
@@ -2778,11 +2790,11 @@
    "away": "Fredrikstad",
    "kilder": {
     "oddsapi": {
-     "H": 0.3856,
-     "U": 0.2518,
-     "B": 0.3626,
-     "n_bookmakers": 20,
-     "hentet": "2026-12-04T23:13:48+00:00"
+     "H": 0.3751,
+     "U": 0.2574,
+     "B": 0.3674,
+     "n_bookmakers": 21,
+     "hentet": "2026-12-06T09:00:54+00:00"
     }
    }
   },
@@ -2791,11 +2803,11 @@
    "away": "Start",
    "kilder": {
     "oddsapi": {
-     "H": 0.6215,
-     "U": 0.2115,
-     "B": 0.167,
-     "n_bookmakers": 20,
-     "hentet": "2026-12-04T23:13:48+00:00"
+     "H": 0.6287,
+     "U": 0.2076,
+     "B": 0.1636,
+     "n_bookmakers": 21,
+     "hentet": "2026-12-06T09:00:54+00:00"
     }
    }
   },
@@ -2804,11 +2816,11 @@
    "away": "Lillestrøm",
    "kilder": {
     "oddsapi": {
-     "H": 0.3707,
-     "U": 0.2362,
-     "B": 0.3931,
-     "n_bookmakers": 20,
-     "hentet": "2026-12-04T23:13:48+00:00"
+     "H": 0.3847,
+     "U": 0.2388,
+     "B": 0.3764,
+     "n_bookmakers": 21,
+     "hentet": "2026-12-06T09:00:54+00:00"
     }
    }
   },
@@ -2817,15 +2829,15 @@
    "away": "Sandefjord",
    "kilder": {
     "oddsapi": {
-     "H": 0.3826,
-     "U": 0.2688,
-     "B": 0.3487,
-     "n_bookmakers": 20,
-     "hentet": "2026-12-04T23:13:48+00:00"
+     "H": 0.3762,
+     "U": 0.2785,
+     "B": 0.3453,
+     "n_bookmakers": 21,
+     "hentet": "2026-12-06T09:00:54+00:00"
     }
    }
   }
  },
  "note": "Kildene side om side for hver kamp, med margin fjernet. Modellen bruker fortsatt The Odds API; denne filen finnes for å sammenligne dem. Raden fryses når kampen er spilt.",
- "updated": "2026-12-04T23:16:15+00:00"
+ "updated": "2026-12-06T09:03:03+00:00"
 }
