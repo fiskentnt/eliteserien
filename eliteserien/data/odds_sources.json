@@ -2783,7 +2783,13 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-06T09:00:54+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 3,
+    "ag": 2,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|KFUM Oslo|Fredrikstad": {
    "home": "KFUM Oslo",
@@ -2796,7 +2802,13 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-06T09:00:54+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 2,
+    "ag": 1,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Tromsø|Start": {
    "home": "Tromsø",
@@ -2809,7 +2821,13 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-06T09:00:54+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 5,
+    "ag": 0,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|Kristiansund|Lillestrøm": {
    "home": "Kristiansund",
@@ -2822,7 +2840,13 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-06T09:00:54+00:00"
     }
-   }
+   },
+   "resultat": {
+    "hg": 4,
+    "ag": 0,
+    "utfall": "H"
+   },
+   "frosset": true
   },
   "2026|HamKam|Sandefjord": {
    "home": "HamKam",
@@ -2835,9 +2859,119 @@
      "n_bookmakers": 21,
      "hentet": "2026-12-06T09:00:54+00:00"
     }
+   },
+   "resultat": {
+    "hg": 3,
+    "ag": 3,
+    "utfall": "U"
+   },
+   "frosset": true
+  },
+  "2026|Brann|Aalesund": {
+   "home": "Brann",
+   "away": "Aalesund",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.6561,
+     "U": 0.1718,
+     "B": 0.1721,
+     "n_bookmakers": 18,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
+   }
+  },
+  "2026|Bodø/Glimt|Sarpsborg 08": {
+   "home": "Bodø/Glimt",
+   "away": "Sarpsborg 08",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.8784,
+     "U": 0.0791,
+     "B": 0.0425,
+     "n_bookmakers": 15,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
+   }
+  },
+  "2026|Fredrikstad|Molde": {
+   "home": "Fredrikstad",
+   "away": "Molde",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.3051,
+     "U": 0.2188,
+     "B": 0.476,
+     "n_bookmakers": 17,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
+   }
+  },
+  "2026|Viking|HamKam": {
+   "home": "Viking",
+   "away": "HamKam",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.8407,
+     "U": 0.101,
+     "B": 0.0583,
+     "n_bookmakers": 15,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
+   }
+  },
+  "2026|Start|Kristiansund": {
+   "home": "Start",
+   "away": "Kristiansund",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.1953,
+     "U": 0.2011,
+     "B": 0.6036,
+     "n_bookmakers": 15,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
+   }
+  },
+  "2026|Rosenborg|KFUM Oslo": {
+   "home": "Rosenborg",
+   "away": "KFUM Oslo",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.8089,
+     "U": 0.1228,
+     "B": 0.0684,
+     "n_bookmakers": 16,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
+   }
+  },
+  "2026|Lillestrøm|Tromsø": {
+   "home": "Lillestrøm",
+   "away": "Tromsø",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.3895,
+     "U": 0.2587,
+     "B": 0.3518,
+     "n_bookmakers": 17,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
+   }
+  },
+  "2026|Sandefjord|Vålerenga": {
+   "home": "Sandefjord",
+   "away": "Vålerenga",
+   "kilder": {
+    "oddsapi": {
+     "H": 0.643,
+     "U": 0.1805,
+     "B": 0.1765,
+     "n_bookmakers": 14,
+     "hentet": "2026-12-07T09:00:49+00:00"
+    }
    }
   }
  },
  "note": "Kildene side om side for hver kamp, med margin fjernet. Modellen bruker fortsatt The Odds API; denne filen finnes for å sammenligne dem. Raden fryses når kampen er spilt.",
- "updated": "2026-12-06T09:03:03+00:00"
+ "updated": "2026-12-07T09:02:00+00:00"
 }
