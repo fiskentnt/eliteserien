@@ -1,23 +1,26 @@
 {
- "checked_date": "2026-12-06",
- "checked_at": "2026-12-06T21:51:21+00:00",
+ "checked_date": "2026-12-07",
+ "checked_at": "2026-12-07T00:38:58+00:00",
  "kilde": "kalenderfeeden",
  "ferskt": true,
  "turnering": "206092",
- "kjoring": "47706340459-1",
+ "kjoring": "47723649069-1",
  "errors": 0,
- "warnings": 0,
+ "warnings": 1,
  "avvik": [],
- "advarsler": [],
+ "advarsler": [
+  "kontrollen mot Highlightly kunne ikke kjøres (Budsjett: tellende kall er slått av i denne kjøringen (UTEN_TELLENDE))"
+ ],
  "bekreftet": {},
  "kontroller": {
-  "dato": "2026-12-06",
-  "hentet": "2026-12-06T15:21:31+00:00",
+  "dato": "2026-12-07",
+  "hentet": "2026-12-07T00:38:58+00:00",
   "kilder": [
-   "ESPN",
-   "Highlightly"
+   "ESPN"
   ],
   "funn": [],
-  "feilet": []
+  "feilet": [
+   "kontrollen mot Highlightly kunne ikke kjøres (Budsjett: tellende kall er slått av i denne kjøringen (UTEN_TELLENDE))"
+  ]
  }
 }
