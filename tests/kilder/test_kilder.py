@@ -5667,7 +5667,7 @@ sjekk("macOS: chrome-headless-shell startes i modus 'shell' gjennom scripts/chro
       _cvm.get("chs", {}).get("headless") == "shell" and str(_cvm.get("chs", {}).get("sti", "")).endswith("/scripts/chrome_lav.sh")
       and _cvm.get("chs", {}).get("bin") == "/x/chrome-headless-shell-mac-arm64/chrome-headless-shell", str(_cvm))
 import re as _re_cv
-_cv_kilder = {f: (ROT / f).read_text("utf-8") for f in ("tests/regression.js", "tests/kilder/les_side.js", "scripts/lag_grunnlag.js",
+_cv_kilder = {f: (ROT / f).read_text("utf-8") for f in ("tests/regression.js", "scripts/les_side.js", "scripts/lag_grunnlag.js",
               "scripts/maal_grunnlag.js", "scripts/lag_innlegg.js", "scripts/snapshot_probs.js", "scripts/dc_rho_side.js")}
 _cv_app = [f for f, t in _cv_kilder.items() for l in t.splitlines() if "Google Chrome.app" in l and not l.strip().startswith(("//", "*"))]
 sjekk("alle sju som starter Chrome, bruker chromeValg(), og ingen har en hardkodet sti til Google Chrome.app",

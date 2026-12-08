@@ -4,7 +4,9 @@
  * Poenget: siden regner ut prosentene i nettleseren. Vil man vite hva den
  * faktisk viser, maa man spoerre siden -- ikke gjenskape modellen.
  *
- * Bruk:  node les_side.js <rot> <liga-sti> [ut.json]
+ * Bruk:  node scripts/les_side.js <rot> <liga-sti> [ut.json]
+ *        (brukes av scripts/frys_sesong.py og scripts/sjekk_frosset.py; lå til
+ *        8.12.2026 i tests/kilder/, der de aldri fant den)
  *   rot        mappe som serveres (f.eks. en sandkasse-kopi av repoet)
  *   liga-sti   f.eks. eliteserien/ eller eliteserien/2026/
  */
@@ -24,7 +26,7 @@ function serve(rot){
   return new Promise(r => s.listen(0,'127.0.0.1',()=>r(s)));
 }
 // Chrome: scripts/chrome_valg.js (chrome-headless-shell lokalt, 7.12.2026).
-const {chromeValg} = require('../../scripts/chrome_valg.js');
+const {chromeValg} = require('./chrome_valg.js');
 (async () => {
   const [rot, liga, ut] = process.argv.slice(2);
   if(!rot || !liga){ console.error('bruk: node les_side.js <rot> <liga-sti> [ut.json]'); process.exit(2); }

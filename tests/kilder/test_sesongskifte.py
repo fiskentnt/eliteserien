@@ -1267,6 +1267,62 @@ for _wf, _byggsteg in (("update-data", "Kjør oppdateringsscript"),
           and "always()" in str(_steg[_rod[0]]["if"]),
           str(_rod and _steg[_rod[0]].get("if")))
 
+print("\n=== Frysingen finner les_side.js (8.12.2026) ===")
+# frys_sesong.py og sjekk_frosset.py kalte scripts/les_side.js, som aldri har
+# funnets (fila lå i tests/kilder/). Testene over erstatter lesingen, så det
+# ble ikke sett. Her fanges kallet: skriptet node får, skal finnes.
+import subprocess as _sub_ls, os as _os_ls
+_ls_kall = []
+_ls_ekte_run = frys_sesong.subprocess.run
+def _ls_falsk_run(cmd, **kw):
+    _ls_kall.append(list(cmd))
+    Path(cmd[4]).write_text(json.dumps({"rader": [["1", "Lag"]], "tittel": "t"}), encoding="utf-8")
+    return _sub_ls.CompletedProcess(cmd, 0, "", "")
+_ls_d = Path(tempfile.mkdtemp(prefix="les_side_"))
+frys_sesong.subprocess.run = _ls_falsk_run
+try:
+    frys_sesong.les_side(_ls_d, "eliteserien/", _ls_d / "ut.json")
+finally:
+    frys_sesong.subprocess.run = _ls_ekte_run
+_ls_skript = Path(_ls_kall[0][1]) if _ls_kall else None
+sjekk("frys_sesong.les_side kaller et les_side.js som finnes",
+      _ls_skript is not None and _ls_skript.name == "les_side.js" and _ls_skript.is_file(), str(_ls_skript))
+# sjekk_frosset.py kjøres som i workflowene, med en falsk node i PATH som
+# logger skriptet og skriver tilbake kontraktens rader.
+_ls_rot = _ls_d / "rot"; (_ls_rot / "eliteserien" / "2026" / "data").mkdir(parents=True)
+_ls_rad = [str(i) for i in range(12)]
+(_ls_rot / "eliteserien" / "2026" / "data" / "frosset.json").write_text(
+    json.dumps({"frosset_at": "2026-12-27T00:00:00+00:00", "rader": [_ls_rad]}), encoding="utf-8")
+_ls_bin = _ls_d / "bin"; _ls_bin.mkdir()
+(_ls_bin / "node").write_text(f"""#!/bin/sh
+echo "$1" > "{_ls_d}/skript"
+printf '%s' '{json.dumps({"rader": [_ls_rad]})}' > "$4"
+""")
+(_ls_bin / "node").chmod(0o755)
+_ls_sjekk_json = ROT / "scripts" / "_sjekk.json"
+_ls_fantes = _ls_sjekk_json.exists()
+_ls_foer = _ls_sjekk_json.read_bytes() if _ls_fantes else None
+_r = _sub_ls.run([sys.executable, str(ROT / "scripts" / "sjekk_frosset.py"), str(_ls_rot), "eliteserien", "2026"],
+                 env={**_os_ls.environ, "PATH": f"{_ls_bin}:{_os_ls.environ['PATH']}"}, capture_output=True, text=True)
+# Mellomfila sjekk_frosset skriver i scripts/: fjernes, eller settes tilbake
+# slik den var (reviewer 8.12.: en ekte _sjekk.json ble overskrevet).
+if not _ls_fantes and _ls_sjekk_json.exists():
+    _ls_sjekk_json.unlink()
+elif _ls_fantes:
+    _ls_sjekk_json.write_bytes(_ls_foer)
+_ls_skript2 = Path((_ls_d / "skript").read_text().strip()) if (_ls_d / "skript").exists() else None
+sjekk("sjekk_frosset.py kaller et les_side.js som finnes, og kontrakten består",
+      _ls_skript2 is not None and _ls_skript2.name == "les_side.js" and _ls_skript2.is_file() and _r.returncode == 0,
+      f"{_ls_skript2} kode {_r.returncode} {(_r.stdout + _r.stderr)[-200:]}")
+shutil.rmtree(_ls_d, ignore_errors=True)
+sjekk("testen etterlater scripts/_sjekk.json slik den var",
+      (_ls_sjekk_json.read_bytes() == _ls_foer) if _ls_fantes else not _ls_sjekk_json.exists())
+# les_side.js lastes med ekte node (require-stien til chrome_valg.js): uten
+# argumenter skal den svare med bruksteksten og kode 2, ikke en modulfeil.
+_r = _sub_ls.run(["node", str(ROT / "scripts" / "les_side.js")], capture_output=True, text=True)
+sjekk("scripts/les_side.js lastes uten modulfeil (uten argumenter: bruksteksten, kode 2)",
+      _r.returncode == 2 and "bruk:" in _r.stderr, f"kode {_r.returncode} {_r.stderr[-200:]}")
+
 # Hver suite vokter seg selv: en lekkasje herfra skal ikke vaere usynlig til
 # noen tilfeldigvis kjorer failsafe etterpaa.
 _vern.sjekk_urort(sjekk)
