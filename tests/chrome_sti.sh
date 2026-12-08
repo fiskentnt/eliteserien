@@ -21,7 +21,7 @@
 # hentes på nytt (reviewer 7.12.2026).
 CHS_VERSJON="158.0.8127.108"
 CHS_DIR="${TABELLKALKULATOR_CHS:-$HOME/.local/share/tabellkalkulator/chs}"
-if [ -z "$CHROME_PATH" ] && [ "$(uname)" = "Darwin" ]; then
+if [ -z "${CHROME_PATH:-}" ] && [ "$(uname)" = "Darwin" ]; then
   CHS="$CHS_DIR/chrome-headless-shell/mac_arm-$CHS_VERSJON/chrome-headless-shell-mac-arm64/chrome-headless-shell"
   CHS_VERSJONSMAPPE="$CHS_DIR/chrome-headless-shell/mac_arm-$CHS_VERSJON"
   if [ -x "$CHS" ] && ! "$CHS" --version >/dev/null 2>&1; then

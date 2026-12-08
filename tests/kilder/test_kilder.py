@@ -5736,7 +5736,7 @@ else:
 # PATH: «install» lager en binærfil som svarer på --version, og logger kallet.
 if Path("/usr/bin/uname").exists() and _sub_cv.run(["uname"], capture_output=True, text=True).stdout.strip() == "Darwin":
     import tempfile as _tf_cs, stat as _st_cs
-    def _cs_prov(binaer):
+    def _cs_prov(binaer, skall=("sh", "-c", '. tests/chrome_sti.sh; echo "CP=$CHROME_PATH"')):
         d = Path(_tf_cs.mkdtemp(prefix="chs_prove_"))
         chs = d / "chs" / "chrome-headless-shell" / "mac_arm-158.0.8127.108" / "chrome-headless-shell-mac-arm64" / "chrome-headless-shell"
         if binaer is not None:
@@ -5753,7 +5753,7 @@ esac
         (fb / "node").chmod(0o755)
         env = {k: v for k, v in _os_cv.environ.items() if k != "CHROME_PATH"}
         env.update(TABELLKALKULATOR_CHS=str(d / "chs"), PATH=f"{fb}:{env['PATH']}")
-        r = _sub_cv.run(["sh", "-c", '. tests/chrome_sti.sh; echo "CP=$CHROME_PATH"'], cwd=ROT, env=env, capture_output=True, text=True)
+        r = _sub_cv.run(list(skall), cwd=ROT, env=env, capture_output=True, text=True)
         kall = (d / "kall").read_text().splitlines() if (d / "kall").exists() else []
         cp = next((l[3:] for l in r.stdout.splitlines() if l.startswith("CP=")), "")
         ok_bin = bool(cp) and _sub_cv.run([cp, "--version"], capture_output=True).returncode == 0
@@ -5766,6 +5766,13 @@ esac
     _k2, _cp2, _ok2, _rest2, _ut2 = _cs_prov("#!/bin/sh\necho Chrome-Headless-Shell 158\n")
     sjekk("chrome_sti.sh: hel installasjon brukes som den er, uten ny henting",
           not any("install" in k for k in _k2) and _ok2 and _rest2, f"{_k2} {_cp2} {_ut2[-300:]}")
+    # for_push.sh kjører med «set -uo pipefail» før den leser inn chrome_sti.sh.
+    # Uten CHROME_PATH fra før stoppet den på «CHROME_PATH: unbound variable»
+    # (8.12.2026). Samme oppstart som i for_push.sh.
+    _k3, _cp3, _ok3, _rest3, _ut3 = _cs_prov("#!/bin/sh\necho Chrome-Headless-Shell 158\n",
+        ("bash", "-c", 'set -uo pipefail; . tests/chrome_sti.sh || exit 1; echo "CP=$CHROME_PATH"'))
+    sjekk("chrome_sti.sh virker under set -u (som i for_push.sh) når CHROME_PATH ikke er satt",
+          _ok3 and "unbound" not in _ut3, _ut3[-300:])
 
 # Hver suite vokter seg selv: en lekkasje herfra skal ikke vaere usynlig til
 # noen tilfeldigvis kjorer failsafe etterpaa.
