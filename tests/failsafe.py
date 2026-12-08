@@ -858,11 +858,13 @@ def main():
     for liga in ("eliteserien", "obos"):
         tk = lag_sider.les(liga)
         rd = tk["tabell"]["rader"]
-        check(f"tekster.json: {liga} har tabellen fra siden (16 lag med poeng og tre sjanser, overskriftene), når og hvor mange sesonger",
+        # Sonekolonnene (7.12.2026): Eliteserien har Kvalik (14. plass), OBOS tre som før.
+        kol_vent = ["gull", "europa", "kvalik", "ned"] if liga == "eliteserien" else ["gull", "europa", "ned"]
+        check(f"tekster.json: {liga} har tabellen fra siden (16 lag med poeng og {len(kol_vent)} sjanser, overskriftene), når og hvor mange sesonger",
               tk.get("versjon") == 1 and tk.get("side") == liga and tk.get("laget") and tk.get("sesonger") == 100000
               and len(rd) == 16 and [r["plass"] for r in rd] == list(range(1, 17))
-              and all(set(r["sjanser"]) == {"gull", "europa", "ned"} and all("vist" in v and "andel" in v for v in r["sjanser"].values()) for r in rd)
-              and [k["key"] for k in tk["tabell"]["kolonner"]] == ["gull", "europa", "ned"] and tk["tabell"]["rader_html"].count("<tr ") == 16)
+              and all(set(r["sjanser"]) == set(kol_vent) and all("vist" in v and "andel" in v for v in r["sjanser"].values()) for r in rd)
+              and [k["key"] for k in tk["tabell"]["kolonner"]] == kol_vent and tk["tabell"]["rader_html"].count("<tr ") == 16)
         check(f"lag_sider.py: {liga}/index.html er laget fra tekster.json (lag_sider.py --check)", lag_sider.ligaside(liga) == (ROOT / liga / "index.html").read_text(encoding="utf-8"))
         side_ = (ROOT / liga / "index.html").read_text(encoding="utf-8")
         r_ = statisk_region.statiske(side_)
@@ -1190,7 +1192,11 @@ def main():
             sv_lag = [n for _, n in i_svar]
             ventet = sorted(sv_lag, key=lambda n: -rad[n]["plass"]) if ned else sorted(sv_lag, key=lambda n: -rad[n]["sjanser"]["gull"]["andel"])
             check(f"rekkefølge: /{liga}/{sti}/: «Hvorfor» og kampene i tabellens rekkefølge{' nedenfra' if ned else ''} ({orden}), svaret {'nedenfra' if ned else 'etter sjanse'} ({', '.join(sv_lag)})",
-                  orden == sorted(orden, reverse=ned) and len(orden) == len(tk["sporsmal"][sone]["lag"]) and sv_lag == ventet)
+                  orden == sorted(orden, reverse=ned) and sv_lag == ventet
+                  # Én kampdel per lag med kamper som betyr noe (før sesongslutt; 7.12.2026).
+                  and len(orden) == sum(1 for x in tk["sporsmal"][sone]["lag"] if x.get("kamper") and (
+                      tk["liga"]["ferdig"] or rad[x["lag"]]["sjanser"][tk["sporsmal"][sone]["kolonne"]]["avgjort"] != 1
+                      or len([b for b in x["kamper"].split("\n\n") if b.strip()]) > 1)))
     for liga in ("eliteserien", "obos"):
         tk = lag_sider.les(liga)
         topp = lag_sider.topp_setning(tk)
@@ -1809,6 +1815,98 @@ def main():
           and any("Kristiansund-Vålerenga 2 ganger" in l and "samme dato som i terminlisten" in l for l in _adv30)
           and any("Rosenborg-Viking 2 ganger" in l and "ingen rad har datoen i terminlisten" in l for l in _adv30),
           _logg30[-800:])
+
+    # ---- Spørsmålssiden når sonen er avgjort før sesongslutt (7.12.2026) ----
+    # Start og Aalesund var rykket ned med en runde igjen: siden viste «Kampene
+    # som betyr mest for Start» uten kamper (bare forklaringen en gang til).
+    # Når et lag ikke har kamper som betyr noe, står ikke delen for laget; har
+    # ingen lag det, står ikke «Kampene som avgjør». Svaret sier hvem som er
+    # rykket ned. Etter sesongslutt (OBOS) er siden som før.
+    _ta = _copy.deepcopy(lag_sider.les("eliteserien"))
+    _ta["liga"]["ferdig"] = False
+    _spn = _ta["sporsmal"]["nedrykk"]
+    _bunn = [r["lag"] for r in _ta["tabell"]["rader"]][-2:]
+    _spn["lag"] = [dict(_spn["lag"][0], lag=x, sporsmal=f"Hvorfor kan {x} ikke lenger unngå både nedrykk og kvalik?",
+                        hvorfor=f"{x} kan ikke nå trygg plass.", kamper=f"{x} kan ikke lenger unngå både nedrykk og kvalik. Det er matematisk avgjort.") for x in _bunn]
+    for _r in _ta["tabell"]["rader"]:
+        _r["sjanser"]["ned"] = {"vist": "100 %" if _r["lag"] in _bunn else "–", "andel": 1.0 if _r["lag"] in _bunn else 0.0, "avgjort": 1 if _r["lag"] in _bunn else -1}
+    _sa = lag_sider.sporsmal_side("eliteserien", "hvem-rykker-ned", "nedrykk", _ta)
+    check(f"spørsmålssiden: nedrykket avgjort før siste runde gir svaret «{_bunn[1]} og {_bunn[0]} er rykket ned.» og ingen tom «Kampene som avgjør»",
+          f"{_bunn[1]} og {_bunn[0]} er rykket ned." in _sa and "Kampene som avgjør" not in _sa and "Kampene som betyr mest" not in _sa,
+          re.sub(r"<[^>]+>", " ", _sa[_sa.find("<h1>"):_sa.find("Om reglene")])[:500])
+    # Ett lag avgjort, ett med kamper igjen: bare laget med kamper står.
+    _tb = _copy.deepcopy(_ta)
+    _tb["sporsmal"]["nedrykk"]["lag"][0]["kamper"] = f"Disse kampene påvirker {_bunn[0]}s nedrykkssjanse mest. Nå: 60 %\n\nA mot B, runde 30\nSeier: 40 %\nTap: 80 %"
+    _sb = lag_sider.sporsmal_side("eliteserien", "hvem-rykker-ned", "nedrykk", _tb)
+    check("spørsmålssiden: med ett lag som har kamper igjen står delen bare for det laget",
+          "Kampene som avgjør" in _sb and f"Kampene som betyr mest for {_bunn[0]}" in _sb and f"Kampene som betyr mest for {_bunn[1]}" not in _sb and '<ul class="kamper">' in _sb)
+    # Et lag som ikke er avgjort, men har én blokk («Ingen enkeltkamp betyr
+    # mye», «så godt som»), står fortsatt (reviewer 7.12.): bare avgjorte lag uten kamper viker.
+    _tc = _copy.deepcopy(_ta)
+    _rc = next(r for r in _tc["tabell"]["rader"] if r["lag"] == _bunn[0])
+    _rc["sjanser"]["ned"] = {"vist": ">99 %", "andel": 0.996, "avgjort": 0}
+    _tc["sporsmal"]["nedrykk"]["lag"][0]["kamper"] = f"Ingen enkeltkamp betyr mye for {_bunn[0]}: nedrykkssjansen er >99 % uansett."
+    _sc = lag_sider.sporsmal_side("eliteserien", "hvem-rykker-ned", "nedrykk", _tc)
+    check("spørsmålssiden: et lag som ikke er avgjort, står med teksten sin selv uten kamper («Ingen enkeltkamp betyr mye»), det avgjorte laget uten kamper står ikke",
+          "Kampene som avgjør" in _sc and f"Kampene som betyr mest for {_bunn[0]}" in _sc and "Ingen enkeltkamp betyr mye" in _sc
+          and f"Kampene som betyr mest for {_bunn[1]}" not in _sc)
+    _so2 = (ROOT / "obos" / "hvem-rykker-ned" / "index.html").read_text(encoding="utf-8")
+    check("spørsmålssiden: etter sesongslutt (OBOS) er siden lik den lag_sider.py lager (uendret regel)",
+          lag_sider.sporsmal_side("obos", "hvem-rykker-ned", "nedrykk", lag_sider.les("obos")) == _so2)
+
+    # ---- Sonekolonner som viker på lagsidene (7.12.2026) ----
+    # Eliteserien har Kvalik som egen kolonne og tabell.tilpass i tekster.json:
+    # utsnittet på lagsiden får vik-N etter samme regel som tabellen (først
+    # kolonner avgjort for alle lagene, så soner laget ikke kan nå, så Kvalik,
+    # Nedrykk, Topp 4, Gull), og CSS-en som skjuler vik-1 på smale skjermer.
+    # Uten tilpass (OBOS) er utsnittet og siden som før.
+    _tv = _copy.deepcopy(lag_sider.les("eliteserien"))
+    _kol = [k for k in _tv["tabell"]["kolonner"] if k["key"] != "kvalik"]
+    _kol.insert(2, {"key": "kvalik", "navn": "Kvalik", "kort": None, "sone": "kvalik", "tittel": "Sannsynlighet for 14. plass og kvalik."})
+    _tv["tabell"]["kolonner"] = _kol
+    _tv["tabell"]["tilpass"] = True
+    _lagv = [r["lag"] for r in _tv["tabell"]["rader"]]
+    # Kjente tall: lag 1 kan nå gull og topp 4, lag 14 kvalik og nedrykk, ingen kolonne avgjort for alle.
+    for _i, _r in enumerate(_tv["tabell"]["rader"]):
+        _r["sjanser"] = {"gull": {"vist": "40 %" if _i < 2 else "–", "andel": 0.4, "avgjort": 0 if _i < 2 else -1},
+                         "europa": {"vist": "70 %" if _i < 6 else "–", "andel": 0.7, "avgjort": 0 if _i < 6 else -1},
+                         "kvalik": {"vist": "–" if _i < 10 else "30 %", "andel": 0.3, "avgjort": -1 if _i < 10 else 0},
+                         "ned": {"vist": "–" if _i < 11 else "50 %", "andel": 0.5, "avgjort": -1 if _i < 11 else 0}}
+    _rek = getattr(lag_sider, "kolonne_rekkefolge", None)
+    check("lagsiden: kolonnene viker i rekkefølgen for laget (topp: Kvalik, Nedrykk, Topp 4, Gull; bunn: Topp 4, Gull, Kvalik, Nedrykk)",
+          _rek is not None and _rek(_tv, _lagv[0]) == ["kvalik", "ned", "europa", "gull"] and _rek(_tv, _lagv[13]) == ["europa", "gull", "kvalik", "ned"],
+          _rek and (_rek(_tv, _lagv[0]), _rek(_tv, _lagv[13])))
+    # Gull avgjort for alle (bare «100 %» og «–»): den viker først, også for laget som har den.
+    _tg = _copy.deepcopy(_tv)
+    for _i, _r in enumerate(_tg["tabell"]["rader"]):
+        _r["sjanser"]["gull"] = {"vist": "100 %" if _i == 0 else "–", "andel": 1.0 if _i == 0 else 0.0, "avgjort": 1 if _i == 0 else -1}
+    check("lagsiden: en kolonne avgjort for alle lagene viker først (Gull), også for laget som har den",
+          _rek is not None and _rek(_tg, _lagv[0]) == ["gull", "kvalik", "ned", "europa"], _rek and _rek(_tg, _lagv[0]))
+    _ut = lag_sider._lag_utsnitt_html(_tv, _lagv[13])
+    check("lagsiden: utsnittet har Kvalik mellom Topp 4 og Nedrykk, og vik-N på overskrift og celler (Topp 4 vik-1 for laget i bunnen)",
+          '<th class="vik-1">Topp 4</th>' in _ut and '<th class="vik-3">Kvalik</th>' in _ut and '<th class="vik-4">Nedrykk</th>' in _ut
+          and _ut.index(">Topp 4<") < _ut.index(">Kvalik<") < _ut.index(">Nedrykk<") and '<td class="vik-3">30' in _ut, _ut[:600])
+    _side = lag_sider.lag_side("eliteserien", _lagv[13], _tv)
+    check("lagsiden: med tilpass står CSS-en som skjuler vik-1 under 375 px, og «–» forklares også når cellen har klasse",
+          "@media (max-width:374px){.utsnitt.lag .vik-1{display:none}}" in _side and "«–» betyr at det ikke lenger er mulig." in _side)
+    _to = _copy.deepcopy(lag_sider.les("obos"))
+    _lo = next(iter(_to["lag"]))
+    _so, _uo = lag_sider.lag_side("obos", _lo, _to), lag_sider._lag_utsnitt_html(_to, _lo)
+    check("lagsiden: uten tilpass (OBOS) ingen vik-N og ingen ny CSS",
+          "vik-" not in _so and "vik-" not in _uo and ".utsnitt.lag .vik-1" not in _so)
+    # Samme regel i Python og JS (reviewer 7.12.): rekkefølgen JS skrev i den
+    # statiske tabellen (vik-N, uten lag) er den lag_sider.kolonne_rekkefolge gir.
+    _te = lag_sider.les("eliteserien")
+    if _te["tabell"].get("tilpass"):
+        _js = {int(n): k for n, k in re.findall(r'class="[^"]*\bvik-(\d)\b[^"]*" id="(\w+)Header"', _te["tabell"]["kolonner_html"])}
+        _js_orden = [_js[i] for i in sorted(_js)]
+        _cls = {"gull": "gull", "europa": "p3", "kvalik": "kv", "ned": "ned"}
+        _celler = {k: re.findall(rf'class="(odds {_cls[k]}\b[^"]*)"', _te["tabell"]["rader_html"]) for k in _js_orden}
+        _rad_ok = all(len(_celler[k]) == 16 and all(re.search(rf"\bvik-{i + 1}\b", c) for c in _celler[k]) for i, k in enumerate(_js_orden))
+        check(f"tabellen uten JS: rekkefølgen kolonnene viker i ({', '.join(_js_orden)}) er den samme i Python (lag_sider) og JS, også på cellene",
+              _js_orden == lag_sider.kolonne_rekkefolge(_te, None) and _rad_ok, (_js_orden, lag_sider.kolonne_rekkefolge(_te, None), _rad_ok))
+    else:
+        check("tabellen uten JS: Eliteserien har tabell.tilpass i tekster.json", False)
 
     # En testkjoring skal ikke etterlate seg noe i produksjonsdataene. Dette
     # gikk galt: hentelogget og OddsPapi-telleren fikk linjer og fakturerbare

@@ -928,6 +928,9 @@ async function main() {
         document.querySelectorAll('#tbl td.team .diff').forEach(e => e.remove());
         if (medPil) document.querySelectorAll('#tbl td.team').forEach(td =>
           td.insertAdjacentHTML('beforeend', '<span class="diff down">▼15</span>'));
+        // Siden måler sonekolonnene på nytt etter at render() har tegnet
+        // pilene (Eliteserien, 7.12.2026); OBOS har ikke tilpassKolonner i bruk.
+        if (typeof tilpassKolonner === 'function') tilpassKolonner();
         const wrap = document.querySelector('.tblwrap'), wr = wrap.getBoundingClientRect();
         const cells = [...document.querySelectorAll('#tbl tbody td')].filter(vis);
         // Én linje: alle bitene i lagcellen overlapper i høyden.
@@ -946,6 +949,7 @@ async function main() {
           gull: vis(gull) ? gull.innerText.trim() : null,
           gullCeller: [...document.querySelectorAll('#tbl tbody td.gull')].filter(vis).length,
           styrke: vis(document.getElementById('formHeader')),
+          soner: ['gullHeader', 'europaHeader', 'kvalikHeader', 'nedHeader'].map(id => document.getElementById(id)).filter(vis).length,
           merke: merker.length ? Math.max(...merker.map(b => Math.round(b.getBoundingClientRect().width * 10) / 10)) : null,
           // K (kamper spilt): kolonnene som vises, i rekkefølge, K mot antall
           // spilte kamper per lag, og skriften i K mot P.
@@ -963,6 +967,7 @@ async function main() {
           })(),
         };
         document.querySelectorAll('#tbl td.team .diff').forEach(e => e.remove());
+        if (typeof tilpassKolonner === 'function') tilpassKolonner();
         return r;
       }; });
       for (const w of [800, 760, 430, 390, 360, 339, 320]) {
@@ -977,7 +982,11 @@ async function main() {
           (kort ? korte.every(k => n.names.includes(k)) : !korte.some(k => n.names.includes(k)))
             && fulle.every(k => n.names.includes(k)) && !n.names.includes('SIF') && n.tolinjer.length === 0,
           `${n.names.join(', ')}${n.tolinjer.length ? ` | på to linjer: ${n.tolinjer.join(', ')}` : ''}`);
-        check(`${liga} ${w} px: Styrke vises, ${w < 340 ? 'Gull viker' : 'Gull vises'}`,
+        // Eliteserien (7.12.2026): sonekolonnene viker etter rekkefølgen
+        // (tests: kvalikkol), minst tre står. OBOS: Gull viker under 340 px.
+        if (liga === 'eliteserien') check(`${liga} ${w} px: Styrke vises, ${w > 640 ? 'alle fire' : 'minst tre'} sonekolonner (${n.soner})`,
+          n.styrke && (w > 640 ? n.soner === 4 : n.soner >= 3), `Styrke ${n.styrke}, ${n.soner} sonekolonner`);
+        else check(`${liga} ${w} px: Styrke vises, ${w < 340 ? 'Gull viker' : 'Gull vises'}`,
           n.styrke && (w < 340 ? n.gull === null && n.gullCeller === 0 : !!n.gull && n.gullCeller === 16),
           `Styrke ${n.styrke}, Gull-overskrift ${JSON.stringify(n.gull)}, ${n.gullCeller} Gull-celler`);
         // K (kamper spilt) vises på alle bredder (2.10.2026): på telefon rett
@@ -2263,6 +2272,236 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
         laast === 'Ingenting er i spill: Brann ender på 8. plass, uansett hvordan resten av kampene går.', laast);
     } finally { DATA_DAG = bilde; }
   };
+  // KVALIK-KOLONNEN (7.12.2026, bare Eliteserien): Kvalik (14. plass) mellom
+  // Topp 4 og Nedrykk, med samme regler som de andre («–» når umulig, «<1 %»,
+  // «>99 %», «100 %» bare sikret, sortering). På PC står alle kolonnene. Der
+  // de ikke får plass uten sidelengs rulling, viker de i rekkefølgen: avgjort
+  // for alle lagene først, så (med lag) soner laget ikke kan nå, så Kvalik,
+  // Nedrykk, Topp 4, Gull; den oppdateres ved lagbytte og nye resultater.
+  // Den statiske tabellen følger regelen uten lag. OBOS er uendret. Bildet
+  // tests/data/2026-12-02 (to runder igjen).
+  //   node tests/regression.js --bare kvalikkol
+  const kvalikkol = async () => {
+    setGroup('Kvalik-kolonnen i Eliteserien og kolonner som viker på smale skjermer');
+    const SONE_ID = ['gullHeader', 'europaHeader', 'kvalikHeader', 'nedHeader'];
+    const FAST = ['kvalik', 'ned', 'europa', 'gull'];
+    const lagSide = async (w, lag, sti = base, js = true) => {
+      const pg = await browser.newPage();
+      pg.on('pageerror', e => errors.push(`kvalikkol ${w}: ${e.message}`));
+      await pg.setJavaScriptEnabled(js);
+      await pg.setViewport({width: w, height: 800, isMobile: w < 700, hasTouch: w < 700});
+      await pg.goto(sti + '#team=' + encodeURIComponent(lag), {waitUntil: 'networkidle0'});
+      if (js) await pg.waitForFunction(() => typeof lastMCFinal !== 'undefined' && lastMCFinal && lastMCScenarioKey === qaScenarioKey()
+        && lastYtterSig === badgeSignatureOf(compute().rows, matches.filter(isEmpty).map(m => [m.home, m.away])), {timeout: 120000});
+      return pg;
+    };
+    // Tabellen slik den står: viste sonekolonner, rulling, tekstene i hver
+    // kolonne og lagets status, til en uavhengig utregning av rekkefølgen.
+    const lesTabell = pg => pg.evaluate(() => {
+      const tbl = document.getElementById('tbl'), wrap = tbl.closest('.tblwrap');
+      const kol = [['gull', 'gullHeader'], ['europa', 'europaHeader'], ['kvalik', 'kvalikHeader'], ['ned', 'nedHeader']].filter(([, id]) => document.getElementById(id));
+      const cls = {gull: 'gull', europa: 'p3', kvalik: 'kv', ned: 'ned'};
+      const tekster = Object.fromEntries(kol.map(([k]) => [k, [...tbl.querySelectorAll(`tbody td.odds.${cls[k]}`)].map(td => td.textContent.trim())]));
+      const lag = typeof SELECTED_TEAM !== 'undefined' ? SELECTED_TEAM : '';
+      return {ider: [...tbl.tHead.rows[0].cells].map(c => c.id).filter(id => /^(gull|europa|kvalik|ned)Header$/.test(id)),
+        vis: kol.filter(([, id]) => getComputedStyle(document.getElementById(id)).display !== 'none').map(([k]) => k),
+        // Overskrift og celler skal stå eller vike sammen (reviewer 7.12.).
+        skjev: kol.filter(([k, id]) => { const h = getComputedStyle(document.getElementById(id)).display !== 'none';
+          const c = [...tbl.querySelectorAll(`tbody td.odds.${cls[k]}`)].map(td => getComputedStyle(td).display !== 'none');
+          return !c.length || c.some(x => x !== h); }).map(([k]) => k),
+        over: Math.round(wrap.scrollWidth - wrap.clientWidth), side: Math.round(document.documentElement.scrollWidth - innerWidth),
+        tekster, lag, kan: lag && typeof soneStatus === 'function' ? kol.map(([k]) => k).filter(k => soneStatus(lag, k) !== -1) : null,
+        klasse: tbl.className};
+    });
+    // Rekkefølgen etter regelen, regnet her (ikke med sidens kode).
+    const ventetOrden = r => {
+      const nok = FAST.filter(k => r.tekster[k]);
+      const avgjort = nok.filter(k => r.tekster[k].length && r.tekster[k].every(t => t === '100 %' || t === '–'));
+      const rest = nok.filter(k => !avgjort.includes(k));
+      return r.kan ? avgjort.concat(rest.filter(k => !r.kan.includes(k)), rest.filter(k => r.kan.includes(k))) : avgjort.concat(rest);
+    };
+    const bilde = DATA_DAG;
+    DATA_DAG = '2026-12-02';
+    try {
+      // 1) PC: kolonnen, tallene, overskriften og sorteringen.
+      const pc = await lagSide(1400, '');
+      const a = await pc.evaluate(() => {
+        const h = document.getElementById('kvalikHeader');
+        const rader = [...document.querySelectorAll('#tbl tbody tr')].map(tr => {
+          const t = tr.dataset.team, el = tr.querySelector('td.odds.kv');
+          return {t, vist: el ? el.textContent.trim() : null, ventet: sjanseCelle(zoneSum(lastMC[t], 'kvalik'), soneStatus(t, 'kvalik')).tekst, s: soneStatus(t, 'kvalik')};
+        });
+        return {tittel: h ? h.title : null, tekst: h ? h.textContent.trim() : null, rader};
+      });
+      const ta = await lesTabell(pc);
+      check('eliteserien: Kvalik står mellom Topp 4 og Nedrykk med hjelpeteksten «Sannsynlighet for 14. plass og kvalik.»',
+        JSON.stringify(ta.ider) === JSON.stringify(SONE_ID) && a.tekst === 'Kvalik' && a.tittel === 'Sannsynlighet for 14. plass og kvalik. Klikk for å sortere.', JSON.stringify({ider: ta.ider, a: [a.tekst, a.tittel]}));
+      check('eliteserien: Kvalik-cellene har sjansen for 14. plass med samme regler som de andre («–» når umulig, «100 %» bare sikret)',
+        a.rader.length === 16 && a.rader.every(x => x.vist === x.ventet && (x.vist === '–') === (x.s === -1) && (x.vist !== '100 %' || x.s === 1))
+        && a.rader.some(x => x.vist === '–') && a.rader.some(x => /\d+ %|<1 %|>99 %/.test(x.vist) && x.vist !== '100 %'), JSON.stringify(a.rader.filter(x => x.vist !== x.ventet).slice(0, 3)));
+      await pc.click('#kvalikHeader');
+      const sortert = await pc.evaluate(() => ({key: tableSort && tableSort.key, pil: document.getElementById('kvalikHeader').textContent,
+        v: [...document.querySelectorAll('#tbl tbody tr')].map(tr => Math.round(probOf(tr.dataset.team, 'kvalik') * 100))}));
+      check('eliteserien: klikk på Kvalik sorterer etter kvaliksjansen, lavest først som Nedrykk (▲)',
+        sortert.key === 'kvalik' && /▲/.test(sortert.pil) && sortert.v.every((x, i) => i === 0 || sortert.v[i - 1] <= x), JSON.stringify(sortert));
+      await pc.close();
+      for (const lag of ['', 'Kristiansund', 'Bodø/Glimt']) {
+        const pg = await lagSide(1400, lag), r = await lesTabell(pg); await pg.close();
+        check(`eliteserien PC 1400 px ${lag || 'uten lag'}: alle fire sonekolonnene står, uten sidelengs rulling`,
+          r.vis.join(',') === 'gull,europa,kvalik,ned' && r.over <= 0 && !r.skjev.length, JSON.stringify({vis: r.vis, over: r.over, skjev: r.skjev}));
+      }
+      // 1b) PC i verste fall (reviewer 7.12.): plasspil og hvert merke på alle
+      // radene, som render() tegner dem før fillOdds måler, og et fast
+      // rullefelt på 17 px (Windows; her som marg til høyre, så
+      // mediespørringene teller hele bredden som i nettleseren). Alle fire
+      // sonekolonnene står, uten sidelengs rulling.
+      // Hvert 5. px fra 641 til 1099 (nettbrett og smale vinduer, reviewer
+      // runde 2) og PC-breddene rundt båndet med mindre luft (til 1279 px).
+      const pcBredder = [];
+      for (let w = 641; w < 1100; w += 5) pcBredder.push(w);
+      pcBredder.push(1100, 1160, 1220, 1240, 1260, 1279, 1280, 1300, 1440);
+      const pcSide = await lagSide(1100, 'Kristiansund'), pcFeil = [];
+      for (const w of pcBredder) {
+        const pg = pcSide;
+        await pg.setViewport({width: w, height: 800});
+        for (const rull of [0, 17]) {
+          const r = await pg.evaluate(rull => {
+            const ekte = badgeFor, res = [], wrap = document.querySelector('.tblwrap');
+            document.documentElement.style.marginRight = rull ? rull + 'px' : '';
+            try {
+              for (const cfg of LEAGUE.badges) {
+                badgeFor = () => cfg; applyBadgesToDom();
+                document.querySelectorAll('#tbl td.team .diff').forEach(e => e.remove());
+                document.querySelectorAll('#tbl td.team').forEach(td => td.insertAdjacentHTML('beforeend', '<span class="diff down">▼15</span>'));
+                tilpassKolonner();
+                res.push({merke: cfg.text, vis: ['gullHeader', 'europaHeader', 'kvalikHeader', 'nedHeader'].filter(id => getComputedStyle(document.getElementById(id)).display !== 'none').length,
+                  over: Math.round(wrap.scrollWidth - wrap.clientWidth), side: Math.round(document.documentElement.scrollWidth - document.documentElement.clientWidth)});
+              }
+            } finally {
+              badgeFor = ekte; document.querySelectorAll('#tbl td.team .diff').forEach(e => e.remove());
+              document.documentElement.style.marginRight = ''; applyBadgesToDom(); tilpassKolonner();
+            }
+            return res;
+          }, rull);
+          if (!(r.length > 0 && r.every(x => x.vis === 4 && x.over <= 0 && x.side <= 0)))
+            pcFeil.push(`${w}${rull ? '+17' : ''}: ${JSON.stringify(r.filter(x => x.vis !== 4 || x.over > 0 || x.side > 0))}`);
+        }
+      }
+      await pcSide.close();
+      check(`eliteserien 641-1440 px (${pcBredder.length} bredder, uten og med 17 px rullefelt): med plasspil og merke på hver rad står alle fire sonekolonnene, uten sidelengs rulling`,
+        !pcFeil.length, pcFeil.slice(0, 6).join(' | '));
+      // 2) Smale skjermer: ingen rulling, minst tre, og de skjulte er de første i
+      // rekkefølgen, og ikke flere enn nødvendig.
+      const feil = [], sett = {skjult: 0, kristiansundTopp4: false, glimtKvalik: false};
+      for (const w of [320, 340, 360, 375, 390, 414]) for (const lag of ['', 'Kristiansund', 'Bodø/Glimt']) {
+        const pg = await lagSide(w, lag), r = await lesTabell(pg);
+        const orden = ventetOrden(r), skjult = orden.filter(k => !r.vis.includes(k)), n = skjult.length;
+        if (r.over > 0 || r.side > 0) feil.push(`${w} ${lag}: rulles sidelengs (${r.over}, ${r.side})`);
+        if (r.vis.length < 3) feil.push(`${w} ${lag}: bare ${r.vis.join(',')}`);
+        if (r.skjev.length) feil.push(`${w} ${lag}: overskrift og celler ulike i ${r.skjev.join(',')}`);
+        if (skjult.join(',') !== orden.slice(0, n).join(',')) feil.push(`${w} ${lag}: skjult ${skjult.join(',')}, rekkefølgen er ${orden.join(',')}`);
+        if (n) {
+          sett.skjult++;
+          if (lag === 'Kristiansund' && skjult[0] === 'europa') sett.kristiansundTopp4 = true;
+          if (lag === 'Bodø/Glimt' && skjult[0] === 'kvalik') sett.glimtKvalik = true;
+          // Én kolonne færre skjult ville gitt rulling, eller (med fire) et
+          // lagnavn over to linjer.
+          const enMindre = await pg.evaluate(n => { const t = document.getElementById('tbl'), w = t.closest('.tblwrap'); t.classList.remove(`skjul-${n}`); if (n > 1) t.classList.add(`skjul-${n - 1}`);
+            const o = w.scrollWidth - w.clientWidth, to = [...t.querySelectorAll('tbody td.team')].some(td => { const r = [...td.children].flatMap(e => [...e.getClientRects()]);
+              return r.length > 1 && Math.max(...r.map(x => x.top)) >= Math.min(...r.map(x => x.bottom)); });
+            t.classList.remove(`skjul-${n - 1}`); t.classList.add(`skjul-${n}`); return {o, to}; }, n);
+          if (enMindre.o <= 0 && !(n === 1 && enMindre.to)) feil.push(`${w} ${lag}: ${n} skjult, men ${n - 1} hadde fått plass`);
+        }
+        await pg.close();
+      }
+      check(`eliteserien 320-414 px: ingen sidelengs rulling, minst tre sonekolonner, og de som viker er de første i rekkefølgen (${sett.skjult} tilfeller med skjult kolonne; Kristiansund mister Topp 4, Bodø/Glimt Kvalik)`,
+        !feil.length && sett.skjult > 0 && sett.kristiansundTopp4 && sett.glimtKvalik, feil.slice(0, 4).join(' | '));
+      // 2b) Ingen bredde får færre kolonner enn en smalere (brukeren 7.12.):
+      // før sluttet det kompakte oppsettet ved 400 px, og 401 til 422 px fikk
+      // tre mens 360 til 400 fikk fire. Fra 353 til 460 px står alle fire, og
+      // mellom 401 og 440 px har cellene samme luft og skrift som ved 400 px.
+      const stilAv = pg => pg.evaluate(() => {
+        const t = document.getElementById('tbl'), celler = [...t.tHead.rows[0].cells, ...t.tBodies[0].rows[0].cells];
+        return celler.map(c => { const s = getComputedStyle(c); return [c.className.replace(/\s*\b(vik-\d|active)\b/g, ''), s.paddingLeft, s.paddingRight, s.fontSize, s.minWidth, s.left,
+          c.classList.contains('pos') ? s.width : ''].join(' '); }).join(' | ')
+          + ' | ' + (s => [s.minWidth, s.padding].join(' '))(getComputedStyle(document.querySelector('#tbl .formbox')));
+      });
+      const bfeil = [];
+      for (const lag of ['', 'Kristiansund', 'Bodø/Glimt']) {
+        const pg = await lagSide(400, lag);
+        const stil400 = await stilAv(pg);
+        for (let w = 353; w <= 460; w++) {
+          await pg.setViewport({width: w, height: 800, isMobile: true, hasTouch: true});
+          const r = await pg.evaluate(() => { tilpassKolonner(); const t = document.getElementById('tbl'), wr = t.closest('.tblwrap');
+            return {n: ['gullHeader', 'europaHeader', 'kvalikHeader', 'nedHeader'].filter(id => getComputedStyle(document.getElementById(id)).display !== 'none').length,
+              over: Math.round(wr.scrollWidth - wr.clientWidth)}; });
+          if (r.n !== 4 || r.over > 0) bfeil.push(`${lag || 'uten lag'} ${w}: ${r.n} kolonner, rulling ${r.over}`);
+          if (w > 400 && w <= 440 && w % 10 === 0) { const st = await stilAv(pg); if (st !== stil400) bfeil.push(`${lag || 'uten lag'} ${w}: stilen er ikke som ved 400 px`); }
+        }
+        await pg.close();
+      }
+      check('eliteserien 353-460 px: alle fire sonekolonnene står uten rulling (412, 414 og 430 px med), og 401-440 px har samme luft og skrift som 400 px',
+        !bfeil.length, bfeil.slice(0, 6).join(' | '));
+      // 3) Rekkefølgen oppdateres ved lagbytte og når et resultat legges inn.
+      const dyn = await lagSide(340, '');
+      const d0 = await lesTabell(dyn);
+      await dyn.select('#teamSelect', 'Kristiansund');
+      await dyn.waitForFunction(() => SELECTED_TEAM === 'Kristiansund' && lastMCFinal && lastMCScenarioKey === qaScenarioKey(), {timeout: 60000});
+      const d1 = await lesTabell(dyn);
+      // Bodø/Glimt vinner og Viking taper resten: Gull er avgjort for alle og viker først.
+      await dyn.evaluate(() => {
+        document.getElementById('autoFillToggle').checked = false;
+        matches.filter(isEmpty).forEach(m => {
+          if (m.home === 'Bodø/Glimt') { m.hg = 3; m.ag = 0; } else if (m.away === 'Bodø/Glimt') { m.hg = 0; m.ag = 3; }
+          else if (m.home === 'Viking') { m.hg = 0; m.ag = 2; } else if (m.away === 'Viking') { m.hg = 2; m.ag = 0; }
+        });
+        render();
+      });
+      await dyn.waitForFunction(() => lastMCFinal && lastMCScenarioKey === qaScenarioKey() && lastYtterSig === badgeSignatureOf(compute().rows, matches.filter(isEmpty).map(m => [m.home, m.away])), {timeout: 120000});
+      const d2 = await lesTabell(dyn);
+      await dyn.close();
+      const skj = r => FAST.filter(k => !r.vis.includes(k));
+      check('eliteserien 340 px: uten lag viker Kvalik, med Kristiansund valgt Topp 4, og med Bodø/Glimt som mester (Gull avgjort for alle) Gull',
+        skj(d0).join(',') === 'kvalik' && skj(d1).join(',') === 'europa' && d2.tekster.gull.every(t => t === '100 %' || t === '–') && skj(d2).join(',') === 'gull',
+        JSON.stringify([skj(d0), skj(d1), skj(d2), d2.tekster.gull]));
+      // 4) Den statiske tabellen (uten JS) slik lag_grunnlag.js tar den fra siden
+      // uten lag: overskriftene og radene satt inn i HTML-en.
+      const kilde = await lagSide(1400, '');
+      const fanget = await kilde.evaluate(() => ({kol: LEAGUE.cols.map(c => document.getElementById(kolHeaderId(c.key)).outerHTML).join('\n          '),
+        rader: document.querySelector('#tbl tbody').innerHTML}));
+      await kilde.close();
+      const html = fs.readFileSync(path.join(ROOT, 'eliteserien', 'index.html'), 'utf8')
+        .replace(/(<!-- STATISK-KOLONNER -->)[\s\S]*?(<!-- \/STATISK-KOLONNER -->)/, (_, a, b) => a + fanget.kol + b)
+        .replace(/(<!-- STATISK-TABELL -->)[\s\S]*?(<!-- \/STATISK-TABELL -->)/, (_, a, b) => a + fanget.rader + b);
+      const sfeil = [];
+      for (const [w, vent] of [[320, 'gull,europa,ned'], [340, 'gull,europa,ned'], [360, 'gull,europa,ned'], [374, 'gull,europa,ned'], [375, 'gull,europa,kvalik,ned'], [390, 'gull,europa,kvalik,ned'], [410, 'gull,europa,kvalik,ned'], [412, 'gull,europa,kvalik,ned'], [414, 'gull,europa,kvalik,ned'], [440, 'gull,europa,kvalik,ned'], [1260, 'gull,europa,kvalik,ned'], [430, 'gull,europa,kvalik,ned'], [1100, 'gull,europa,kvalik,ned'], [1220, 'gull,europa,kvalik,ned'], [1400, 'gull,europa,kvalik,ned']]) {
+        const pg = await browser.newPage();
+        await pg.setJavaScriptEnabled(false);
+        await pg.setViewport({width: w, height: 800, isMobile: w < 700, hasTouch: w < 700});
+        await pg.setRequestInterception(true);
+        pg.on('request', q => new URL(q.url()).pathname === '/eliteserien/' ? q.respond({status: 200, contentType: 'text/html; charset=utf-8', body: html}) : q.continue());
+        await pg.goto(base, {waitUntil: 'networkidle0'});
+        const r = await lesTabell(pg); await pg.close();
+        if (r.vis.join(',') !== vent || r.over > 0 || r.skjev.length) sfeil.push(`${w}: ${r.vis.join(',')} (rulling ${r.over}), ventet ${vent}`);
+      }
+      check('eliteserien uten JS: den statiske tabellen har Kvalik og følger regelen uten lag (Kvalik viker til og med 374 px, alle fire fra 375 px, også på PC)',
+        !sfeil.length, sfeil.join(' | '));
+    } finally { DATA_DAG = bilde; }
+    // 5) OBOS er uendret: tre sonekolonner, Opprykk viker under 340 px som før,
+    // ingen Kvalik og ingen vikeklasser.
+    const ofeil = [];
+    for (const w of [320, 340, 390, 1100, 1400]) {
+      const pg = await lagSide(w, '', base.replace('/eliteserien/', '/obos/'));
+      const r = await lesTabell(pg);
+      const td = await pg.evaluate(() => [...document.querySelector('#tbl tbody tr').querySelectorAll('td.odds')].map(t => t.className.replace(/ ?pc-(zero|mid|hi)/, '')));
+      const vikes = await pg.evaluate(() => document.querySelectorAll('#tbl .vik-1, #tbl .vik-2, #tbl .vik-3, #tbl .vik-4').length);
+      await pg.close();
+      const vent = w < 340 ? 'europa,ned' : 'gull,europa,ned';
+      if (r.ider.join(',') !== 'gullHeader,europaHeader,nedHeader' || td.join('|') !== 'odds gull hide-xs|odds p3|odds ned' || vikes || /tilpasset|skjul/.test(r.klasse) || r.vis.join(',') !== vent)
+        ofeil.push(`${w}: ${JSON.stringify({ider: r.ider, td, vikes, klasse: r.klasse, vis: r.vis})}`);
+    }
+    check('OBOS: tabellen er uendret (Opprykk, Topp 6, Nedrykk; Opprykk viker under 340 px; ingen Kvalik og ingen vikeklasser)', !ofeil.length, ofeil.join(' | '));
+  };
   // NEDRYKKSKORTET (1.12.2026): et lag som ikke kan rykke ned, står ikke i
   // kortet. Med hele sesongen fylt står bare de to som rykket ned (100 %), ikke
   // et tredje lag med 0 % (OBOS 2026: Bryne). Begge ligaene, i bildet.
@@ -2588,6 +2827,8 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
     // Verdiene: eksporten mot dataene og mot cellene på siden, og det som tegnes.
     const kontroller = pg => pg.evaluate(async () => {
       const vis = tabellVisning(), idx = viewRoundIdx(), naa = idx === currentRoundIdx(), feil = [];
+      // Bildet har sonekolonnene uten bilde:false (Kvalik står bare i tabellen, 7.12.2026).
+      const BILDEKOL = LEAGUE.cols.filter(c => c.bilde !== false);
       const f1_ = x => x.toFixed(1).replace('.', ',');
       // (a) Dataene tabellen tegnes fra.
       let data;
@@ -2596,7 +2837,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
         data = rows.map((r, i) => { const liste = femSiste(r.name), f5 = form5AvListe(liste), d = lastMC[r.name], b = badgeFor(r.name);
           return {pos: i + 1, lag: r.name, k: r.p, v: r.w, u: r.d, t: r.l, maal: `${r.gf}-${r.ga}`, diff: `${r.gd > 0 ? '+' : ''}${r.gd}`, p: r.pts, just: !!r.just,
             styrke: f1_(form[TI[r.name]]), ruter: liste.slice(-5).map(x => x.res + (x.scen ? 's' : '')).join(''), f5: f5 == null ? '' : f1_(f5),
-            sjanser: LEAGUE.cols.map(c => { const v = zoneSum(d, c.key), s = soneStatus(r.name, c.key); return s === -1 ? '–' : pctTxt(v, s); }).join(' '),
+            sjanser: BILDEKOL.map(c => { const v = zoneSum(d, c.key), s = soneStatus(r.name, c.key); return s === -1 ? '–' : pctTxt(v, s); }).join(' '),
             merke: b ? b.text : '', flytt: basePos[r.name] - (i + 1)}; });
       } else {
         data = computeAt(idx).map(r => { const liste = somListe(r.results), f5 = form5AvListe(liste);
@@ -2614,12 +2855,17 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
           v: +txt(td[3]), u: +txt(td[4]), t: +txt(td[5]), maal: txt(td[6]), diff: txt(tr.querySelector('td.gd')),
           p: +txt(tr.querySelector('td.pts')).replace('*', ''), just: !!tr.querySelector('td.pts .just'),
           styrke: txt(fb), ruter: [...tr.querySelectorAll('.form b')].map(b => b.classList[0] + (b.classList.contains('scen') ? 's' : '')).join(''),
-          f5: txt(tr.querySelector('.form5')), sjanser: naa ? ['gull', 'p3', 'ned'].map(k => txt(tr.querySelector('td.odds.' + k))).join(' ') : '',
+          f5: txt(tr.querySelector('.form5')), sjanser: naa ? BILDEKOL.map(c => txt(tr.querySelector('td.odds.' + c.cls))).join(' ') : '',
           merke: (bd => bd && getComputedStyle(bd).display !== 'none' ? txt(bd.querySelector('.bt')) : '')(tr.querySelector('.badge')), flytt: (t => t ? (t[0] === '▲' ? 1 : -1) * +t.slice(1) : 0)(txt(tr.querySelector('.diff'))),
           ekstra: {styrkeCls: fb ? ['red', 'yellow', 'lightgreen', 'green'].find(c => fb.classList.contains(c)) : null,
-            sjanseCls: naa ? ['gull', 'p3', 'ned'].map(k => ['pc-zero', 'pc-hi', 'pc-mid'].find(c => tr.querySelector('td.odds.' + k).classList.contains(c))).join(' ') : '',
+            sjanseCls: naa ? BILDEKOL.map(k => ['pc-zero', 'pc-hi', 'pc-mid'].find(c => tr.querySelector('td.odds.' + k.cls).classList.contains(c))).join(' ') : '',
             cut: tr.classList.contains('cut'), sone: ['cl', 'eu', 'playoff', 'ned'].find(c => tr.classList.contains(c)) || '', fulgt: tr.classList.contains('followed')}}; });
       if (dom.length !== vis.rader.length) feil.push(`siden har ${dom.length} rader, bildet ${vis.rader.length}`);
+      // Alle sonekolonnene på siden, også de som ikke står i bildet (Kvalik),
+      // har sjansen fra dataene.
+      if (naa) { const {rows} = compute(); rows.forEach(r => { const tr = document.querySelector(`#tbl tbody tr[data-team="${CSS.escape(r.name)}"]`);
+        LEAGUE.cols.forEach(c => { const s = soneStatus(r.name, c.key), vent = s === -1 ? '–' : pctTxt(zoneSum(lastMC[r.name], c.key), s);
+          const fakt = tr ? txt(tr.querySelector('td.odds.' + c.cls)) : null; if (fakt !== vent) feil.push(`siden ${r.name} ${c.key}: "${fakt}", dataene "${vent}"`); }); }); }
       vis.rader.forEach((r, i) => { const d = dom[i] || {}, e = d.ekstra || {}; const {ekstra, ...uten} = d;
         const a = JSON.stringify(fraVis(r)), b = JSON.stringify(uten);
         if (a !== b) feil.push(`siden rad ${i + 1}: ${a} mot ${b}`);
@@ -5003,15 +5249,19 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
           kort: Object.fromEntries(['gull', 'europa', 'ned'].map(k => [k, [...document.querySelectorAll(`.card[data-card="${k}"] .card-list li`)].map(li => [
             (li.querySelector('.card-team') || {}).textContent, (li.querySelector('.card-pct') || {}).textContent])])),
           seAlle: [...document.querySelectorAll('#summaryCards a.card-link')].map(a => a.getAttribute('href')),
-          kol: ['gullHeader', 'europaHeader', 'nedHeader'].map(id => document.getElementById(id).textContent.trim()), tittel: document.title};
+          kol: ['gull', 'europa', 'kvalik', 'ned'].map(k => document.getElementById(k + 'Header')).filter(Boolean).map(th => th.textContent.trim()), tittel: document.title};
       });
       await uten.close();
       // Det samme som tekster.json (lag_sider.py skriver tabellen fra den): lag,
       // poeng og sjanser i samme rekkefølge, lest fra filen i repoet.
       const tk = JSON.parse(fs.readFileSync(path.join(ROOT, side, 'data', 'tekster.json'), 'utf8')).tabell.rader;
+      // Sonekolonnene (7.12.2026): Eliteserien har Kvalik, OBOS tre som før.
+      const tkKol = JSON.parse(fs.readFileSync(path.join(ROOT, side, 'data', 'tekster.json'), 'utf8')).tabell.kolonner.map(k => k.key);
+      const kolVent = side === 'eliteserien' ? ['gull', 'europa', 'kvalik', 'ned'] : ['gull', 'europa', 'ned'];
+      check(`${side}: sonekolonnene i tekster.json er ${kolVent.join(', ')}`, JSON.stringify(tkKol) === JSON.stringify(kolVent), JSON.stringify(tkKol));
       check(`${side}: tabellen uten JavaScript er den i tekster.json (lag, poeng og sjanser)`,
         JSON.stringify(u.lag) === JSON.stringify(tk.map(r => r.lag)) && JSON.stringify(u.poeng) === JSON.stringify(tk.map(r => r.poeng_vist))
-          && JSON.stringify(u.tall) === JSON.stringify(tk.map(r => ['gull', 'europa', 'ned'].map(k => r.sjanser[k].vist))), JSON.stringify({u: u.lag.slice(0, 3), tk: tk.slice(0, 3).map(r => r.lag)}));
+          && JSON.stringify(u.tall) === JSON.stringify(tk.map(r => tkKol.map(k => r.sjanser[k].vist))), JSON.stringify({u: u.lag.slice(0, 3), tk: tk.slice(0, 3).map(r => r.lag)}));
       // Bunnteksten nederst (fra 20.10.2026; før oppsummeringen øverst): tallene
       // er de samme som i tabellen i tekster.json, med «Oppdatert».
       const tkHel = JSON.parse(fs.readFileSync(path.join(ROOT, side, 'data', 'tekster.json'), 'utf8'));
@@ -5045,9 +5295,9 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       const fsTekst = opsU.forside[side === 'eliteserien' ? 0 : 1] || '';
       check(`forsiden: uten JavaScript står den korte oppsummeringen for ${side}, med de samme tallene`, fsTekst.length > 30 && !oppsFeil(fsTekst, false).length,
         oppsFeil(fsTekst, false).join('; ') + ' ' + fsTekst.slice(0, 80));
-      check(`${side}: uten JavaScript står tabellen med ${u.rader} lag, poeng og tre sjanser per lag, overskriftene (${u.kol.join(', ')}) og «${u.note.slice(0, 45)}...»`,
-        u.rader === 16 && new Set(u.lag).size === 16 && u.poeng.every(p => /^\*?\d+$/.test(p)) && u.tall.every(t => t.length === 3 && t.every(x => /%|–/.test(x)))
-          && u.kol.every(k => k.length > 1) && /^Oppdatert \d+\. \S+ \d{4} kl\. \d\d\.\d\d, [\d\u00a0 ]+ simulerte sesonger\.$/.test(u.note), JSON.stringify(u).slice(0, 400));
+      check(`${side}: uten JavaScript står tabellen med ${u.rader} lag, poeng og ${kolVent.length} sjanser per lag, overskriftene (${u.kol.join(', ')}) og «${u.note.slice(0, 45)}...»`,
+        u.rader === 16 && new Set(u.lag).size === 16 && u.poeng.every(p => /^\*?\d+$/.test(p)) && u.tall.every(t => t.length === kolVent.length && t.every(x => /%|–/.test(x)))
+          && u.kol.length === kolVent.length && u.kol.every(k => k.length > 1) && /^Oppdatert \d+\. \S+ \d{4} kl\. \d\d\.\d\d, [\d\u00a0 ]+ simulerte sesonger\.$/.test(u.note), JSON.stringify(u).slice(0, 400));
       // Spørsmålssidene (fase 2): uten JavaScript står svaret med de samme
       // tallene som tabellen i tekster.json, «Hvorfor» for hvert aktuelt lag,
       // tabellutsnittet og kampene; med JavaScript ingen JS-feil, og lenkene
@@ -5061,17 +5311,22 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
         const pu = await browser.newPage(); await pu.setJavaScriptEnabled(false);
         await pu.goto(sideUrl, {waitUntil: 'domcontentloaded'});
         const s = await pu.evaluate(() => ({h1: document.querySelector('h1').textContent, svar: document.querySelector('.svar').textContent,
-          h3: [...document.querySelectorAll('h3')].map(h => h.textContent), utsnitt: [...document.querySelectorAll('.utsnitt tbody tr')].map(tr => tr.children[1].textContent),
+          h2: [...document.querySelectorAll('h2')].map(h => h.textContent), h3: [...document.querySelectorAll('h3')].map(h => h.textContent), utsnitt: [...document.querySelectorAll('.utsnitt tbody tr')].map(tr => tr.children[1].textContent),
           dato: (document.querySelector('.dato') || {}).textContent || '', kamper: document.querySelectorAll('.kamper li').length,
           lenker: [...document.querySelectorAll('a')].map(a => a.getAttribute('href')),
           og: (document.querySelector('meta[property="og:image"]') || {}).content, tw: (document.querySelector('meta[name="twitter:image"]') || {}).content}));
         await pu.close();
         const sFeil = oppsFeil(s.svar + ' ' + s.dato.replace('Sjansene er', ''), false);
+        // Sonen avgjort før sesongslutt (7.12.2026): ingen kamper betyr noe.
+        // Da står ikke «Kampene som avgjør», og svaret sier hvem som har plassene.
+        const avgjortLag = sp.lag.filter(x => (tkHel.tabell.rader.find(r => r.lag === x.lag) || {sjanser: {}}).sjanser[sp.kolonne]?.avgjort === 1).map(x => x.lag);
+        const avgjortUtenKamper = s.kamper === 0 && avgjortLag.length === sp.lag.length && avgjortLag.length > 0
+          && !s.h2.includes('Kampene som avgjør') && !s.h3.some(h => h.startsWith('Kampene som betyr mest')) && avgjortLag.every(x => s.svar.includes(x));
         const bF = await bildeFeil(`/${side}/${sti}/`, s.og, s.tw);
         check(`${side}/${sti}: delingsbildet er sidens eget (og:image og twitter:image), 1200 x 630 og under 25 KB`, !bF, bF || '');
         check(`${side}/${sti}: uten JavaScript svarer siden med lag og prosent som i tekster.json («${s.svar.slice(0, 60)}...»), «Hvorfor» for ${sp.lag.length} lag, tabellutsnittet og ${s.kamper} kamper`,
           /^Hvem /.test(s.h1) && !sFeil.length && sp.lag.every(x => s.h3.includes(x.sporsmal)) && sp.lag.every(x => s.utsnitt.includes(x.lag))
-            && (s.kamper > 0 || sesongFerdig) && s.lenker.includes(`/${side}/`), JSON.stringify({sFeil, h1: s.h1, h3: s.h3.slice(0, 3)}));
+            && (s.kamper > 0 || sesongFerdig || avgjortUtenKamper) && s.lenker.includes(`/${side}/`), JSON.stringify({sFeil, h1: s.h1, h3: s.h3.slice(0, 3)}));
         // Regelsvarene (20.10.2026): synlige uten JavaScript, med plassene fra
         // tekster.json «regler» (LEAGUE) i svaret.
         const regelSp = ({eliteserien: {'hvem-rykker-ned': ['Hvor mange rykker ned fra Eliteserien?', 'Når avsluttes Eliteserien?']},
@@ -5248,7 +5503,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
         await settle(pj); await pj.evaluate(() => document.fonts.ready); await new Promise(r => setTimeout(r, 800));
         const etter = await maal(pj);
         const deler = await pj.evaluate(() => ({...statiskeDeler(), tabell: document.querySelector('#tbl tbody').innerHTML,
-          kolonner: ['gullHeader', 'europaHeader', 'nedHeader'].map(id => document.getElementById(id).outerHTML).join('\n          ')}));
+          kolonner: LEAGUE.cols.map(c => document.getElementById(kolHeaderId(c.key)).outerHTML).join('\n          ')}));
         await pj.close();
         const reg = {LIGAMENY: deler.ligameny, STEMPEL: deler.stempel, FORKLARING: deler.forklaring, KOLONNER: deler.kolonner, TABELL: deler.tabell,
           ...Object.fromEntries(Object.entries(deler.kort).map(([k, v]) => ['KORT' + k.toUpperCase(), v]))};
@@ -5505,6 +5760,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
       else if (BARE === 'fyllrunden') await fyllrunden();
       else if (BARE === 'lagboks') await lagboks();
       else if (BARE === 'nedkort') await nedkort();
+      else if (BARE === 'kvalikkol') await kvalikkol();
       else if (BARE === 'rundeslutt') await rundeslutt();
       else if (BARE === 'tabellbilde') await tabellbilde();
       else if (BARE === 'nyedata') await nyedata();
@@ -6383,6 +6639,7 @@ print(json.dumps({'tabell': n.parse_tabell(side, 'obos'), 'justeringer': n.parse
     await fyllrunden();
     await lagboks();
     await nedkort();
+    await kvalikkol();
     await rundeslutt();
     await tabellbilde();
     await nyedata();

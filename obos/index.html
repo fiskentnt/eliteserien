@@ -1822,6 +1822,14 @@ const zoneRange = key => { const z = LEAGUE.zones[key]; return z ? [z.lo, z.hi] 
 // ==== SLUTT PÅ LIGAINNSTILLINGER ===========================================
 // Tabellkolonnenes nøkler er korte ('ned'), sonenes er fulle ('nedrykk').
 const COL_ZONE = {gull: 'gull', europa: 'europa', ned: 'nedrykk'};
+// Sonekolonnene i tabellen, fra LEAGUE.cols (7.12.2026): Eliteserien har
+// Gull, Topp 4, Kvalik og Nedrykk, OBOS Opprykk, Topp 6 og Nedrykk. Cellene og
+// overskriftene bygges herfra, så OBOS-tabellen er som før.
+const kolHeaderId = key => `${key}Header`;
+const LAV_FORST = new Set(['ned', 'kvalik']); // sorteres med lavest først ved første klikk, som Nedrykk
+function soneCeller(hh){
+  return LEAGUE.cols.map(c=>`<td class="odds ${c.cls}${c.key==='gull' && !LEAGUE.tilpassKolonner ? ' hide-xs' : ''}${hh ? ' hh' : ''}"></td>`).join('');
+}
 // ENESTE stedet en sonesannsynlighet regnes ut fra fordelingen. Plasseringene
 // kommer fra LEAGUE, aldri fra tall i koden: "topp 4" i Eliteserien og "topp 6"
 // i OBOS er samme kolonne, men ulike plasseringer, og en hardkodet d[0]+..+d[3]
@@ -2069,7 +2077,7 @@ function applyDrift(arr, base, i, delta, cap){
 const MAX_LAMBDA_LOG = Math.log(6);
 let LIVE = null; // {att,con,ha,hc} i TI-indeksrekkefølge — kopi av MODEL, oppdatert av alle låste resultater i inneværende scenario, med flat FORM_K. Den ENE tilstanden: Styrke-kolonnen, sannsynlighetene, simuleringen og svarene leser alle denne.
 let tableSort = null; // null = standings-rekkefølge, ellers {key:'form'|'gull'|'europa'|'ned', dir:1|-1}
-const PROB_KEYS = ['gull','europa','ned'];
+const PROB_KEYS = LEAGUE.cols.map(c=>c.key);
 // Sannsynlighet for sonen fra siste simulering (lastMC: sjanse per sluttplass).
 function probOf(team,key){
   const d = typeof lastMC!=='undefined' && lastMC && lastMC[team];
@@ -2153,9 +2161,24 @@ function statiskeDeler(){
 }
 function applyLeagueToDom(){
   buildLeagueMenu();
-  const hdr = {gull:'gullHeader', europa:'europaHeader', ned:'nedHeader'};
+  // Overskriftene følger LEAGUE.cols: de som mangler (Kvalik før tekster.json
+  // har fått den, 7.12.2026), lages på plass, og de ligaen ikke har, fjernes.
+  ['gull', 'europa', 'kvalik', 'ned'].forEach(k=>{
+    const el = document.getElementById(kolHeaderId(k));
+    if(el && !LEAGUE.cols.some(c=>c.key===k)) el.remove();
+  });
+  LEAGUE.cols.forEach((c, i)=>{
+    if(document.getElementById(kolHeaderId(c.key))) return;
+    const th = document.createElement('th');
+    th.className = 'sortable hh'; th.id = kolHeaderId(c.key); th.dataset.sort = c.key;
+    const etter = LEAGUE.cols.slice(i+1).map(x=>document.getElementById(kolHeaderId(x.key))).find(Boolean);
+    const foran = LEAGUE.cols.slice(0, i).map(x=>document.getElementById(kolHeaderId(x.key))).filter(Boolean).pop();
+    if(etter) etter.before(th); else if(foran) foran.after(th);
+  });
+  const gh = document.getElementById('gullHeader');
+  if(gh) gh.classList.toggle('hide-xs', !LEAGUE.tilpassKolonner);
   LEAGUE.cols.forEach(c=>{
-    const el = document.getElementById(hdr[c.key]);
+    const el = document.getElementById(kolHeaderId(c.key));
     if(!el) return;
     el.innerHTML = SORT_LABELS[c.key];
     el.title = c.title;
@@ -2177,12 +2200,12 @@ function applyLeagueToDom(){
   document.querySelectorAll('[data-league-name]').forEach(el=>{ el.textContent = LEAGUE.name; });
 }
 function updateSortHeaders(){
-  const hdr = {form:'formHeader', gull:'gullHeader', europa:'europaHeader', ned:'nedHeader'};
+  const hdr = Object.assign({form:'formHeader'}, Object.fromEntries(LEAGUE.cols.map(c=>[c.key, kolHeaderId(c.key)])));
   Object.keys(hdr).forEach(k=>{
     const el = document.getElementById(hdr[k]); if(!el) return;
     const on = !!(tableSort && tableSort.key===k);
     // Pil: ▼ = høyeste verdi først, ▲ = laveste først. Nedrykk starter med LAVEST først.
-    el.innerHTML = SORT_LABELS[k] + (on ? (((tableSort.dir===1)===(k!=='ned')) ? ' ▼' : ' ▲') : '');
+    el.innerHTML = SORT_LABELS[k] + (on ? (((tableSort.dir===1)===!LAV_FORST.has(k)) ? ' ▼' : ' ▲') : '');
     el.classList.toggle('active', on);
   });
 }
@@ -2198,10 +2221,10 @@ function compareForSort(a,b,sort){
     : sort.key==='form5' ? Math.round((x.form5==null?-1:x.form5)*100)
     : Math.round(probOf(x.name,sort.key)*100);
   let d = v(b)-v(a);
-  if(sort.key==='ned') d = -d;
+  if(LAV_FORST.has(sort.key)) d = -d;
   return sort.dir*d || a.pos-b.pos;
 }
-const SORT_NOTE = {form:'styrke', form5:'form', gull:'gullsjanse', europa:'europasjanse', ned:'nedrykkssjanse'};
+const SORT_NOTE = {form:'styrke', form5:'form', gull:'gullsjanse', europa:'europasjanse', kvalik:'kvaliksjanse', ned:'nedrykkssjanse'};
 function cycleSort(key){
   if(!tableSort || tableSort.key!==key) tableSort={key,dir:1};
   else if(tableSort.dir===1) tableSort={key,dir:-1};
@@ -2357,8 +2380,11 @@ document.querySelectorAll('.wrap > .leftcol, .wrap > .rightcol, .tblzone, .follo
 document.getElementById('formHeader').addEventListener('click', ()=> cycleSort('form'));
 document.getElementById('form5Header').addEventListener('click', ()=> cycleSort('form5'));
 document.getElementById('sortNote').addEventListener('click', e=>{ if(e.target.closest('#unsortBtn')){ tableSort=null; render(); } });
-['gullHeader','europaHeader','nedHeader'].forEach(id=>{
-  document.getElementById(id).addEventListener('click', e=> cycleSort(e.currentTarget.dataset.sort));
+// Delegert på thead: Kvalik-overskriften kan bli laget etter at dette kjører
+// (applyLeagueToDom, når den statiske regionen ikke har den ennå).
+document.querySelector('#tbl thead').addEventListener('click', e=>{
+  const th = e.target.closest('th[data-sort]');
+  if(th && PROB_KEYS.includes(th.dataset.sort)) cycleSort(th.dataset.sort);
 });
 document.querySelector('#tbl tbody').addEventListener('click', e=>{
   const bd=e.target.closest('.badge');
@@ -3951,8 +3977,69 @@ function sjanseCelle(v, s){
   v = medStatus(v, s);
   return {tekst:s===-1 ? '–' : pctTxt(v, s), cls:v<0.005 ? 'pc-zero' : v>=0.5 ? 'pc-hi' : 'pc-mid'};
 }
+// KOLONNER SOM VIKER (7.12.2026, Eliteserien: LEAGUE.tilpassKolonner). På PC
+// står alle sonekolonnene. Får de ikke plass uten sidelengs rulling, skjules
+// de én og én, i denne rekkefølgen:
+//   1. kolonner som er avgjort for alle lagene (bare «100 %» og «–»),
+//   2. med et lag valgt: soner laget ikke lenger kan nå (de det kan nå, står),
+//   3. ellers fast: Kvalik, Nedrykk, Topp 4, Gull.
+// Bare i mobiloppsettet (til og med 640 px); der teller også et lagnavn som
+// går over to linjer som at de ikke får plass, så lenge mer enn tre står
+// (reviewer 7.12.). Over 640 px
+// skjules ingen (stilarket gir plass, også med fast rullefelt).
+// Kolonnene står i samme rekkefølge fra venstre; de skjules bare. Hver celle
+// får klassen vik-N (N = nummer i rekkefølgen), og tabellen skjul-K (de K
+// første skjult). Uten JS (den statiske tabellen) skjuler stilarket vik-1
+// der målingen viser at fire ikke får plass (#tbl:not(.tilpasset)).
+const KOL_VIKE_FAST = ['kvalik', 'ned', 'europa', 'gull'];
+// Rekkefølgen kolonnene viker i. avgjort: kolonner avgjort for alle lagene;
+// kanNaa: sonene det valgte laget kan nå (null uten lag).
+function kolonneRekkefolge(nokler, avgjort, kanNaa){
+  const fast = KOL_VIKE_FAST.filter(k=>nokler.includes(k)).concat(nokler.filter(k=>!KOL_VIKE_FAST.includes(k)));
+  const forst = fast.filter(k=>avgjort.has(k)), rest = fast.filter(k=>!avgjort.has(k));
+  return kanNaa ? forst.concat(rest.filter(k=>!kanNaa.has(k)), rest.filter(k=>kanNaa.has(k))) : forst.concat(rest);
+}
+function kolonneVikeOrden(team){
+  const rader = [...document.querySelectorAll('#tbl tbody tr')], nokler = LEAGUE.cols.map(c=>c.key);
+  const avgjort = new Set(LEAGUE.cols.filter(c=>rader.length && rader.every(tr=>{
+    const el = tr.querySelector(`td.odds.${c.cls}`), t = el ? el.textContent.trim() : '';
+    return t==='100 %' || t==='–';
+  })).map(c=>c.key));
+  const kanNaa = team && TEAMS.includes(team) ? new Set(nokler.filter(k=>soneStatus(team, k)!==-1)) : null;
+  return kolonneRekkefolge(nokler, avgjort, kanNaa);
+}
+function tilpassKolonner(){
+  if(!LEAGUE.tilpassKolonner) return;
+  const tbl = document.getElementById('tbl'), wrap = tbl && tbl.closest('.tblwrap');
+  if(!wrap) return;
+  const orden = kolonneVikeOrden(SELECTED_TEAM);
+  orden.forEach((k, i)=>{
+    const c = LEAGUE.cols.find(x=>x.key===k), celler = [document.getElementById(kolHeaderId(k)), ...tbl.querySelectorAll(`tbody td.odds.${c.cls}`)];
+    celler.forEach(el=>{ if(!el) return; [...el.classList].filter(x=>/^vik-\d$/.test(x)).forEach(x=>el.classList.remove(x)); el.classList.add(`vik-${i+1}`); });
+  });
+  const skjul = n => { [...tbl.classList].filter(x=>/^skjul-\d$/.test(x)).forEach(x=>tbl.classList.remove(x)); if(n) tbl.classList.add(`skjul-${n}`); };
+  tbl.classList.add('tilpasset');
+  skjul(0);
+  if(!matchMedia('(max-width:640px)').matches) return;
+  // Lagcellen på to linjer: bitene i den (navn, merke, pil) overlapper ikke i høyden.
+  const toLinjer = ()=>[...tbl.querySelectorAll('tbody td.team')].some(td=>{
+    const r = [...td.children].flatMap(e=>[...e.getClientRects()]);
+    return r.length > 1 && Math.max(...r.map(x=>x.top)) >= Math.min(...r.map(x=>x.bottom));
+  });
+  // Minst én sonekolonne står. Målt 7.12.2026: tre eller fire får plass fra 320 px.
+  // To linjer teller bare så lenge mer enn tre står: med tre går et langt navn
+  // med merke og pil over to linjer ved 340 px, som før Kvalik kom.
+  let n = 0;
+  while(n < orden.length - 1 && (wrap.scrollWidth > wrap.clientWidth + 0.5 || (orden.length - n > 3 && toLinjer()))){ n++; skjul(n); }
+}
+let tilpassVenter = false;
+window.addEventListener('resize', ()=>{
+  if(tilpassVenter) return;
+  tilpassVenter = true;
+  requestAnimationFrame(()=>{ tilpassVenter = false; tilpassKolonner(); });
+});
 function fillOdds(){
-  if(!lastMC) return;
+  if(!lastMC){ tilpassKolonner(); return; }
   renderQaButtons(); // spørsmål 1/2 sine knappetekster trenger lastMC (se qaTargetZone) -- oppdater så snart det er klart, ikke bare på neste fulle render()
   renderQaHighlight();
   // Linja under "Neste kamp" trenger lastMC på samme måte. Ved sidelasting
@@ -3962,8 +4049,8 @@ function fillOdds(){
   renderFaq();   // svarene henter tall fra lastMC
   document.querySelectorAll('#tbl tbody tr').forEach(tr=>{
     const t=tr.dataset.team, d=lastMC[t]; if(!d) return;
-    const g=tr.querySelector('td.gull'), a=tr.querySelector('td.p3'), b=tr.querySelector('td.ned');
-    [[g,'gull'],[a,'europa'],[b,'ned']].forEach(([cell,key])=>{
+    LEAGUE.cols.forEach(c=>{
+      const cell = tr.querySelector(`td.odds.${c.cls}`), key = c.key; if(!cell) return;
       const s = sjanseCelle(zoneSum(d,key), soneStatus(t,key));
       cell.textContent = s.tekst;
       ['pc-zero','pc-hi','pc-mid'].forEach(k=>cell.classList.toggle(k, k===s.cls));
@@ -3980,6 +4067,8 @@ function fillOdds(){
   // simuleringen. Uten dette kallet sto et merke som skulle vært skjult
   // (se badgeFor) igjen, fordi lastMC ikke fantes da merkene kom.
   applyBadgesToDom();
+  // Etter tallene og merkene: rekkefølgen og bredden avhenger av begge.
+  tilpassKolonner();
   const box=document.getElementById('odds'); if(!box || !SELECTED_TEAM) return;
   const d=lastMC[SELECTED_TEAM]; if(!d) return;
   const mx=Math.max(...d);
@@ -8719,7 +8808,7 @@ function render(){
       tr.innerHTML=`<td class="pos">${pos}</td><td class="team"><span class="teamname" data-team="${r.name}" role="button" tabindex="0" title="${r.name===SELECTED_TEAM?'Slutt å følge':'Følg'} ${r.name}"><span class="lg">${r.name}</span><span class="sm"> ${shortTeam(r.name)}</span></span><span class="badge"></span></td><td class="spilt">${r.p}</td>
         <td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td><td class="hide-s">${r.gf}-${r.ga}</td>
         <td class="gd hide-diff">${r.gd>0?'+':''}${r.gd}</td><td class="pts"${r.just?` title="${justTittel(r.pts, r.just)}"`:''}>${poengMedMerke(r.pts, r.just)}</td>
-        <td class="formcol hh"></td><td class="hide-s form5col">${femSisteHtml(somListe(r.results))}${form5Html(form5AvListe(somListe(r.results)), somListe(r.results))}</td><td class="odds gull hide-xs hh"></td><td class="odds p3 hh"></td><td class="odds ned hh"></td>`;
+        <td class="formcol hh"></td><td class="hide-s form5col">${femSisteHtml(somListe(r.results))}${form5Html(form5AvListe(somListe(r.results)), somListe(r.results))}</td>${soneCeller(true)}`;
       tb.appendChild(tr);
       return;
     }
@@ -8736,7 +8825,7 @@ function render(){
       <td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td><td class="hide-s">${r.gf}-${r.ga}</td>
       <td class="gd hide-diff">${r.gd>0?'+':''}${r.gd}</td><td class="pts" title="${r.just?justTittel(r.pts, r.just):`${r.pts} poeng nå.`} Maks mulig sluttsum: ${r.max}.">${poengMedMerke(r.pts, r.just)}</td>
       <td class="formcol"><button type="button" class="formbox ${formCls}" data-team="${r.name}" title="${f1(r.form)} av 10. ${changeTxt} Trykk for styrkegrafen." aria-label="Styrke ${f1(r.form)} av 10 for ${r.name}. Vis styrkegrafen.">${f1(r.form)}</button></td>
-      <td class="hide-s form5col">${femSisteHtml(r.femSiste)}${form5Html(r.form5, r.femSiste)}</td><td class="odds gull hide-xs"></td><td class="odds p3"></td><td class="odds ned"></td>`;
+      <td class="hide-s form5col">${femSisteHtml(r.femSiste)}${form5Html(r.form5, r.femSiste)}</td>${soneCeller(false)}`;
     tb.appendChild(tr);
   });
   applyBadgesToDom(); // viser cachen (tom første gang) med en gang, uten å vente
@@ -9206,7 +9295,7 @@ const BILDE_FASTE = {formLysGronn:'#7fb9a8', formLysGronnTekst:'#0d3327', gulTek
 
 function tabellVisning(){
   const viewIdx = viewRoundIdx(), naa = viewIdx===currentRoundIdx();
-  const kol = LEAGUE.cols.map(c=>({key:c.key, navn:c.head}));
+  const kol = LEAGUE.cols.filter(c=>c.bilde!==false).map(c=>({key:c.key, navn:c.head}));
   let rader, lagtInn;
   if(naa){
     const {rows} = compute();

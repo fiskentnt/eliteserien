@@ -286,6 +286,11 @@ def sporsmal_beskrivelse(t, sti, sone):
     return tekst if len(tekst) <= BESKRIVELSE_MAKS else kort_beskrivelse(tekst)
 
 
+def _har_kamper(tekst):
+    """Om «Hvilke kamper betyr mest» har minst én kamp (ikke bare innledningen)."""
+    return len([b for b in tekst.split("\n\n") if b.strip()]) > 1
+
+
 def _kamper_html(tekst):
     """«Hvilke kamper betyr mest» slik siden svarer: en innledning, så hver kamp
     med utfallene på hver sin linje."""
@@ -494,7 +499,15 @@ def sporsmal_side(liga, sti, sone, t):
     om = (k.get("tittel") or "").replace(" Klikk for å sortere.", "").strip()
     hvorfor = "".join(f'<h3>{html.escape(x["sporsmal"])}</h3>' + "".join(f'<p>{_nb(html.escape(p))}</p>' for p in x["hvorfor"].split("\n\n") if p.strip())
                       for x in sp["lag"])
-    kamper = "".join(f'<h3>Kampene som betyr mest for {html.escape(x["lag"])}</h3>{_kamper_html(x["kamper"])}' for x in sp["lag"] if x.get("kamper"))
+    # Før sesongslutt står ikke et lag som alt er avgjort og ikke har kamper
+    # igjen som betyr noe (7.12.2026): teksten er bare forklaringen en gang til.
+    # Åpne lag står med teksten sin også uten kamper («Ingen enkeltkamp betyr
+    # mye»). Står ingen lag, står ikke «Kampene som avgjør»; svaret sier hvem.
+    # Etter sesongslutt er det som før.
+    avgjort = {r["lag"] for r in t["tabell"]["rader"] if r["sjanser"][kol]["avgjort"] == 1}
+    med_kamper = [x for x in sp["lag"] if x.get("kamper") and (t["liga"]["ferdig"] or x["lag"] not in avgjort or _har_kamper(x["kamper"]))]
+    kamper = "".join(f'<h3>Kampene som betyr mest for {html.escape(x["lag"])}</h3>{_kamper_html(x["kamper"])}' for x in med_kamper)
+    kamperdel = f"<h2>Kampene som avgjør</h2>\n  {kamper}" if med_kamper else ""
     forst = sp["lag"][0]["lag"] if sp["lag"] else None
     liganavn = f'{t["liga"]["navn"]} {t["liga"]["sesong"]}'
     knapper = f'<a class="knapp" href="/{liga}/">Prøv selv i tabellkalkulatoren</a>'
@@ -545,8 +558,7 @@ def sporsmal_side(liga, sti, sone, t):
   <h2>Tabellen</h2>
   {_utsnitt_html(t, sone)}
   <p class="om">{html.escape(om)}</p>
-  <h2>Kampene som avgjør</h2>
-  {kamper}
+  {kamperdel}
   {_regler_html(liga, sti, t)}<p>{knapper}</p>
   {f'<p>Se også: {andre}</p>' if andre else ''}
   <footer><a href="/">Tabellkalkulator</a> viser tabellen og sjansene for Eliteserien og OBOS-ligaen.</footer>
@@ -939,19 +951,40 @@ def _lag_sporsmal_html(d, lag=None, plass_na=None, baand=(), heldig=None):
     return "\n  ".join(ut)
 
 
+# Sonekolonner som viker på smale skjermer (7.12.2026, bare når tekster.json
+# har tabell.tilpass, altså Eliteserien): samme regel som tabellen på
+# ligasiden (tilpassKolonner): først kolonner som er avgjort for alle lagene,
+# så soner laget siden gjelder ikke kan nå, så fast rekkefølge.
+KOL_VIKE_FAST = ["kvalik", "ned", "europa", "gull"]
+
+
+def kolonne_rekkefolge(t, lag):
+    """Sonekolonnene i den rekkefølgen de viker for laget (den første først).
+    Uten lag (None): avgjort for alle først, så fast rekkefølge, som den
+    statiske tabellen."""
+    kol = [k["key"] for k in t["tabell"]["kolonner"]]
+    rader = t["tabell"]["rader"]
+    fast = [k for k in KOL_VIKE_FAST if k in kol] + [k for k in kol if k not in KOL_VIKE_FAST]
+    avgjort = {k for k in kol if rader and all(r["sjanser"][k]["vist"] in ("100 %", "–") for r in rader)}
+    kan = set(kol) if lag is None else {k for k in kol if _rad(t, lag)["sjanser"][k]["avgjort"] != -1}
+    forst, rest = [k for k in fast if k in avgjort], [k for k in fast if k not in avgjort]
+    return forst + [k for k in rest if k not in kan] + [k for k in rest if k in kan]
+
+
 def _lag_utsnitt_html(t, lag):
     """Tabellen rundt laget (to plasser over og under), med sjansene slik tabellen viser dem."""
     rader, p = t["tabell"]["rader"], _rad(t, lag)["plass"]
     fra = max(1, min(p - 2, len(rader) - 4))
     kol = t["tabell"]["kolonner"]
+    vik = {k: f' class="vik-{i + 1}"' for i, k in enumerate(kolonne_rekkefolge(t, lag))} if t["tabell"].get("tilpass") else {}
     linjer = []
     for r in rader[fra - 1:fra + 4]:
         klasse = ' class="aktuell"' if r["lag"] == lag else ""
-        celler = "".join(f'<td>{_nb(html.escape(r["sjanser"][k["key"]]["vist"]))}</td>' for k in kol)
+        celler = "".join(f'<td{vik.get(k["key"], "")}>{_nb(html.escape(r["sjanser"][k["key"]]["vist"]))}</td>' for k in kol)
         navn = html.escape(r["lag"]) if r["lag"] == lag else _laglenke(t, r["lag"])
         linjer.append(f'<tr{klasse}><td>{r["plass"]}</td><td>{navn}</td><td>{r["kamper"]}</td>'
                       f'<td>{html.escape(r["poeng_vist"])}</td>{celler}</tr>')
-    hode = "".join(f"<th>{html.escape(k['navn'])}</th>" for k in kol)
+    hode = "".join(f"<th{vik.get(k['key'], '')}>{html.escape(k['navn'])}</th>" for k in kol)
     return (f'<table class="utsnitt lag"><thead><tr><th>Plass</th><th>Lag</th><th>Kamper</th><th>Poeng</th>{hode}</tr></thead>'
             f'<tbody>{"".join(linjer)}</tbody></table>')
 
@@ -986,7 +1019,7 @@ def lag_side(liga, lag, t):
     hist_linje, historikk = _historikk_html(liga, t, lag, les_historikk(liga))
     utsnitt = _lag_utsnitt_html(t, lag)
     om = (f"Sjansene for {liste([sone_navn(t, k['key']) for k in t['tabell']['kolonner']])} er de samme som i tabellen på "
-          "ligasiden." + (" «–» betyr at det ikke lenger er mulig." if "<td>–</td>" in utsnitt else ""))
+          "ligasiden." + (" «–» betyr at det ikke lenger er mulig." if re.search(r"<td[^>]*>–</td>", utsnitt) else ""))
     beskrivelse = html.escape(lag_beskrivelse(t, lag), quote=True)
     return f"""<!DOCTYPE html>
 <html lang="nb">
@@ -1017,7 +1050,7 @@ def lag_side(liga, lag, t):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{url}og.png">
 {skrifter.blokk(skrifter.LAGSIDE)}
-<style>{SPORSMAL_CSS}{LAG_CSS}</style>
+<style>{SPORSMAL_CSS}{LAG_CSS}{LAG_VIK_CSS if t["tabell"].get("tilpass") else ""}</style>
 </head>
 <body>
 <div class="wrap">
@@ -1043,6 +1076,16 @@ def lag_side(liga, lag, t):
 </html>
 """
 
+
+# Lagsidens utsnitt når sonekolonnene viker (tabell.tilpass, 7.12.2026).
+# Målt 7.12.2026 med fire sonekolonner: utsnittet var opptil 9 px for bredt
+# ved 360 px (Bodø/Glimt-siden) og fikk plass fra 375 px. Ved 320 px var det
+# 2 til 3 px for bredt også med tre (Bodø/Glimt også før), så under 341 px
+# får cellene 4 px luft på hver side i stedet for 5.
+LAG_VIK_CSS = """
+  @media (max-width:374px){.utsnitt.lag .vik-1{display:none}}
+  @media (max-width:340px){.utsnitt.lag th,.utsnitt.lag td{padding-left:4px;padding-right:4px}}
+"""
 
 LAG_CSS = """
   :root{--fig-gronn:#0f8468;--fig-blaa:#1d5fb4;--fig-gul:#a8770a;--fig-rod:#c0135a;--fig-soyle:#2f6fed;--b-cl:#1d5fb4;--b-eu:#1d7a63;--b-q:#cf951a;--b-ned:#6c7479;--b-ingen:#a3afc0}

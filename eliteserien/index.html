@@ -65,6 +65,49 @@
   }catch(e){}
 })();
 </script>
+<style id="liga-stil">
+  /* Bare Eliteserien (head-regionen byttes ut for OBOS av build_league.py).
+     id-en gjør at build_modellsjekk.py ikke tar den som stilarket (den tar
+     den første stilblokken uten attributter). Kvalik-kolonnen og sonekolonner som viker (tilpassKolonner, 7.12.2026).
+     Står før hovedstilarket, så reglene som skal vinne der, har høyere
+     spesifisitet. */
+  td.odds.kv.pc-mid,td.odds.kv.pc-hi{color:var(--accent-text)}
+  td.odds.kv.pc-hi{font-weight:800}
+  /* skjul-K skjuler de K første i rekkefølgen (vik-1 først). */
+  #tbl.skjul-1 .vik-1,
+  #tbl.skjul-2 .vik-1,#tbl.skjul-2 .vik-2,
+  #tbl.skjul-3 .vik-1,#tbl.skjul-3 .vik-2,#tbl.skjul-3 .vik-3{display:none}
+  /* Det kompakte oppsettet fra 400 px og nedover (mindre luft, ingen
+     minstebredde på prosentcellene, mindre overskrifter, smalere plass- og
+     Styrke-kolonne) gjelder i Eliteserien til 440 px. Før sluttet det ved
+     400 px, og 401 til 422 px fikk tre sonekolonner mens 353 til 400 fikk
+     fire (7.12.2026: 401 manglet 17 px, 418 til 422 ga et navn på to linjer).
+     Samme verdier som reglene for 400 px i stilarket; «html body» fordi de
+     står etter denne blokken. */
+  @media (min-width:401px) and (max-width:440px){
+    html body #tbl thead th:not(:first-child),html body #tbl td:not(.pos){padding-left:3px;padding-right:3px}
+    html body #tbl td.odds{min-width:0}
+    html body #tbl thead th.spilt,html body #tbl td.spilt{padding-left:1px;padding-right:2px}
+    html body #tbl thead th{font-size:11.5px}
+    html body #tbl td.pos{padding-left:7px;width:26px}
+    html body #tbl td.team,html body #tbl th.team{left:26px}
+    html body #tbl .formbox{min-width:24px;padding:2px 4px}
+    html body #tbl thead th.pts,html body #tbl td.pts,html body #tbl thead th.formcol,html body #tbl td.formcol{padding-right:3px}
+  }
+  /* Uten JS (den statiske tabellen, uten lag): der fire sonekolonner ikke
+     får plass, viker den første. Målt 7.12.2026: opptil 352 px manglet
+     plass, og til 362 px gikk et navn med «Rykket ned»-merke over to linjer.
+     Uten måling holdes grensen på 374 px, som i lagsidenes utsnitt. */
+  @media (max-width:374px){#tbl:not(.tilpasset) .vik-1{display:none}}
+  /* PC: alle fire står (7.12.2026). I tokolonnesområdet manglet 18 px
+     (1100) og 12 px (1220); sonekolonnene får 4 px luft på hver side der i
+     stedet for 7, og ingen minstebredde (som under 400 px). Til 1279 px, så
+     et fast rullefelt (Windows, 17 px) også får plass ved 1240 til 1279. */
+  @media (min-width:1100px) and (max-width:1279px){
+    html body #tbl thead th.sortable[data-sort],html body #tbl td.odds{padding-left:4px;padding-right:4px}
+    html body #tbl td.odds{min-width:0}
+  }
+</style>
 <!-- /LIGA-HEAD -->
 <!-- Besøksstatistikk: GoatCounter. Ingen informasjonskapsler, ingen
      kryssidesporing, ingen samtykkebanner -- derfor heller ingen banner her.
@@ -1311,75 +1354,76 @@
           <th class="hide-diff">Diff</th><th class="pts">P</th>
           <th class="sortable hh formcol" id="formHeader" title="Styrke: modellens vurdering av hvor sterkt laget er, over hele sesongen. 5 er et gjennomsnittslag. Klikk for å sortere.">Styrke</th>
           <th class="sortable hide-s form5col" id="form5Header" data-sort="form5" title="Formen nå: vanlige poeng i de fem siste seriekampene (3 for seier, 1 for uavgjort), regnet om til skalaen 0 til 10. Fem seirer gir 15 av 15 poeng, altså 10,0. Resultatene står til høyre, eldst først. Klikk for å sortere.">Form</th>
-          <!-- STATISK-KOLONNER --><th class="sortable hide-xs hh" id="gullHeader" data-sort="gull" title="Sannsynlighet for å vinne serien. Klikk for å sortere.">Gull</th>
-          <th class="sortable hh" id="europaHeader" data-sort="europa" title="Sannsynlighet for 1. til 4. plass, altså Champions League- eller Conference League-kvalifisering. Europa kan også nås gjennom cupen, og det er ikke med i tallet. Klikk for å sortere.">Topp 4</th>
-          <th class="sortable hh" id="nedHeader" data-sort="ned" title="Sannsynlighet for 15. eller 16. plass. Kvalik på 14. plass er ikke regnet med. Klikk for å sortere."><span class="lg">Nedrykk</span><span class="sm"> Nedr.</span></th><!-- /STATISK-KOLONNER -->
+          <!-- STATISK-KOLONNER --><th class="sortable hh vik-4" id="gullHeader" data-sort="gull" title="Sannsynlighet for å vinne serien. Klikk for å sortere.">Gull</th>
+          <th class="sortable hh vik-2" id="europaHeader" data-sort="europa" title="Sannsynlighet for 1. til 4. plass, altså Champions League- eller Conference League-kvalifisering. Europa kan også nås gjennom cupen, og det er ikke med i tallet. Klikk for å sortere.">Topp 4</th>
+          <th class="sortable hh vik-3" id="kvalikHeader" data-sort="kvalik" title="Sannsynlighet for 14. plass og kvalik. Klikk for å sortere.">Kvalik</th>
+          <th class="sortable hh vik-1" id="nedHeader" data-sort="ned" title="Sannsynlighet for 15. eller 16. plass. Kvalik på 14. plass er ikke regnet med. Klikk for å sortere."><span class="lg">Nedrykk</span><span class="sm"> Nedr.</span></th><!-- /STATISK-KOLONNER -->
         </tr></thead>
         <tbody><!-- STATISK-TABELL --><tr data-team="Bodø/Glimt" class="cl"><td class="pos" title="Champions League: playoff-runden">1</td><td class="team"><span class="teamname" data-team="Bodø/Glimt" role="button" tabindex="0" title="Følg Bodø/Glimt"><span class="lg">Bodø/Glimt</span><span class="sm"> Glimt</span></span><span class="badge europe" title="Sikret topp 4: kan ikke havne lavere enn 4. plass." role="button" tabindex="0" aria-label="Sikret topp 4: kan ikke havne lavere enn 4. plass."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret topp 4</span></span></td><td class="spilt">29</td>
       <td class="hide-s">23</td><td class="hide-s">2</td><td class="hide-s">4</td><td class="hide-s">77-26</td>
       <td class="gd hide-diff">+51</td><td class="pts" title="71 poeng nå. Maks mulig sluttsum: 74.">71</td>
       <td class="formcol"><button type="button" class="formbox green" data-team="Bodø/Glimt" title="7,8 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 7,8 av 10 for Bodø/Glimt. Vis styrkegrafen.">7,8</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b></span><b class="form5" title="15 av 15 poeng i de fem siste">10,0</b></td><td class="odds gull hide-xs pc-hi">96 %</td><td class="odds p3 pc-hi">100 %</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Viking" class="cl"><td class="pos" title="Champions League: andre kvalifiseringsrunde">2</td><td class="team"><span class="teamname" data-team="Viking" role="button" tabindex="0" title="Følg Viking"><span class="lg">Viking</span><span class="sm"> Viking</span></span><span class="badge europe" title="Sikret topp 4: kan ikke havne lavere enn 4. plass." role="button" tabindex="0" aria-label="Sikret topp 4: kan ikke havne lavere enn 4. plass."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret topp 4</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b></span><b class="form5" title="15 av 15 poeng i de fem siste">10,0</b></td><td class="odds gull pc-hi vik-4">96 %</td><td class="odds p3 pc-hi vik-2">100 %</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Viking" class="cl"><td class="pos" title="Champions League: andre kvalifiseringsrunde">2</td><td class="team"><span class="teamname" data-team="Viking" role="button" tabindex="0" title="Følg Viking"><span class="lg">Viking</span><span class="sm"> Viking</span></span><span class="badge europe" title="Sikret topp 4: kan ikke havne lavere enn 4. plass." role="button" tabindex="0" aria-label="Sikret topp 4: kan ikke havne lavere enn 4. plass."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret topp 4</span></span></td><td class="spilt">29</td>
       <td class="hide-s">22</td><td class="hide-s">2</td><td class="hide-s">5</td><td class="hide-s">83-35</td>
       <td class="gd hide-diff">+48</td><td class="pts" title="68 poeng nå. Maks mulig sluttsum: 71.">68</td>
       <td class="formcol"><button type="button" class="formbox green" data-team="Viking" title="6,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 6,9 av 10 for Viking. Vis styrkegrafen.">6,9</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b></span><b class="form5" title="9 av 15 poeng i de fem siste">6,0</b></td><td class="odds gull hide-xs pc-mid">4 %</td><td class="odds p3 pc-hi">100 %</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Rosenborg" class="eu"><td class="pos" title="Conference League: andre kvalifiseringsrunde">3</td><td class="team"><span class="teamname" data-team="Rosenborg" role="button" tabindex="0" title="Følg Rosenborg"><span class="lg">Rosenborg</span><span class="sm"> RBK</span></span><span class="badge europe" title="Sikret topp 4: kan ikke havne lavere enn 4. plass." role="button" tabindex="0" aria-label="Sikret topp 4: kan ikke havne lavere enn 4. plass."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret topp 4</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b></span><b class="form5" title="9 av 15 poeng i de fem siste">6,0</b></td><td class="odds gull pc-mid vik-4">4 %</td><td class="odds p3 pc-hi vik-2">100 %</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Rosenborg" class="eu"><td class="pos" title="Conference League: andre kvalifiseringsrunde">3</td><td class="team"><span class="teamname" data-team="Rosenborg" role="button" tabindex="0" title="Følg Rosenborg"><span class="lg">Rosenborg</span><span class="sm"> RBK</span></span><span class="badge europe" title="Sikret topp 4: kan ikke havne lavere enn 4. plass." role="button" tabindex="0" aria-label="Sikret topp 4: kan ikke havne lavere enn 4. plass."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret topp 4</span></span></td><td class="spilt">29</td>
       <td class="hide-s">15</td><td class="hide-s">6</td><td class="hide-s">8</td><td class="hide-s">60-38</td>
       <td class="gd hide-diff">+22</td><td class="pts" title="51 poeng nå. Maks mulig sluttsum: 54.">51</td>
       <td class="formcol"><button type="button" class="formbox lightgreen" data-team="Rosenborg" title="6,3 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 6,3 av 10 for Rosenborg. Vis styrkegrafen.">6,3</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="11 av 15 poeng i de fem siste">7,3</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-hi">100 %</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Lillestrøm" class="eu  cut"><td class="pos" title="Conference League: kvalifisering">4</td><td class="team"><span class="teamname" data-team="Lillestrøm" role="button" tabindex="0" title="Følg Lillestrøm"><span class="lg">Lillestrøm</span><span class="sm"> LSK</span></span><span class="badge europe" title="Sikret topp 4: kan ikke havne lavere enn 4. plass." role="button" tabindex="0" aria-label="Sikret topp 4: kan ikke havne lavere enn 4. plass."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret topp 4</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="11 av 15 poeng i de fem siste">7,3</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-hi vik-2">100 %</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Lillestrøm" class="eu  cut"><td class="pos" title="Conference League: kvalifisering">4</td><td class="team"><span class="teamname" data-team="Lillestrøm" role="button" tabindex="0" title="Følg Lillestrøm"><span class="lg">Lillestrøm</span><span class="sm"> LSK</span></span><span class="badge europe" title="Sikret topp 4: kan ikke havne lavere enn 4. plass." role="button" tabindex="0" aria-label="Sikret topp 4: kan ikke havne lavere enn 4. plass."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret topp 4</span></span></td><td class="spilt">29</td>
       <td class="hide-s">16</td><td class="hide-s">3</td><td class="hide-s">10</td><td class="hide-s">43-39</td>
       <td class="gd hide-diff">+4</td><td class="pts" title="51 poeng nå. Maks mulig sluttsum: 54.">51</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Lillestrøm" title="4,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,7 av 10 for Lillestrøm. Vis styrkegrafen.">4,7</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="12 av 15 poeng i de fem siste">8,0</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-hi">100 %</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Tromsø" class=""><td class="pos">5</td><td class="team"><span class="teamname" data-team="Tromsø" role="button" tabindex="0" title="Følg Tromsø"><span class="lg">Tromsø</span><span class="sm"> Tromsø</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="12 av 15 poeng i de fem siste">8,0</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-hi vik-2">100 %</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Tromsø" class=""><td class="pos">5</td><td class="team"><span class="teamname" data-team="Tromsø" role="button" tabindex="0" title="Følg Tromsø"><span class="lg">Tromsø</span><span class="sm"> Tromsø</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
       <td class="hide-s">13</td><td class="hide-s">8</td><td class="hide-s">8</td><td class="hide-s">53-44</td>
       <td class="gd hide-diff">+9</td><td class="pts" title="47 poeng nå. Maks mulig sluttsum: 50.">47</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Tromsø" title="5,2 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 5,2 av 10 for Tromsø. Vis styrkegrafen.">5,2</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b></span><b class="form5" title="7 av 15 poeng i de fem siste">4,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Molde" class=""><td class="pos">6</td><td class="team"><span class="teamname" data-team="Molde" role="button" tabindex="0" title="Følg Molde"><span class="lg">Molde</span><span class="sm"> Molde</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b></span><b class="form5" title="7 av 15 poeng i de fem siste">4,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Molde" class=""><td class="pos">6</td><td class="team"><span class="teamname" data-team="Molde" role="button" tabindex="0" title="Følg Molde"><span class="lg">Molde</span><span class="sm"> Molde</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
       <td class="hide-s">13</td><td class="hide-s">5</td><td class="hide-s">11</td><td class="hide-s">70-55</td>
       <td class="gd hide-diff">+15</td><td class="pts" title="44 poeng nå. Maks mulig sluttsum: 47.">44</td>
       <td class="formcol"><button type="button" class="formbox lightgreen" data-team="Molde" title="5,7 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 5,7 av 10 for Molde. Vis styrkegrafen.">5,7</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b></span><b class="form5" title="1 av 15 poeng i de fem siste">0,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Brann" class=""><td class="pos">7</td><td class="team"><span class="teamname" data-team="Brann" role="button" tabindex="0" title="Følg Brann"><span class="lg">Brann</span><span class="sm"> Brann</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b></span><b class="form5" title="1 av 15 poeng i de fem siste">0,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Brann" class=""><td class="pos">7</td><td class="team"><span class="teamname" data-team="Brann" role="button" tabindex="0" title="Følg Brann"><span class="lg">Brann</span><span class="sm"> Brann</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
       <td class="hide-s">12</td><td class="hide-s">3</td><td class="hide-s">14</td><td class="hide-s">55-50</td>
       <td class="gd hide-diff">+5</td><td class="pts" title="39 poeng nå. Maks mulig sluttsum: 42.">39</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Brann" title="5,1 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 5,1 av 10 for Brann. Vis styrkegrafen.">5,1</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="10 av 15 poeng i de fem siste">6,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Sarpsborg 08" class=""><td class="pos">8</td><td class="team"><span class="teamname" data-team="Sarpsborg 08" role="button" tabindex="0" title="Følg Sarpsborg 08"><span class="lg">Sarpsborg 08</span><span class="sm"> S08</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="10 av 15 poeng i de fem siste">6,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Sarpsborg 08" class=""><td class="pos">8</td><td class="team"><span class="teamname" data-team="Sarpsborg 08" role="button" tabindex="0" title="Følg Sarpsborg 08"><span class="lg">Sarpsborg 08</span><span class="sm"> S08</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
       <td class="hide-s">9</td><td class="hide-s">7</td><td class="hide-s">13</td><td class="hide-s">36-48</td>
       <td class="gd hide-diff">-12</td><td class="pts" title="34 poeng nå. Maks mulig sluttsum: 37.">34</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Sarpsborg 08" title="4,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,9 av 10 for Sarpsborg 08. Vis styrkegrafen.">4,9</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b></span><b class="form5" title="3 av 15 poeng i de fem siste">2,0</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Fredrikstad" class=""><td class="pos">9</td><td class="team"><span class="teamname" data-team="Fredrikstad" role="button" tabindex="0" title="Følg Fredrikstad"><span class="lg">Fredrikstad</span><span class="sm"> FFK</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b></span><b class="form5" title="3 av 15 poeng i de fem siste">2,0</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Fredrikstad" class=""><td class="pos">9</td><td class="team"><span class="teamname" data-team="Fredrikstad" role="button" tabindex="0" title="Følg Fredrikstad"><span class="lg">Fredrikstad</span><span class="sm"> FFK</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
       <td class="hide-s">9</td><td class="hide-s">7</td><td class="hide-s">13</td><td class="hide-s">36-51</td>
       <td class="gd hide-diff">-15</td><td class="pts" title="34 poeng nå. Maks mulig sluttsum: 37.">34</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Fredrikstad" title="4,4 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,4 av 10 for Fredrikstad. Vis styrkegrafen.">4,4</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="5 av 15 poeng i de fem siste">3,3</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="KFUM Oslo" class=""><td class="pos">10</td><td class="team"><span class="teamname" data-team="KFUM Oslo" role="button" tabindex="0" title="Følg KFUM Oslo"><span class="lg">KFUM Oslo</span><span class="sm"> KFUM</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="5 av 15 poeng i de fem siste">3,3</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="KFUM Oslo" class=""><td class="pos">10</td><td class="team"><span class="teamname" data-team="KFUM Oslo" role="button" tabindex="0" title="Følg KFUM Oslo"><span class="lg">KFUM Oslo</span><span class="sm"> KFUM</span></span><span class="badge safe" title="Sikret plass: kan verken rykke ned eller havne i kvalik." role="button" tabindex="0" aria-label="Sikret plass: kan verken rykke ned eller havne i kvalik."><span class="bi" aria-hidden="true"></span><span class="bt">Sikret plass</span></span></td><td class="spilt">29</td>
       <td class="hide-s">9</td><td class="hide-s">7</td><td class="hide-s">13</td><td class="hide-s">38-57</td>
       <td class="gd hide-diff">-19</td><td class="pts" title="34 poeng nå. Maks mulig sluttsum: 37.">34</td>
       <td class="formcol"><button type="button" class="formbox red" data-team="KFUM Oslo" title="4,0 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,0 av 10 for KFUM Oslo. Vis styrkegrafen.">4,0</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b></span><b class="form5" title="4 av 15 poeng i de fem siste">2,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Vålerenga" class=""><td class="pos">11</td><td class="team"><span class="teamname" data-team="Vålerenga" role="button" tabindex="0" title="Følg Vålerenga"><span class="lg">Vålerenga</span><span class="sm"> VIF</span></span><span class="badge"></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b></span><b class="form5" title="4 av 15 poeng i de fem siste">2,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Vålerenga" class=""><td class="pos">11</td><td class="team"><span class="teamname" data-team="Vålerenga" role="button" tabindex="0" title="Følg Vålerenga"><span class="lg">Vålerenga</span><span class="sm"> VIF</span></span><span class="badge"></span></td><td class="spilt">29</td>
       <td class="hide-s">9</td><td class="hide-s">6</td><td class="hide-s">14</td><td class="hide-s">49-59</td>
       <td class="gd hide-diff">-10</td><td class="pts" title="33 poeng nå. Maks mulig sluttsum: 36.">33</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Vålerenga" title="4,6 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,6 av 10 for Vålerenga. Vis styrkegrafen.">4,6</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="4 av 15 poeng i de fem siste">2,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="HamKam" class=""><td class="pos">12</td><td class="team"><span class="teamname" data-team="HamKam" role="button" tabindex="0" title="Følg HamKam"><span class="lg">HamKam</span><span class="sm"> HamKam</span></span><span class="badge"></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="4 av 15 poeng i de fem siste">2,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">&lt;1 %</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="HamKam" class=""><td class="pos">12</td><td class="team"><span class="teamname" data-team="HamKam" role="button" tabindex="0" title="Følg HamKam"><span class="lg">HamKam</span><span class="sm"> HamKam</span></span><span class="badge"></span></td><td class="spilt">29</td>
       <td class="hide-s">8</td><td class="hide-s">8</td><td class="hide-s">13</td><td class="hide-s">41-58</td>
       <td class="gd hide-diff">-17</td><td class="pts" title="32 poeng nå. Maks mulig sluttsum: 35.">32</td>
       <td class="formcol"><button type="button" class="formbox red" data-team="HamKam" title="3,9 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 3,9 av 10 for HamKam. Vis styrkegrafen.">3,9</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="6 av 15 poeng i de fem siste">4,0</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Sandefjord" class="cut"><td class="pos">13</td><td class="team"><span class="teamname" data-team="Sandefjord" role="button" tabindex="0" title="Følg Sandefjord"><span class="lg">Sandefjord</span><span class="sm"> Sandefjord</span></span><span class="badge"></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="D" title="Uavgjort"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="6 av 15 poeng i de fem siste">4,0</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-mid vik-3">34 %</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Sandefjord" class="cut"><td class="pos">13</td><td class="team"><span class="teamname" data-team="Sandefjord" role="button" tabindex="0" title="Følg Sandefjord"><span class="lg">Sandefjord</span><span class="sm"> Sandefjord</span></span><span class="badge"></span></td><td class="spilt">29</td>
       <td class="hide-s">7</td><td class="hide-s">10</td><td class="hide-s">12</td><td class="hide-s">38-46</td>
       <td class="gd hide-diff">-8</td><td class="pts" title="31 poeng nå. Maks mulig sluttsum: 34.">31</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Sandefjord" title="4,4 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,4 av 10 for Sandefjord. Vis styrkegrafen.">4,4</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="7 av 15 poeng i de fem siste">4,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Kristiansund" class="playoff"><td class="pos">14</td><td class="team"><span class="teamname" data-team="Kristiansund" role="button" tabindex="0" title="Følg Kristiansund"><span class="lg">Kristiansund</span><span class="sm"> KBK</span></span><span class="badge"></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b><b class="D" title="Uavgjort"></b></span><b class="form5" title="7 av 15 poeng i de fem siste">4,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-mid vik-3">13 %</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Kristiansund" class="playoff"><td class="pos">14</td><td class="team"><span class="teamname" data-team="Kristiansund" role="button" tabindex="0" title="Følg Kristiansund"><span class="lg">Kristiansund</span><span class="sm"> KBK</span></span><span class="badge"></span></td><td class="spilt">29</td>
       <td class="hide-s">8</td><td class="hide-s">6</td><td class="hide-s">15</td><td class="hide-s">36-55</td>
       <td class="gd hide-diff">-19</td><td class="pts" title="30 poeng nå. Maks mulig sluttsum: 33.">30</td>
       <td class="formcol"><button type="button" class="formbox red" data-team="Kristiansund" title="4,0 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,0 av 10 for Kristiansund. Vis styrkegrafen.">4,0</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b></span><b class="form5" title="10 av 15 poeng i de fem siste">6,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-zero">–</td></tr><tr data-team="Aalesund" class="ned"><td class="pos">15</td><td class="team"><span class="teamname" data-team="Aalesund" role="button" tabindex="0" title="Følg Aalesund"><span class="lg">Aalesund</span><span class="sm"> Aalesund</span></span><span class="badge relegated" title="Rykket ned: kan ikke berge plassen." role="button" tabindex="0" aria-label="Rykket ned: kan ikke berge plassen."><span class="bi" aria-hidden="true"></span><span class="bt">Rykket ned</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b></span><b class="form5" title="10 av 15 poeng i de fem siste">6,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-hi vik-3">53 %</td><td class="odds ned pc-zero vik-1">–</td></tr><tr data-team="Aalesund" class="ned"><td class="pos">15</td><td class="team"><span class="teamname" data-team="Aalesund" role="button" tabindex="0" title="Følg Aalesund"><span class="lg">Aalesund</span><span class="sm"> Aalesund</span></span><span class="badge relegated" title="Rykket ned: kan ikke berge plassen." role="button" tabindex="0" aria-label="Rykket ned: kan ikke berge plassen."><span class="bi" aria-hidden="true"></span><span class="bt">Rykket ned</span></span></td><td class="spilt">29</td>
       <td class="hide-s">5</td><td class="hide-s">10</td><td class="hide-s">14</td><td class="hide-s">51-70</td>
       <td class="gd hide-diff">-19</td><td class="pts" title="25 poeng nå. Maks mulig sluttsum: 28.">25</td>
       <td class="formcol"><button type="button" class="formbox yellow" data-team="Aalesund" title="4,3 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 4,3 av 10 for Aalesund. Vis styrkegrafen.">4,3</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b></span><b class="form5" title="1 av 15 poeng i de fem siste">0,7</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-hi">100 %</td></tr><tr data-team="Start" class="ned"><td class="pos">16</td><td class="team"><span class="teamname" data-team="Start" role="button" tabindex="0" title="Følg Start"><span class="lg">Start</span><span class="sm"> Start</span></span><span class="badge relegated" title="Rykket ned: kan ikke berge plassen." role="button" tabindex="0" aria-label="Rykket ned: kan ikke berge plassen."><span class="bi" aria-hidden="true"></span><span class="bt">Rykket ned</span></span></td><td class="spilt">29</td>
+      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="D" title="Uavgjort"></b><b class="L" title="Tap"></b><b class="L" title="Tap"></b></span><b class="form5" title="1 av 15 poeng i de fem siste">0,7</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-hi vik-1">100 %</td></tr><tr data-team="Start" class="ned"><td class="pos">16</td><td class="team"><span class="teamname" data-team="Start" role="button" tabindex="0" title="Følg Start"><span class="lg">Start</span><span class="sm"> Start</span></span><span class="badge relegated" title="Rykket ned: kan ikke berge plassen." role="button" tabindex="0" aria-label="Rykket ned: kan ikke berge plassen."><span class="bi" aria-hidden="true"></span><span class="bt">Rykket ned</span></span></td><td class="spilt">29</td>
       <td class="hide-s">7</td><td class="hide-s">4</td><td class="hide-s">18</td><td class="hide-s">31-66</td>
       <td class="gd hide-diff">-35</td><td class="pts" title="25 poeng nå. Maks mulig sluttsum: 28.">25</td>
       <td class="formcol"><button type="button" class="formbox red" data-team="Start" title="3,8 av 10. Uendret siden forrige modelloppdatering. Trykk for styrkegrafen." aria-label="Styrke 3,8 av 10 for Start. Vis styrkegrafen.">3,8</button></td>
-      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="6 av 15 poeng i de fem siste">4,0</b></td><td class="odds gull hide-xs pc-zero">–</td><td class="odds p3 pc-zero">–</td><td class="odds ned pc-hi">100 %</td></tr><!-- /STATISK-TABELL --></tbody>
+      <td class="hide-s form5col"><span class="form"><b class="L" title="Tap"></b><b class="L" title="Tap"></b><b class="W" title="Seier"></b><b class="W" title="Seier"></b><b class="L" title="Tap"></b></span><b class="form5" title="6 av 15 poeng i de fem siste">4,0</b></td><td class="odds gull pc-zero vik-4">–</td><td class="odds p3 pc-zero vik-2">–</td><td class="odds kv pc-zero vik-3">–</td><td class="odds ned pc-hi vik-1">100 %</td></tr><!-- /STATISK-TABELL --></tbody>
       </table>
         </div>
         <div class="badge-tip" id="badgeTip" hidden></div>
@@ -1724,9 +1768,16 @@ const LEAGUE = {
      title: 'Sannsynlighet for å vinne serien. Klikk for å sortere.'},
     {key: 'europa', head: 'Topp 4', card: 'Topp 4', cls: 'p3',
      title: 'Sannsynlighet for 1. til 4. plass, altså Champions League- eller Conference League-kvalifisering. Europa kan også nås gjennom cupen, og det er ikke med i tallet. Klikk for å sortere.'},
+    // Kvalik (14. plass) som egen kolonne (7.12.2026), bare i tabellen: ikke
+    // i delingsbildet (bilde: false) og uten egen boks.
+    {key: 'kvalik', head: 'Kvalik', cls: 'kv', bilde: false,
+     title: 'Sannsynlighet for 14. plass og kvalik. Klikk for å sortere.'},
     {key: 'ned', head: 'Nedrykk', headSm: 'Nedr.', card: 'Nedrykk', cls: 'ned', side: 'hvem-rykker-ned',
      title: 'Sannsynlighet for 15. eller 16. plass. Kvalik på 14. plass er ikke regnet med. Klikk for å sortere.'},
   ],
+  // Sonekolonner som viker på smale skjermer (tilpassKolonner, 7.12.2026).
+  // OBOS har det ikke: der viker Opprykk under 340 px (hide-xs) som før.
+  tilpassKolonner: true,
   // Sonene spørsmålene og lagboksen bruker. lo/hi er plasseringer; boundary er
   // siste plass som verken gir kvalik eller nedrykk. Ord i svarene:
   //   decided  "For X er ___ som regel avgjort innen runde N" (ellers label)
@@ -1817,6 +1868,14 @@ const zoneRange = key => { const z = LEAGUE.zones[key]; return z ? [z.lo, z.hi] 
 // ==== SLUTT PÅ LIGAINNSTILLINGER ===========================================
 // Tabellkolonnenes nøkler er korte ('ned'), sonenes er fulle ('nedrykk').
 const COL_ZONE = {gull: 'gull', europa: 'europa', ned: 'nedrykk'};
+// Sonekolonnene i tabellen, fra LEAGUE.cols (7.12.2026): Eliteserien har
+// Gull, Topp 4, Kvalik og Nedrykk, OBOS Opprykk, Topp 6 og Nedrykk. Cellene og
+// overskriftene bygges herfra, så OBOS-tabellen er som før.
+const kolHeaderId = key => `${key}Header`;
+const LAV_FORST = new Set(['ned', 'kvalik']); // sorteres med lavest først ved første klikk, som Nedrykk
+function soneCeller(hh){
+  return LEAGUE.cols.map(c=>`<td class="odds ${c.cls}${c.key==='gull' && !LEAGUE.tilpassKolonner ? ' hide-xs' : ''}${hh ? ' hh' : ''}"></td>`).join('');
+}
 // ENESTE stedet en sonesannsynlighet regnes ut fra fordelingen. Plasseringene
 // kommer fra LEAGUE, aldri fra tall i koden: "topp 4" i Eliteserien og "topp 6"
 // i OBOS er samme kolonne, men ulike plasseringer, og en hardkodet d[0]+..+d[3]
@@ -2064,7 +2123,7 @@ function applyDrift(arr, base, i, delta, cap){
 const MAX_LAMBDA_LOG = Math.log(6);
 let LIVE = null; // {att,con,ha,hc} i TI-indeksrekkefølge — kopi av MODEL, oppdatert av alle låste resultater i inneværende scenario, med flat FORM_K. Den ENE tilstanden: Styrke-kolonnen, sannsynlighetene, simuleringen og svarene leser alle denne.
 let tableSort = null; // null = standings-rekkefølge, ellers {key:'form'|'gull'|'europa'|'ned', dir:1|-1}
-const PROB_KEYS = ['gull','europa','ned'];
+const PROB_KEYS = LEAGUE.cols.map(c=>c.key);
 // Sannsynlighet for sonen fra siste simulering (lastMC: sjanse per sluttplass).
 function probOf(team,key){
   const d = typeof lastMC!=='undefined' && lastMC && lastMC[team];
@@ -2148,9 +2207,24 @@ function statiskeDeler(){
 }
 function applyLeagueToDom(){
   buildLeagueMenu();
-  const hdr = {gull:'gullHeader', europa:'europaHeader', ned:'nedHeader'};
+  // Overskriftene følger LEAGUE.cols: de som mangler (Kvalik før tekster.json
+  // har fått den, 7.12.2026), lages på plass, og de ligaen ikke har, fjernes.
+  ['gull', 'europa', 'kvalik', 'ned'].forEach(k=>{
+    const el = document.getElementById(kolHeaderId(k));
+    if(el && !LEAGUE.cols.some(c=>c.key===k)) el.remove();
+  });
+  LEAGUE.cols.forEach((c, i)=>{
+    if(document.getElementById(kolHeaderId(c.key))) return;
+    const th = document.createElement('th');
+    th.className = 'sortable hh'; th.id = kolHeaderId(c.key); th.dataset.sort = c.key;
+    const etter = LEAGUE.cols.slice(i+1).map(x=>document.getElementById(kolHeaderId(x.key))).find(Boolean);
+    const foran = LEAGUE.cols.slice(0, i).map(x=>document.getElementById(kolHeaderId(x.key))).filter(Boolean).pop();
+    if(etter) etter.before(th); else if(foran) foran.after(th);
+  });
+  const gh = document.getElementById('gullHeader');
+  if(gh) gh.classList.toggle('hide-xs', !LEAGUE.tilpassKolonner);
   LEAGUE.cols.forEach(c=>{
-    const el = document.getElementById(hdr[c.key]);
+    const el = document.getElementById(kolHeaderId(c.key));
     if(!el) return;
     el.innerHTML = SORT_LABELS[c.key];
     el.title = c.title;
@@ -2172,12 +2246,12 @@ function applyLeagueToDom(){
   document.querySelectorAll('[data-league-name]').forEach(el=>{ el.textContent = LEAGUE.name; });
 }
 function updateSortHeaders(){
-  const hdr = {form:'formHeader', gull:'gullHeader', europa:'europaHeader', ned:'nedHeader'};
+  const hdr = Object.assign({form:'formHeader'}, Object.fromEntries(LEAGUE.cols.map(c=>[c.key, kolHeaderId(c.key)])));
   Object.keys(hdr).forEach(k=>{
     const el = document.getElementById(hdr[k]); if(!el) return;
     const on = !!(tableSort && tableSort.key===k);
     // Pil: ▼ = høyeste verdi først, ▲ = laveste først. Nedrykk starter med LAVEST først.
-    el.innerHTML = SORT_LABELS[k] + (on ? (((tableSort.dir===1)===(k!=='ned')) ? ' ▼' : ' ▲') : '');
+    el.innerHTML = SORT_LABELS[k] + (on ? (((tableSort.dir===1)===!LAV_FORST.has(k)) ? ' ▼' : ' ▲') : '');
     el.classList.toggle('active', on);
   });
 }
@@ -2193,10 +2267,10 @@ function compareForSort(a,b,sort){
     : sort.key==='form5' ? Math.round((x.form5==null?-1:x.form5)*100)
     : Math.round(probOf(x.name,sort.key)*100);
   let d = v(b)-v(a);
-  if(sort.key==='ned') d = -d;
+  if(LAV_FORST.has(sort.key)) d = -d;
   return sort.dir*d || a.pos-b.pos;
 }
-const SORT_NOTE = {form:'styrke', form5:'form', gull:'gullsjanse', europa:'europasjanse', ned:'nedrykkssjanse'};
+const SORT_NOTE = {form:'styrke', form5:'form', gull:'gullsjanse', europa:'europasjanse', kvalik:'kvaliksjanse', ned:'nedrykkssjanse'};
 function cycleSort(key){
   if(!tableSort || tableSort.key!==key) tableSort={key,dir:1};
   else if(tableSort.dir===1) tableSort={key,dir:-1};
@@ -2352,8 +2426,11 @@ document.querySelectorAll('.wrap > .leftcol, .wrap > .rightcol, .tblzone, .follo
 document.getElementById('formHeader').addEventListener('click', ()=> cycleSort('form'));
 document.getElementById('form5Header').addEventListener('click', ()=> cycleSort('form5'));
 document.getElementById('sortNote').addEventListener('click', e=>{ if(e.target.closest('#unsortBtn')){ tableSort=null; render(); } });
-['gullHeader','europaHeader','nedHeader'].forEach(id=>{
-  document.getElementById(id).addEventListener('click', e=> cycleSort(e.currentTarget.dataset.sort));
+// Delegert på thead: Kvalik-overskriften kan bli laget etter at dette kjører
+// (applyLeagueToDom, når den statiske regionen ikke har den ennå).
+document.querySelector('#tbl thead').addEventListener('click', e=>{
+  const th = e.target.closest('th[data-sort]');
+  if(th && PROB_KEYS.includes(th.dataset.sort)) cycleSort(th.dataset.sort);
 });
 document.querySelector('#tbl tbody').addEventListener('click', e=>{
   const bd=e.target.closest('.badge');
@@ -3946,8 +4023,69 @@ function sjanseCelle(v, s){
   v = medStatus(v, s);
   return {tekst:s===-1 ? '–' : pctTxt(v, s), cls:v<0.005 ? 'pc-zero' : v>=0.5 ? 'pc-hi' : 'pc-mid'};
 }
+// KOLONNER SOM VIKER (7.12.2026, Eliteserien: LEAGUE.tilpassKolonner). På PC
+// står alle sonekolonnene. Får de ikke plass uten sidelengs rulling, skjules
+// de én og én, i denne rekkefølgen:
+//   1. kolonner som er avgjort for alle lagene (bare «100 %» og «–»),
+//   2. med et lag valgt: soner laget ikke lenger kan nå (de det kan nå, står),
+//   3. ellers fast: Kvalik, Nedrykk, Topp 4, Gull.
+// Bare i mobiloppsettet (til og med 640 px); der teller også et lagnavn som
+// går over to linjer som at de ikke får plass, så lenge mer enn tre står
+// (reviewer 7.12.). Over 640 px
+// skjules ingen (stilarket gir plass, også med fast rullefelt).
+// Kolonnene står i samme rekkefølge fra venstre; de skjules bare. Hver celle
+// får klassen vik-N (N = nummer i rekkefølgen), og tabellen skjul-K (de K
+// første skjult). Uten JS (den statiske tabellen) skjuler stilarket vik-1
+// der målingen viser at fire ikke får plass (#tbl:not(.tilpasset)).
+const KOL_VIKE_FAST = ['kvalik', 'ned', 'europa', 'gull'];
+// Rekkefølgen kolonnene viker i. avgjort: kolonner avgjort for alle lagene;
+// kanNaa: sonene det valgte laget kan nå (null uten lag).
+function kolonneRekkefolge(nokler, avgjort, kanNaa){
+  const fast = KOL_VIKE_FAST.filter(k=>nokler.includes(k)).concat(nokler.filter(k=>!KOL_VIKE_FAST.includes(k)));
+  const forst = fast.filter(k=>avgjort.has(k)), rest = fast.filter(k=>!avgjort.has(k));
+  return kanNaa ? forst.concat(rest.filter(k=>!kanNaa.has(k)), rest.filter(k=>kanNaa.has(k))) : forst.concat(rest);
+}
+function kolonneVikeOrden(team){
+  const rader = [...document.querySelectorAll('#tbl tbody tr')], nokler = LEAGUE.cols.map(c=>c.key);
+  const avgjort = new Set(LEAGUE.cols.filter(c=>rader.length && rader.every(tr=>{
+    const el = tr.querySelector(`td.odds.${c.cls}`), t = el ? el.textContent.trim() : '';
+    return t==='100 %' || t==='–';
+  })).map(c=>c.key));
+  const kanNaa = team && TEAMS.includes(team) ? new Set(nokler.filter(k=>soneStatus(team, k)!==-1)) : null;
+  return kolonneRekkefolge(nokler, avgjort, kanNaa);
+}
+function tilpassKolonner(){
+  if(!LEAGUE.tilpassKolonner) return;
+  const tbl = document.getElementById('tbl'), wrap = tbl && tbl.closest('.tblwrap');
+  if(!wrap) return;
+  const orden = kolonneVikeOrden(SELECTED_TEAM);
+  orden.forEach((k, i)=>{
+    const c = LEAGUE.cols.find(x=>x.key===k), celler = [document.getElementById(kolHeaderId(k)), ...tbl.querySelectorAll(`tbody td.odds.${c.cls}`)];
+    celler.forEach(el=>{ if(!el) return; [...el.classList].filter(x=>/^vik-\d$/.test(x)).forEach(x=>el.classList.remove(x)); el.classList.add(`vik-${i+1}`); });
+  });
+  const skjul = n => { [...tbl.classList].filter(x=>/^skjul-\d$/.test(x)).forEach(x=>tbl.classList.remove(x)); if(n) tbl.classList.add(`skjul-${n}`); };
+  tbl.classList.add('tilpasset');
+  skjul(0);
+  if(!matchMedia('(max-width:640px)').matches) return;
+  // Lagcellen på to linjer: bitene i den (navn, merke, pil) overlapper ikke i høyden.
+  const toLinjer = ()=>[...tbl.querySelectorAll('tbody td.team')].some(td=>{
+    const r = [...td.children].flatMap(e=>[...e.getClientRects()]);
+    return r.length > 1 && Math.max(...r.map(x=>x.top)) >= Math.min(...r.map(x=>x.bottom));
+  });
+  // Minst én sonekolonne står. Målt 7.12.2026: tre eller fire får plass fra 320 px.
+  // To linjer teller bare så lenge mer enn tre står: med tre går et langt navn
+  // med merke og pil over to linjer ved 340 px, som før Kvalik kom.
+  let n = 0;
+  while(n < orden.length - 1 && (wrap.scrollWidth > wrap.clientWidth + 0.5 || (orden.length - n > 3 && toLinjer()))){ n++; skjul(n); }
+}
+let tilpassVenter = false;
+window.addEventListener('resize', ()=>{
+  if(tilpassVenter) return;
+  tilpassVenter = true;
+  requestAnimationFrame(()=>{ tilpassVenter = false; tilpassKolonner(); });
+});
 function fillOdds(){
-  if(!lastMC) return;
+  if(!lastMC){ tilpassKolonner(); return; }
   renderQaButtons(); // spørsmål 1/2 sine knappetekster trenger lastMC (se qaTargetZone) -- oppdater så snart det er klart, ikke bare på neste fulle render()
   renderQaHighlight();
   // Linja under "Neste kamp" trenger lastMC på samme måte. Ved sidelasting
@@ -3957,8 +4095,8 @@ function fillOdds(){
   renderFaq();   // svarene henter tall fra lastMC
   document.querySelectorAll('#tbl tbody tr').forEach(tr=>{
     const t=tr.dataset.team, d=lastMC[t]; if(!d) return;
-    const g=tr.querySelector('td.gull'), a=tr.querySelector('td.p3'), b=tr.querySelector('td.ned');
-    [[g,'gull'],[a,'europa'],[b,'ned']].forEach(([cell,key])=>{
+    LEAGUE.cols.forEach(c=>{
+      const cell = tr.querySelector(`td.odds.${c.cls}`), key = c.key; if(!cell) return;
       const s = sjanseCelle(zoneSum(d,key), soneStatus(t,key));
       cell.textContent = s.tekst;
       ['pc-zero','pc-hi','pc-mid'].forEach(k=>cell.classList.toggle(k, k===s.cls));
@@ -3975,6 +4113,8 @@ function fillOdds(){
   // simuleringen. Uten dette kallet sto et merke som skulle vært skjult
   // (se badgeFor) igjen, fordi lastMC ikke fantes da merkene kom.
   applyBadgesToDom();
+  // Etter tallene og merkene: rekkefølgen og bredden avhenger av begge.
+  tilpassKolonner();
   const box=document.getElementById('odds'); if(!box || !SELECTED_TEAM) return;
   const d=lastMC[SELECTED_TEAM]; if(!d) return;
   const mx=Math.max(...d);
@@ -8714,7 +8854,7 @@ function render(){
       tr.innerHTML=`<td class="pos">${pos}</td><td class="team"><span class="teamname" data-team="${r.name}" role="button" tabindex="0" title="${r.name===SELECTED_TEAM?'Slutt å følge':'Følg'} ${r.name}"><span class="lg">${r.name}</span><span class="sm"> ${shortTeam(r.name)}</span></span><span class="badge"></span></td><td class="spilt">${r.p}</td>
         <td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td><td class="hide-s">${r.gf}-${r.ga}</td>
         <td class="gd hide-diff">${r.gd>0?'+':''}${r.gd}</td><td class="pts"${r.just?` title="${justTittel(r.pts, r.just)}"`:''}>${poengMedMerke(r.pts, r.just)}</td>
-        <td class="formcol hh"></td><td class="hide-s form5col">${femSisteHtml(somListe(r.results))}${form5Html(form5AvListe(somListe(r.results)), somListe(r.results))}</td><td class="odds gull hide-xs hh"></td><td class="odds p3 hh"></td><td class="odds ned hh"></td>`;
+        <td class="formcol hh"></td><td class="hide-s form5col">${femSisteHtml(somListe(r.results))}${form5Html(form5AvListe(somListe(r.results)), somListe(r.results))}</td>${soneCeller(true)}`;
       tb.appendChild(tr);
       return;
     }
@@ -8731,7 +8871,7 @@ function render(){
       <td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td><td class="hide-s">${r.gf}-${r.ga}</td>
       <td class="gd hide-diff">${r.gd>0?'+':''}${r.gd}</td><td class="pts" title="${r.just?justTittel(r.pts, r.just):`${r.pts} poeng nå.`} Maks mulig sluttsum: ${r.max}.">${poengMedMerke(r.pts, r.just)}</td>
       <td class="formcol"><button type="button" class="formbox ${formCls}" data-team="${r.name}" title="${f1(r.form)} av 10. ${changeTxt} Trykk for styrkegrafen." aria-label="Styrke ${f1(r.form)} av 10 for ${r.name}. Vis styrkegrafen.">${f1(r.form)}</button></td>
-      <td class="hide-s form5col">${femSisteHtml(r.femSiste)}${form5Html(r.form5, r.femSiste)}</td><td class="odds gull hide-xs"></td><td class="odds p3"></td><td class="odds ned"></td>`;
+      <td class="hide-s form5col">${femSisteHtml(r.femSiste)}${form5Html(r.form5, r.femSiste)}</td>${soneCeller(false)}`;
     tb.appendChild(tr);
   });
   applyBadgesToDom(); // viser cachen (tom første gang) med en gang, uten å vente
@@ -9201,7 +9341,7 @@ const BILDE_FASTE = {formLysGronn:'#7fb9a8', formLysGronnTekst:'#0d3327', gulTek
 
 function tabellVisning(){
   const viewIdx = viewRoundIdx(), naa = viewIdx===currentRoundIdx();
-  const kol = LEAGUE.cols.map(c=>({key:c.key, navn:c.head}));
+  const kol = LEAGUE.cols.filter(c=>c.bilde!==false).map(c=>({key:c.key, navn:c.head}));
   let rader, lagtInn;
   if(naa){
     const {rows} = compute();

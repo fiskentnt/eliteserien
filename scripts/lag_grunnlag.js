@@ -166,7 +166,8 @@ async function hentTekster(page) {
     try { const k = keymatchFra(await qaKeyRoundData()); if (k) viktigste = {banner: k.banner, runde: k.round, sone: k.zone}; } catch (e) {}
     // navn: kolonnen; sone: sonens eget navn i setningene ("direkte opprykk"
     // i OBOS, ikke "opprykk"); tittel: forklaringen på kolonnen.
-    const kolonner = ['gull', 'europa', 'ned'].map(key => { const c = LEAGUE.cols.find(x => x.key === key) || {};
+    // Sonekolonnene fra LEAGUE.cols (7.12.2026): Eliteserien har også Kvalik.
+    const kolonner = LEAGUE.cols.map(c => c.key).map(key => { const c = LEAGUE.cols.find(x => x.key === key) || {};
       const z = LEAGUE.zones[key === 'ned' ? 'nedrykk' : key] || {};
       return {key, navn: c.head, kort: c.headSm || null, sone: z.label || null, tittel: c.title || null}; });
     const tb = document.querySelector('#tbl tbody'), rad = Object.fromEntries(compute().rows.map(r => [r.name, r]));
@@ -193,7 +194,7 @@ async function hentTekster(page) {
       lag: TEAMS.length, kamper: terminliste.length, siste_runde: Math.max(...terminliste.map(m => m.round)), siste_dato: sisteDato,
       runder_siste_dato: [...new Set(terminliste.filter(m => m.date === sisteDato).map(m => m.round))].sort((a, b) => a - b)};
     // Tabellen som HTML, før noe lag velges under (valgt lag gir markering i radene).
-    const kolonnerHtml = ['gullHeader', 'europaHeader', 'nedHeader'].map(id => document.getElementById(id).outerHTML).join('\n          ');
+    const kolonnerHtml = LEAGUE.cols.map(c => document.getElementById(kolHeaderId(c.key)).outerHTML).join('\n          ');
     const raderHtml = tb.innerHTML;
     // Spørsmålssidene (fase 2): for toppsonen (gull; OBOS: direkte opprykk)
     // og nedrykk de aktuelle lagene (sikret, eller minst 1 % i tabellen,
@@ -254,7 +255,10 @@ async function hentTekster(page) {
     } finally { await velg(''); }
     return {status: GRUNNLAG_STATUS, sesonger: lastMCN, lag: TEAMS.length, viktigste,
       liga: {navn: LEAGUE.name, sesong: LEAGUE.season, ferdig: !matches.some(isEmpty)}, sporsmal, statisk, regler, lagTekst, tabell: {kolonner,
-      kolonner_html: kolonnerHtml, rader_html: raderHtml, rader}};
+      kolonner_html: kolonnerHtml, rader_html: raderHtml, rader,
+      // Sonekolonner som viker på smale skjermer (bare Eliteserien, 7.12.2026):
+      // lag_sider.py gir lagsidenes utsnitt samme regel. Står ikke for OBOS.
+      ...(LEAGUE.tilpassKolonner ? {tilpass: true} : {})}};
   });
 }
 function skrivTekster(t, laget, N) {
