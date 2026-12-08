@@ -50,14 +50,8 @@ function serve(){
   });
   return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
 }
-function chromePath(){
-  const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
-    '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
-  const f = c.find(x => fs.existsSync(x));
-  if(!f) throw new Error('Fant ikke Chrome (sett CHROME_PATH)');
-  return f;
-}
+// Chrome: scripts/chrome_valg.js (chrome-headless-shell lokalt, som før på Linux, 7.12.2026).
+const {chromeValg} = require('./chrome_valg.js');
 const les = f => { try{ return JSON.parse(fs.readFileSync(f, 'utf8')); }catch(e){ return null; } };
 const pst = v => Math.round(v * 100);
 
@@ -235,7 +229,7 @@ function kortHtml(tittel, hovedtall, undertekst, liga){
   fs.mkdirSync(UT, {recursive: true});
   const tilstand = les(TILSTAND) || {};
   const server = await serve(); const port = server.address().port;
-  const browser = await puppeteer.launch({executablePath: chromePath(), headless: 'new',
+  const browser = await puppeteer.launch({...chromeValg(),
     args: ['--no-sandbox', '--disable-setuid-sandbox']});
   const forslag = [], mangler = [];
   try{

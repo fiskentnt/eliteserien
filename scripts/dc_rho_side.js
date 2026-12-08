@@ -31,7 +31,9 @@ const VAR = (spes.length ? spes : ['I dag=-0.38', 'rho -0,04=-0.04']).map(s => {
   const [navn, rest] = s.split('='), [rho, rhoOdds, ch, ca] = rest.split(',');
   return {navn, rho: +rho, rhoOdds: rhoOdds === undefined || rhoOdds === '' ? null : +rhoOdds, c: ch ? [+ch, +ca] : null};
 });
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// Chrome: scripts/chrome_valg.js (chrome-headless-shell lokalt, 7.12.2026); CHROME som før overstyrer.
+if (process.env.CHROME && !process.env.CHROME_PATH) process.env.CHROME_PATH = process.env.CHROME;
+const {chromeValg} = require('./chrome_valg.js');
 
 const kilde = fs.readFileSync(path.join(ROT, liga, 'index.html'), 'utf8');
 const RHO_LINJE = 'const DC_RHO = -0.38;';
@@ -75,7 +77,7 @@ const maal = kamper => {
 
 srv.listen(0, '127.0.0.1', async () => {
   const port = srv.address().port;
-  const b = await puppeteer.launch({executablePath: CHROME, headless: 'new', protocolTimeout: 1800000});
+  const b = await puppeteer.launch({...chromeValg(), protocolTimeout: 1800000});
   const kjor = async (v, vi) => {
     const pg = await b.newPage();
     pg.on('pageerror', e => console.error(`${v.navn}: ${e.message}`));

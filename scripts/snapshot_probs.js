@@ -95,13 +95,9 @@ function serve() {
   return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
 }
 
-function chromePath() {
-  const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
-  const found = c.find(x => fs.existsSync(x));
-  if (!found) throw new Error('Fant ikke Chrome (sett CHROME_PATH)');
-  return found;
-}
+// Chrome: scripts/chrome_valg.js (chrome-headless-shell lokalt, som før på Linux, 7.12.2026).
+const {chromeValg, chromeSti} = require('./chrome_valg.js');
+const chromePath = chromeSti;
 
 (async () => {
   if (BARE_PREKICK) {
@@ -113,7 +109,7 @@ function chromePath() {
   const puppeteer = require('puppeteer-core');
   const server = await serve();
   const port = server.address().port;
-  const browser = await startChrome(puppeteer, {executablePath: chromePath(), headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox']});
+  const browser = await startChrome(puppeteer, {executablePath: chromePath(), ...chromeValg(), args: ['--no-sandbox', '--disable-setuid-sandbox']});
   try {
     const page = await browser.newPage();
     const errs = [];

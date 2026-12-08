@@ -69,13 +69,8 @@ if (TEST_N != null && !(Number.isInteger(TEST_N) && TEST_N > 0)) { console.error
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.woff2': 'font/woff2'};
 
-function chromePath() {
-  const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
-  const f = c.find(x => fs.existsSync(x));
-  if (!f) throw new Error('Fant ikke Chrome (sett CHROME_PATH)');
-  return f;
-}
+// Chrome: scripts/chrome_valg.js (chrome-headless-shell lokalt, som før på Linux, 7.12.2026).
+const {chromeValg} = require('./chrome_valg.js');
 
 // Filer serveren gir med annet innhold enn på disk (den nye grunnlagsfilen,
 // før den er skrevet).
@@ -292,7 +287,7 @@ function skrivBanner(key) {
   const puppeteer = require('puppeteer-core');
   const server = await serve();
   const port = server.address().port;
-  const browser = await puppeteer.launch({executablePath: chromePath(), headless: 'new', protocolTimeout: 3600000,
+  const browser = await puppeteer.launch({...chromeValg(), protocolTimeout: 3600000,
     args: ['--no-sandbox', '--disable-setuid-sandbox']});
   const feil = [];
   try {

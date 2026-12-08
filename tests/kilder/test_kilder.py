@@ -5599,6 +5599,174 @@ sjekk("run.sh og for_push.sh leser inn tests/puppeteer_sti.sh, og ingen bruker d
       and not any("tabellkalkulator-pp" in v for v in _kilde6.values())
       and all('".local/share/tabellkalkulator/pp"' in _kilde6[f] for f in ("scripts/frys_sesong.py", "scripts/sjekk_frosset.py")))
 
+print("\n=== Chrome-valget: CI som før, lokalt chrome-headless-shell med lav prioritet (7.12.2026) ===")
+# scripts/chrome_valg.js erstattet chromePath() i skriptene. På Linux (CI)
+# skal puppeteer få nøyaktig samme valg som før: samme sti, headless 'new',
+# ingen innpakning og ingen egen env. Referansen er chromePath() slik den sto
+# i lag_grunnlag.js, maal_grunnlag.js, lag_innlegg.js og snapshot_probs.js.
+_cv = r"""
+const fs = require('fs');
+const finnes = new Set();
+fs.existsSync = f => finnes.has(f);
+Object.defineProperty(process, 'platform', {value: process.argv[2]});
+const {chromeValg} = require(process.argv[1]);
+function chromePathFoer() {
+  const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
+  const f = c.find(x => fs.existsSync(x));
+  if (!f) throw new Error('Fant ikke Chrome (sett CHROME_PATH)');
+  return f;
+}
+const sortert = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));
+const prov = (navn, chromePath, filer) => {
+  finnes.clear(); filer.forEach(f => finnes.add(f));
+  if (chromePath === undefined) delete process.env.CHROME_PATH; else process.env.CHROME_PATH = chromePath;
+  let foer, naa, feilFoer = null, feilNaa = null;
+  const args = ['--no-sandbox', '--disable-setuid-sandbox'];
+  try { foer = {launch: {executablePath: chromePathFoer(), headless: 'new', protocolTimeout: 3600000, args},
+                snapshot: {executablePath: chromePathFoer(), headless: 'new', args}}; } catch (e) { feilFoer = 'feil'; }
+  try { naa = {launch: {...chromeValg(), protocolTimeout: 3600000, args},
+               snapshot: {executablePath: chromePathFoer(), ...chromeValg(), args}, nokler: Object.keys(chromeValg()).sort()}; } catch (e) { feilNaa = 'feil'; }
+  return {navn, likt: feilFoer ? feilFoer === feilNaa
+            : !feilNaa && sortert(foer.launch) === sortert(naa.launch) && sortert(foer.snapshot) === sortert(naa.snapshot),
+          nokler: naa && naa.nokler, sti: naa && naa.launch.executablePath, feilFoer, feilNaa};
+};
+const linux = process.argv[2] === 'linux';
+const ut = linux ? [
+  prov('CI: CHROME_PATH fra command -v google-chrome', '/usr/bin/google-chrome', ['/usr/bin/google-chrome', '/usr/bin/chromium']),
+  prov('CI: command -v ga tom streng, bare chromium finnes', '', ['/usr/bin/chromium']),
+  prov('CHROME_PATH peker på noe som ikke finnes', '/opt/borte/chrome', ['/usr/bin/google-chrome-stable']),
+  prov('uten CHROME_PATH, chromium-browser', undefined, ['/usr/bin/chromium-browser']),
+  prov('ingen Chrome i det hele tatt', undefined, []),
+] : (() => {
+  const r = [];
+  for (const [navn, sti] of [['app-pakke', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'], ['chs', '/x/chrome-headless-shell-mac-arm64/chrome-headless-shell']]) {
+    finnes.clear(); finnes.add(sti); process.env.CHROME_PATH = sti;
+    try { const v = chromeValg(); r.push({navn, sti: v.executablePath, headless: v.headless, bin: v.env && v.env.CHROME_LAV_BIN}); }
+    catch (e) { r.push({navn, feil: e.message}); }
+  }
+  return r;
+})();
+console.log(JSON.stringify(ut));
+"""
+import subprocess as _sub_cv
+_cv_fil = str(ROT / "scripts" / "chrome_valg.js")
+_r = _sub_cv.run(["node", "-e", _cv, _cv_fil, "linux"], capture_output=True, text=True)
+_cvl = json.loads(_r.stdout.strip() or "[]") if _r.returncode == 0 else []
+sjekk("Linux: puppeteer får samme sti, headless 'new' og samme argumenter som før i alle fem tilfellene (også ingen Chrome: feiler som før)",
+      len(_cvl) == 5 and all(x["likt"] for x in _cvl), _r.stdout + _r.stderr[-400:])
+sjekk("Linux: chromeValg gir bare executablePath og headless (ingen innpakning, ingen egen env)",
+      len(_cvl) == 5 and all(x["nokler"] == ["executablePath", "headless"] for x in _cvl[:4])
+      and [x["sti"] for x in _cvl[:4]] == ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/google-chrome-stable", "/usr/bin/chromium-browser"],
+      str(_cvl))
+_r = _sub_cv.run(["node", "-e", _cv, _cv_fil, "darwin"], capture_output=True, text=True)
+_cvm = {x["navn"]: x for x in json.loads(_r.stdout.strip() or "[]")} if _r.returncode == 0 else {}
+sjekk("macOS: en app-pakke (Google Chrome.app) nektes, den tar fokus",
+      "tar fokus" in _cvm.get("app-pakke", {}).get("feil", ""), str(_cvm))
+sjekk("macOS: chrome-headless-shell startes i modus 'shell' gjennom scripts/chrome_lav.sh",
+      _cvm.get("chs", {}).get("headless") == "shell" and str(_cvm.get("chs", {}).get("sti", "")).endswith("/scripts/chrome_lav.sh")
+      and _cvm.get("chs", {}).get("bin") == "/x/chrome-headless-shell-mac-arm64/chrome-headless-shell", str(_cvm))
+import re as _re_cv
+_cv_kilder = {f: (ROT / f).read_text("utf-8") for f in ("tests/regression.js", "tests/kilder/les_side.js", "scripts/lag_grunnlag.js",
+              "scripts/maal_grunnlag.js", "scripts/lag_innlegg.js", "scripts/snapshot_probs.js", "scripts/dc_rho_side.js")}
+_cv_app = [f for f, t in _cv_kilder.items() for l in t.splitlines() if "Google Chrome.app" in l and not l.strip().startswith(("//", "*"))]
+sjekk("alle sju som starter Chrome, bruker chromeValg(), og ingen har en hardkodet sti til Google Chrome.app",
+      all("...chromeValg()" in t and "require(" in t and "chrome_valg.js" in t for t in _cv_kilder.values()) and not _cv_app, str(_cv_app))
+sjekk("run.sh og for_push.sh leser inn tests/chrome_sti.sh etter puppeteer_sti.sh",
+      all(". tests/chrome_sti.sh || exit 1" in _kilde6[f] and _kilde6[f].index(". tests/puppeteer_sti.sh") < _kilde6[f].index(". tests/chrome_sti.sh")
+          for f in ("tests/run.sh", "tests/for_push.sh")))
+
+# chrome_lav.sh: exec (samme prosess-ID, lav prioritet), og vakten stopper
+# programmet når den som startet det, drepes med kill -9. Bare på macOS
+# (der chrome_valg.js bruker den); /bin/sleep står for Chrome, og et unikt tall i argumentene
+# gjør at vi bare ser våre egne prosesser.
+import os as _os_cv, time as _t_cv, signal as _sig_cv
+if sys.platform == "darwin":
+    _lav = str(ROT / "scripts" / "chrome_lav.sh")
+    def _lav_rester(merke):
+        return _sub_cv.run(["pgrep", "-f", merke], capture_output=True, text=True).stdout.split()
+    def _lav_vent_borte(merke, sek):
+        slutt = _t_cv.time() + sek
+        while _t_cv.time() < slutt and _lav_rester(merke):
+            _t_cv.sleep(0.2)
+        return _lav_rester(merke)
+    # Forelderen starter chrome_lav.sh som puppeteer gjør (egen prosessgruppe).
+    _foreldre = ("import subprocess,sys,os; p=subprocess.Popen([sys.argv[1], sys.argv[2]], start_new_session=True,"
+                 " env={**os.environ, 'CHROME_LAV_BIN': '/bin/sleep'}); print(p.pid, flush=True); p.wait()")
+    _merke = "300.71" + str(_os_cv.getpid() % 1000)
+    _f = _sub_cv.Popen([sys.executable, "-c", _foreldre, _lav, _merke], stdout=_sub_cv.PIPE, text=True)
+    _barn = int(_f.stdout.readline())
+    _t_cv.sleep(0.5)
+    _ps = _sub_cv.run(["ps", "-o", "comm=,nice=", "-p", str(_barn)], capture_output=True, text=True).stdout.split()
+    # nice -n 10 er relativt: kjøres testene selv under nice, blir det mer
+    # (reviewer 7.12.). Ventet verdi er vår egen + 10, høyst 20.
+    _nice_vent = str(min(20, _os_cv.nice(0) + 10))
+    sjekk(f"chrome_lav.sh bruker exec: programmet har skriptets prosess-ID og nice 10 over testen ({_nice_vent})",
+          len(_ps) == 2 and _ps[0].endswith("sleep") and _ps[1] == _nice_vent, str(_ps))
+    sjekk("chrome_lav.sh bruker ikke taskpolicy (gjorde Chrome for treg for regresjonen, 8.12.)",
+          "taskpolicy" not in "\n".join(l for l in Path(_lav).read_text("utf-8").splitlines() if not l.lstrip().startswith("#")))
+    _os_cv.kill(_f.pid, _sig_cv.SIGKILL); _f.wait()
+    _igjen = _lav_vent_borte(_merke, 8)
+    sjekk("forelderen drept med kill -9: vakten stopper programmet, og ingenting ligger igjen etter 8 sekunder", not _igjen, str(_igjen))
+    if _igjen:
+        for p in _igjen:
+            try: _os_cv.kill(int(p), _sig_cv.SIGKILL)
+            except Exception: pass
+    # Programmet avslutter mens forelderen lever videre (som når Chrome lukkes
+    # og testen fortsetter): vakten skal gå ut på grunn av programmet, ikke
+    # vente på forelderen (reviewer 7.12.). Forelderen sover 6 s etter wait().
+    _merke2 = "1.43" + str(_os_cv.getpid() % 1000)
+    _f2 = _sub_cv.Popen([sys.executable, "-c", _foreldre.replace("p.wait()", "p.wait(); import time; time.sleep(6)"), _lav, _merke2],
+                        stdout=_sub_cv.PIPE, text=True)
+    _f2.stdout.readline()
+    _slutt2 = _t_cv.time() + 4.5
+    _igjen2 = [p for p in _lav_rester(_merke2) if p != str(_f2.pid)]
+    while _igjen2 and _t_cv.time() < _slutt2:
+        _t_cv.sleep(0.2)
+        _igjen2 = [p for p in _lav_rester(_merke2) if p != str(_f2.pid)]
+    _lever2 = _f2.poll() is None
+    _f2.wait(timeout=15)
+    sjekk("programmet avslutter mens forelderen lever: vakten går ut av seg selv innen 3 s og ligger ikke igjen",
+          not _igjen2 and _lever2, f"igjen {_igjen2}, forelderen levde fortsatt: {_lever2}")
+else:
+    print("  (chrome_lav.sh: ikke macOS, prøvene hoppes over)")
+
+# tests/chrome_sti.sh: en halv henting (binærfila finnes, men starter ikke)
+# skal slettes og hentes på nytt, ikke godtas (reviewer 7.12.). Falsk node i
+# PATH: «install» lager en binærfil som svarer på --version, og logger kallet.
+if Path("/usr/bin/uname").exists() and _sub_cv.run(["uname"], capture_output=True, text=True).stdout.strip() == "Darwin":
+    import tempfile as _tf_cs, stat as _st_cs
+    def _cs_prov(binaer):
+        d = Path(_tf_cs.mkdtemp(prefix="chs_prove_"))
+        chs = d / "chs" / "chrome-headless-shell" / "mac_arm-158.0.8127.108" / "chrome-headless-shell-mac-arm64" / "chrome-headless-shell"
+        if binaer is not None:
+            chs.parent.mkdir(parents=True); chs.write_text(binaer); chs.chmod(0o755)
+            (chs.parent / "rest-av-forrige").write_text("x")
+        fb = d / "bin"; fb.mkdir()
+        (fb / "node").write_text(f"""#!/bin/sh
+echo "$*" >> "{d}/kall"
+case "$*" in
+  *require.resolve*) echo /falsk/lib/main.js ;;
+  *install*) mkdir -p "{chs.parent}"; printf '#!/bin/sh\necho Chrome-Headless-Shell 158\n' > "{chs}"; chmod +x "{chs}" ;;
+esac
+""")
+        (fb / "node").chmod(0o755)
+        env = {k: v for k, v in _os_cv.environ.items() if k != "CHROME_PATH"}
+        env.update(TABELLKALKULATOR_CHS=str(d / "chs"), PATH=f"{fb}:{env['PATH']}")
+        r = _sub_cv.run(["sh", "-c", '. tests/chrome_sti.sh; echo "CP=$CHROME_PATH"'], cwd=ROT, env=env, capture_output=True, text=True)
+        kall = (d / "kall").read_text().splitlines() if (d / "kall").exists() else []
+        cp = next((l[3:] for l in r.stdout.splitlines() if l.startswith("CP=")), "")
+        ok_bin = bool(cp) and _sub_cv.run([cp, "--version"], capture_output=True).returncode == 0
+        rest = (chs.parent / "rest-av-forrige").exists()
+        import shutil as _sh_cs; _sh_cs.rmtree(d, ignore_errors=True)
+        return kall, cp, ok_bin, rest, r.stdout + r.stderr
+    _k1, _cp1, _ok1, _rest1, _ut1 = _cs_prov("#!/bin/sh\nexit 1\n")
+    sjekk("chrome_sti.sh: halv henting (binærfila starter ikke) slettes og hentes på nytt, og CHROME_PATH peker på en som virker",
+          sum("install" in k for k in _k1) == 1 and _ok1 and not _rest1, f"{_k1} {_cp1} {_ok1} {_rest1} {_ut1[-300:]}")
+    _k2, _cp2, _ok2, _rest2, _ut2 = _cs_prov("#!/bin/sh\necho Chrome-Headless-Shell 158\n")
+    sjekk("chrome_sti.sh: hel installasjon brukes som den er, uten ny henting",
+          not any("install" in k for k in _k2) and _ok2 and _rest2, f"{_k2} {_cp2} {_ut2[-300:]}")
+
 # Hver suite vokter seg selv: en lekkasje herfra skal ikke vaere usynlig til
 # noen tilfeldigvis kjorer failsafe etterpaa.
 _vern.sjekk_urort(sjekk)

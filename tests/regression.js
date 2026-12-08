@@ -153,14 +153,8 @@ function ytterBrute(pts, kamper, lagene) {
   return Object.fromEntries(lagene.map((l, j) => [l, ut[j]]));
 }
 
-function chromePath() {
-  const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
-    '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
-  const found = c.find(x => fs.existsSync(x));
-  if (!found) throw new Error('Fant ikke Chrome. Sett CHROME_PATH.');
-  return found;
-}
+// Chrome for testene: scripts/chrome_valg.js (chrome-headless-shell lokalt, 7.12.2026).
+const {chromeValg} = require('../scripts/chrome_valg.js');
 
 // ---- liten testramme: samler feil i stedet for å stoppe ved første ----
 const results = [];
@@ -224,8 +218,7 @@ async function main() {
   const base = live ? `${origin.replace(/\/$/, '')}/eliteserien/`
                     : `http://127.0.0.1:${server.address().port}/eliteserien/`;
   if (live) console.log(`Tester den publiserte siden: ${origin}`);
-  const browser = await puppeteer.launch({executablePath: chromePath(), headless: 'new',
-    args: ['--no-sandbox', '--disable-setuid-sandbox']});
+  const browser = await puppeteer.launch({...chromeValg(), args: ['--no-sandbox', '--disable-setuid-sandbox']});
   const errors = [];
 
   const open = async (w = 1400, h = 900, url = base) => {

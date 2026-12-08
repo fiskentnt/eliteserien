@@ -23,20 +23,14 @@ function serve(rot){
   });
   return new Promise(r => s.listen(0,'127.0.0.1',()=>r(s)));
 }
-function chrome(){
-  const c = [process.env.CHROME_PATH,
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
-  const f = c.find(x => fs.existsSync(x));
-  if(!f) throw new Error('Fant ikke Chrome. Sett CHROME_PATH.');
-  return f;
-}
+// Chrome: scripts/chrome_valg.js (chrome-headless-shell lokalt, 7.12.2026).
+const {chromeValg} = require('../../scripts/chrome_valg.js');
 (async () => {
   const [rot, liga, ut] = process.argv.slice(2);
   if(!rot || !liga){ console.error('bruk: node les_side.js <rot> <liga-sti> [ut.json]'); process.exit(2); }
   const pp = require('puppeteer-core');
   const srv = await serve(rot);
-  const b = await pp.launch({executablePath: chrome(), headless: 'new',
-    args: ['--no-sandbox','--disable-setuid-sandbox']});
+  const b = await pp.launch({...chromeValg(), args: ['--no-sandbox','--disable-setuid-sandbox']});
   const pg = await b.newPage();
   const feil = [];
   pg.on('pageerror', e => feil.push(e.message));

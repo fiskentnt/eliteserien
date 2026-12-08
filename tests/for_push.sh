@@ -32,6 +32,8 @@ PY=python3
 # puppeteer-core: fast mappe utenfor den midlertidige, sjekket med require og
 # installert på nytt når den ikke kan lastes (tests/puppeteer_sti.sh).
 . tests/puppeteer_sti.sh || exit 1
+# chrome-headless-shell, så testene ikke tar fokus (tests/chrome_sti.sh, 7.12.2026).
+. tests/chrome_sti.sh || exit 1
 
 LOGG="${TMPDIR:-/tmp}/tabellkalkulator-for-push"
 mkdir -p "$LOGG"
