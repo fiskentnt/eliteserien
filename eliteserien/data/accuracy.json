@@ -1,61 +1,61 @@
 {
  "version": 1,
  "note": "Hvor godt tallene som ble lagret FØR avspark traff. Ingenting er regnet på nytt i etterkant. Skrevet av scripts/accuracy_log.py.",
- "updated": "2026-12-13T17:51:16+00:00",
- "n": 64,
+ "updated": "2026-12-13T18:02:11+00:00",
+ "n": 72,
  "fra": "2026-10-09",
- "til": "2026-12-06",
+ "til": "2026-12-13",
  "kilder": {
   "side": {
-   "n": 64,
-   "treff": 0.5,
-   "logloss": 0.9461
+   "n": 72,
+   "treff": 0.5139,
+   "logloss": 0.9245
   },
   "modell": {
-   "n": 64,
-   "treff": 0.5625,
-   "logloss": 0.9536
+   "n": 72,
+   "treff": 0.5556,
+   "logloss": 0.9425
   },
   "odds": {
-   "n": 64,
-   "treff": 0.5312,
-   "logloss": 0.9458
+   "n": 72,
+   "treff": 0.5556,
+   "logloss": 0.9207
   }
  },
  "kalibrering": [
   {
    "lo": 0.0,
    "hi": 0.2,
-   "n": 39,
-   "ventet": 0.1489,
-   "faktisk": 0.1282
+   "n": 47,
+   "ventet": 0.1453,
+   "faktisk": 0.1277
   },
   {
    "lo": 0.2,
    "hi": 0.4,
-   "n": 99,
-   "ventet": 0.2873,
-   "faktisk": 0.2727
+   "n": 107,
+   "ventet": 0.2867,
+   "faktisk": 0.2804
   },
   {
    "lo": 0.4,
    "hi": 0.6,
-   "n": 35,
-   "ventet": 0.4691,
-   "faktisk": 0.4857
+   "n": 40,
+   "ventet": 0.4698,
+   "faktisk": 0.45
   },
   {
    "lo": 0.6,
    "hi": 0.8,
-   "n": 17,
-   "ventet": 0.68,
-   "faktisk": 0.7647
+   "n": 18,
+   "ventet": 0.6837,
+   "faktisk": 0.7778
   },
   {
    "lo": 0.8,
    "hi": 1.0,
-   "n": 2,
-   "ventet": 0.8858,
+   "n": 4,
+   "ventet": 0.8494,
    "faktisk": 1.0
   }
  ]
