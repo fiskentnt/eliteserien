@@ -1728,6 +1728,125 @@ for _liga in ("eliteserien", "obos"):
         _ntf_l.hent, _ntf_l.ROT, _hl_l.KATALOG, oppdag_sesong.ROT = _e
         shutil.rmtree(_sb, ignore_errors=True)
 
+print("\n=== Frysingen når ligasiden har byttet til 2027-tabellen (22.12.2026) ===")
+# Brukerens spørsmål 22.12.: hindrer parse_tabell frysingen når ligasiden
+# viser 2027-tabellen? Nei: fetch_all fanger EsDataError fra parse_tabell og
+# gir {"feil": ...}; tabellkontroll.kontroller regner det som «ikke
+# sammenlignet» og beholder siste_like; frys_sesong.ikke_ferdig godtar den
+# siste vellykkede kontrollen så lenge resultatene og justeringene er
+# uendret. Det samme når tabellen kan leses, men gjelder en annen sesong
+# (annen_sesong), og når update_data stopper før kontrollen (FeilSesong,
+# ligasiden uten 2026-rader). Frysesteget går med always().
+# Eliteserien: siste kamp 13.12.2026, karenstiden ute 27.12. Grunnlaget er
+# den frosne 2026-mappa når den finnes, ellers dataene i eliteserien/data.
+import tabellkontroll as _tk_f, frys_sesong as _fs_f
+import io as _io_f, contextlib as _cl_f
+from datetime import datetime as _dt_f, timezone as _tz_f
+_LF = "eliteserien"
+_KILDE_F = (ROT / _LF / "2026" / "data") if (ROT / _LF / "2026" / "data" / "matches.json").exists() \
+    else (ROT / LIGAER[_LF]["data"])
+def _tabell27(side, bytt):
+    """Resultatsiden med tabellen byttet: alle tall 0 (plassen står), formen
+    tom og lagene i bytt skiftet ut. Kamplista på siden er urørt."""
+    tab = _ntf_l.TABELL_RE.search(side).group(0)
+    def _rad(mr):
+        r = _re_l.sub(r'<td class="table__form">.*?</td>', '<td class="table__form"></td>', mr.group(0), flags=_re_l.S)
+        n = [0]
+        def _null(mt):
+            n[0] += 1
+            return mt.group(0) if n[0] == 1 else "<td>0</td>"
+        r = _re_l.sub(r"<td>\s*[\u2212-]?\d+\s*</td>", _null, r)
+        for a, b in bytt.items():
+            r = _re_l.sub(rf'(?<![\wæøåÆØÅ]){_re_l.escape(a)}(?![\wæøåÆØÅ])', b, r)
+        return r
+    return side.replace(tab, _re_l.sub(r'<tr class="table__row[^"]*"[^>]*>.*?</tr>', _rad, tab, flags=_re_l.S), 1)
+def _sb_frys():
+    sb = Path(tempfile.mkdtemp(prefix="frys27_"))
+    (sb / "data").mkdir()
+    d = sb / LIGAER[_LF]["data"]
+    d.mkdir(parents=True)
+    for f in ("matches.json", "fixtures.json", "justeringer.json"):
+        if (_KILDE_F / f).exists():
+            shutil.copy2(_KILDE_F / f, d / f)
+    (sb / _LF / "index.html").write_text("<!doctype html><title>sandkasse</title>", encoding="utf-8")
+    sesong.init(sb, _LF, "2026", log=lambda _s: None)
+    return sb, d
+def _kjor_f(sb, d, res, term, rid, naa, kontroll=True):
+    """Én kjøring: hent ligasiden (fetch_all) og kjør tabellkontrollen som
+    update_data gjør. kontroll=False: kjøringen stopper før kontrollen."""
+    _ntf_l.hent = lambda url, **kw: res if url.endswith("resultater") else term
+    _ntf_l.ROT, _hl_l.KATALOG = sb, sb / "data" / "hentelogg"
+    _ntf_l.SISTE_TABELL.pop(_LF, None)
+    with _vern.miljo(GITHUB_RUN_ID=rid, GITHUB_RUN_ATTEMPT="1", GITHUB_ACTIONS=None, GITHUB_WORKFLOW=None):
+        _ntf_l.fetch_all(_LF, log=lambda _s: None, naa=naa)
+        if not kontroll:
+            return None
+        t = _ntf_l.siste_tabell(_LF)
+        return _tk_f.kontroller(_LF, "2026", json.loads((d / "matches.json").read_text(encoding="utf-8")),
+                                t.get("tabell") if t and "tabell" in t else t, naa=naa, data_dir=d,
+                                kilde_url=t.get("kilde") if t else None, kjoring=sesong.kjoring_id(),
+                                log=lambda _s: None)
+def _frys_f(sb, rid, naa):
+    """frys_sesong.main slik frysesteget kjører den, med ikke_ferdig på den
+    simulerte datoen og selve frysingen (Chrome) byttet ut med en stubb."""
+    kalt, ekte = [], (_fs_f.ikke_ferdig, _fs_f.main_frys, sys.argv)
+    _fs_f.ikke_ferdig = lambda rot, liga, s, **kw: ekte[0](rot, liga, s, naa=naa)
+    _fs_f.main_frys = lambda rot, liga, s, **kw: kalt.append(s) or 0
+    sys.argv = ["frys_sesong.py", str(sb), _LF]
+    feil_ut = _io_f.StringIO()
+    try:
+        with _vern.miljo(GITHUB_RUN_ID=rid, GITHUB_RUN_ATTEMPT="1"), \
+                _cl_f.redirect_stdout(_io_f.StringIO()), _cl_f.redirect_stderr(feil_ut):
+            kode = _fs_f.main()
+    finally:
+        _fs_f.ikke_ferdig, _fs_f.main_frys, sys.argv = ekte
+    return kode, kalt, feil_ut.getvalue()
+_e_f = (_ntf_l.hent, _ntf_l.ROT, _hl_l.KATALOG)
+try:
+    _r26f, _t26f = _ls_les(f"{_LF}_resultater"), _ls_les(f"{_LF}_terminliste")
+    _t27f = _terminliste27(_LF)
+    _A = _dt_f(2026, 12, 22, 4, 0, tzinfo=_tz_f.utc)      # vellykket kontroll etter siste kamp
+    _B = _dt_f(2026, 12, 28, 9, 0, tzinfo=_tz_f.utc)      # daglig kjøring etter karenstiden
+    _varianter = {
+        "2027-tabellen med opprykkslagene (kan ikke leses)": (_tabell27(_r26f, _BYTT27[_LF]), True, "ukjent lagnavn"),
+        "2027-tabellen med 2026-lagene, ingen kamper (annen sesong)": (_tabell27(_r26f, {}), True, "ny sesong"),
+        "update_data stopper før kontrollen": (_tabell27(_r26f, _BYTT27[_LF]), False, None),
+    }
+    for _navn_f, (_res_f, _kontroll_f, _vei_f) in _varianter.items():
+        _sb, _d = _sb_frys()
+        _a = _kjor_f(_sb, _d, _r26f, _t26f, "901", _A)
+        sjekk(f"frysing ({_navn_f}): kontrollen 22.12. etter siste kamp er vellykket (alle lag stemmer)",
+              _a["sammenlignet"] and _a["alle_like"] and _a["siste_like"], str({k: _a.get(k) for k in ("sammenlignet", "alle_like", "advarsler")})[:300])
+        _b = _kjor_f(_sb, _d, _res_f, _t27f, "902", _B, kontroll=_kontroll_f)
+        if _b is not None:
+            sjekk(f"frysing ({_navn_f}): kjøringen 28.12. sammenligner ikke, og beholder den vellykkede kontrollen",
+                  not _b["sammenlignet"] and _b["siste_like"] == _a["siste_like"] and not _b["errors"]
+                  and _vei_f in " ".join(_b.get("advarsler") or []),
+                  str({k: _b.get(k) for k in ("sammenlignet", "advarsler", "errors")})[:300])
+        _kode, _kalt, _err = _frys_f(_sb, "902", _B)
+        sjekk(f"frysing ({_navn_f}): frys_sesong fryser 2026 28.12. (kode 0), stopper ikke",
+              _kode == 0 and _kalt == ["2026"], f"kode {_kode} {_kalt} {_err[-300:]}")
+        shutil.rmtree(_sb, ignore_errors=True)
+    # Reserven er ikke for løs: endrede resultater etter den vellykkede
+    # kontrollen, eller karenstiden ikke ute, gir fortsatt kode 3.
+    _sb, _d = _sb_frys()
+    _kjor_f(_sb, _d, _r26f, _t26f, "901", _A)
+    _kjor_f(_sb, _d, _tabell27(_r26f, _BYTT27[_LF]), _t27f, "902", _B)
+    _kode, _kalt, _err = _frys_f(_sb, "902", _dt_f(2026, 12, 26, 9, 0, tzinfo=_tz_f.utc))
+    sjekk("frysing med 2027-tabellen 26.12. (karenstiden ikke ute): kode 3, ingen frysing",
+          _kode == 3 and not _kalt and "karenstiden" in _err, f"kode {_kode} {_err[-200:]}")
+    _m = json.loads((_d / "matches.json").read_text(encoding="utf-8"))
+    _i = next(i for i, x in enumerate(_m) if x.get("hg") is not None)
+    _m[_i]["hg"] += 1
+    (_d / "matches.json").write_text(json.dumps(_m, ensure_ascii=False), encoding="utf-8")
+    _kode, _kalt, _err = _frys_f(_sb, "902", _B)
+    sjekk("frysing med 2027-tabellen, men et resultat endret etter kontrollen: kode 3, ingen frysing",
+          _kode == 3 and not _kalt and "endret siden" in _err, f"kode {_kode} {_err[-200:]}")
+    shutil.rmtree(_sb, ignore_errors=True)
+finally:
+    _ntf_l.hent, _ntf_l.ROT, _hl_l.KATALOG = _e_f
+    _ntf_l.SISTE_TABELL.pop(_LF, None)
+
 # Kalenderfeeden (daglig revisjon, reserve for terminlisten): samme lagpar i
 # 2026 og 2027 er to kamper, og nye lag i 2027 er ikke en feil.
 def _ics(rader, alt):

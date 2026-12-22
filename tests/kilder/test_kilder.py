@@ -27,6 +27,28 @@ import ntf_source
 import nff_source
 import sesong
 from ligaer import ANTALL_KAMPER, ANTALL_LAG, ANTALL_RUNDER, LIGAER
+
+# INGEN TEST LESER DET EKTE REGISTERET (22.12.2026). Kode som testes her
+# slaar opp aktiv sesong og frysing i reporoten (ntf_source, obos_results,
+# obos_build_data, update_data ...). Med det ekte data/sesonger.json ble
+# testene roede den dagen en liga byttet til 2027 eller ble frosset
+# (test_kilder 1785: FeilSesong i obos_results.offisielle_resultater).
+# Oppslag mot reporoten gaar derfor til en sandkasse der begge ligaene har
+# 2026 aktiv og ingenting er frosset, slik testdataene er laget. Sandkasser
+# testene lager selv, er uberoert.
+import tempfile as _tf_reg
+_REG_SB = Path(_tf_reg.mkdtemp(prefix="kilder_register_"))
+for _l_reg in LIGAER:
+    sesong.init(_REG_SB, _l_reg, "2026", log=lambda _s: None)
+_ekte_reg_sti, _ekte_er_frosset = sesong.reg_sti, sesong.er_frosset
+_REG_OMDIRIGERT = [0]
+def _reg_rot(rot):
+    if Path(rot).resolve() == ROT:
+        _REG_OMDIRIGERT[0] += 1
+        return _REG_SB
+    return rot
+sesong.reg_sti = lambda rot: _ekte_reg_sti(_reg_rot(rot))
+sesong.er_frosset = lambda rot, liga, s: _ekte_er_frosset(_reg_rot(rot), liga, s)
 from reconcile_ny import reconcile, behold_eksisterende
 
 TESTDATA = Path(__file__).parent / "testdata"
@@ -5813,6 +5835,10 @@ esac
 
 # Hver suite vokter seg selv: en lekkasje herfra skal ikke vaere usynlig til
 # noen tilfeldigvis kjorer failsafe etterpaa.
+sjekk("registervakten: oppslag mot reporotens register og frysemerker gikk til sandkassen",
+      _REG_OMDIRIGERT[0] > 0 and sesong.reg_sti(ROT) == _REG_SB / "data" / "sesonger.json",
+      f"{_REG_OMDIRIGERT[0]} oppslag")
+_shr.rmtree(_REG_SB, ignore_errors=True)
 _vern.sjekk_urort(sjekk)
 
 print(f"\n{antall[0] - len(feil)} av {antall[0]} tester gikk gjennom.")
