@@ -22,7 +22,7 @@ Bruk:
       liga     eliteserien | obos
       sesong   f.eks. 2026
 """
-import json, shutil, subprocess, sys, os
+import json, shutil, signal, subprocess, sys, os, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,12 +34,36 @@ DATAFILER = ["matches.json", "fixtures.json", "model.json", "odds.json",
              "justeringer.json"]
 
 
+def kjor_med_frist(cmd, env, frist):
+    """Som subprocess.run(capture_output, text, timeout), men i egen
+    prosessgruppe: ved tidsavbrudd stoppes hele gruppen, også Chrome som
+    node har startet. subprocess.run stopper bare node (22.12.2026)."""
+    p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, start_new_session=True)
+    try:
+        out, err = p.communicate(timeout=frist)
+    except BaseException:
+        # Tidsavbrudd, Ctrl-C eller SIGINT fra Actions: hele gruppen stoppes.
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        p.communicate()
+        raise
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+
+
 def les_side(rot, sti, ut):
     pp = os.environ.get("NODE_PATH") or str(  # samme faste mappe som tests/puppeteer_sti.sh
         Path(os.environ.get("TABELLKALKULATOR_PP") or Path.home() / ".local/share/tabellkalkulator/pp") / "node_modules")
-    r = subprocess.run(["node", str(HER / "les_side.js"), str(rot), sti, str(ut)],
-                       env={**os.environ, "NODE_PATH": pp},
-                       capture_output=True, text=True)
+    # Henger Chrome, gir lesingen opp her i stedet for at jobben dør på
+    # timeout-minutes uten melding (22.12.2026).
+    frist = float(os.environ.get("LES_SIDE_TIMEOUT") or 300)
+    try:
+        r = kjor_med_frist(["node", str(HER / "les_side.js"), str(rot), sti, str(ut)],
+                           {**os.environ, "NODE_PATH": pp}, frist)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"kunne ikke lese siden: tidsavbrudd etter {frist:g} s")
     if r.returncode != 0:
         raise RuntimeError(f"kunne ikke lese siden: {r.stderr.strip()[:300]}")
     return json.loads(Path(ut).read_text(encoding="utf-8"))
@@ -333,6 +357,15 @@ def main():
             return 0
     kilde = rot / liga
     mal = kilde / sesong
+    # En frosset sesong fryses ikke på nytt av den daglige kjøringen
+    # (22.12.2026). Etter frysingen hopper byggingen over tabellkontrollen,
+    # så sperren under ville sluppet gjennom hver dag og kopiert dagens kode
+    # inn i den frosne mappa. Ny frysing går bare via --tin og
+    # --frys-paa-nytt.
+    import sesong as _ses_f
+    if _ses_f.er_frosset(rot, liga, sesong):
+        print(f"{liga}/{sesong} er allerede frosset: ingenting å gjøre.")
+        return 0
     if not (kilde / "index.html").exists():
         print(f"finner ikke {kilde}/index.html", file=sys.stderr); return 1
 
@@ -366,34 +399,69 @@ def main():
     return main_frys(rot, liga, sesong)
 
 
-def main_frys(rot, liga, sesong, log=print):
+def main_frys(rot, liga, sesong, log=print, naa=None):
+    # Mellomfilene i en egen mappe, ikke i scripts/ (22.12.2026).
+    with tempfile.TemporaryDirectory(prefix="frys_") as tmp:
+        return _main_frys(rot, liga, sesong, Path(tmp), naa)
+
+
+def _flytt(fra, til):
+    """Egen funksjon, så testen kan se rekkefølgen."""
+    os.rename(fra, til)
+
+
+def _main_frys(rot, liga, sesong, tmp, naa):
+    """Bygger kopien i <liga>/<sesong>.ny/, leser den der, og flytter den til
+    <liga>/<sesong>/ først når kontrakten består. frosset.json skrives sist,
+    etter flyttingen (22.12.2026). Avvik, JS-feil eller en lesing som feiler
+    gir kode 1 og ingen frossen sesong: .ny slettes, og <liga>/<sesong>/ er
+    som før. .ny er stengt ute i .gitignore og kommer aldri med i en commit."""
     kilde = rot / liga
     mal = kilde / sesong
+    ny = kilde / f"{sesong}.ny"
+    gammel = kilde / f"{sesong}.gammel"
+    # Rester fra en avbrutt kjøring ryddes før neste forsøk. Ble kjøringen
+    # avbrutt mellom de to flyttene under, settes den gamle mappa tilbake.
+    if ny.exists():
+        print(f"   rydder {ny.name}/ fra en avbrutt kjøring")
+        shutil.rmtree(ny)
+    if gammel.exists():
+        if mal.exists():
+            shutil.rmtree(gammel)
+        else:
+            _flytt(gammel, mal)
+
     # 1) Les hva siden viser NÅ, før noe fryses. Dette er fasiten.
     print(f"1. Leser hva {liga}/ viser nå ...")
-    foer = les_side(rot, f"{liga}/", HER / "_foer.json")
+    foer = les_side(rot, f"{liga}/", tmp / "foer.json")
     print(f"   {len(foer['rader'])} rader, tittel {foer['tittel']!r}")
 
-    # 2) Frys koden og dataene sammen
-    print(f"2. Fryser til {liga}/{sesong}/ ...")
-    mal.mkdir(parents=True, exist_ok=True)
-    (mal / "data").mkdir(exist_ok=True)
-    shutil.copy2(kilde / "index.html", mal / "index.html")
-    tatt = []
-    for f in DATAFILER:
-        s = kilde / "data" / f
-        if s.exists():
-            shutil.copy2(s, mal / "data" / f)
-            tatt.append(f)
-    # Filer siden henter men som ikke skal fryses: odds for KOMMENDE kamper.
-    # Sesongen er over, så det finnes ingen. Tom fil hindrer 404 i konsollen.
-    (mal / "data" / "odds_upcoming.json").write_text(
-        json.dumps({"fetched_at": None, "matches": []}) + "\n", encoding="utf-8")
-    print(f"   index.html + {len(tatt)} datafiler")
+    try:
+        # 2) Frys koden og dataene sammen, i .ny
+        print(f"2. Fryser til {liga}/{ny.name}/ ...")
+        (ny / "data").mkdir(parents=True)
+        shutil.copy2(kilde / "index.html", ny / "index.html")
+        tatt = []
+        for f in DATAFILER:
+            s = kilde / "data" / f
+            if s.exists():
+                shutil.copy2(s, ny / "data" / f)
+                tatt.append(f)
+        # Sporet etter en tining følger med til den nye frysingen.
+        if (mal / "data" / "tint.json").exists():
+            shutil.copy2(mal / "data" / "tint.json", ny / "data" / "tint.json")
+        # Filer siden henter men som ikke skal fryses: odds for KOMMENDE kamper.
+        # Sesongen er over, så det finnes ingen. Tom fil hindrer 404 i konsollen.
+        (ny / "data" / "odds_upcoming.json").write_text(
+            json.dumps({"fetched_at": None, "matches": []}) + "\n", encoding="utf-8")
+        print(f"   index.html + {len(tatt)} datafiler")
 
-    # 3) Les den frosne siden og bekreft at den viser det samme
-    print(f"3. Leser den frosne siden ...")
-    etter = les_side(rot, f"{liga}/{sesong}/", HER / "_etter.json")
+        # 3) Les den frosne kopien og bekreft at den viser det samme
+        print(f"3. Leser den frosne kopien ...")
+        etter = les_side(rot, f"{liga}/{ny.name}/", tmp / "etter.json")
+    except BaseException:
+        shutil.rmtree(ny, ignore_errors=True)
+        raise
 
     # 4) Kontrakten
     avvik = []
@@ -402,6 +470,23 @@ def main_frys(rot, liga, sesong, log=print):
     for i, (a, b) in enumerate(zip(foer["rader"], etter["rader"])):
         if a != b:
             avvik.append(f"rad {i+1}: {a} != {b}")
+    if avvik or etter["feil"]:
+        shutil.rmtree(ny, ignore_errors=True)
+        if avvik:
+            print(f"\n   AVVIK ({len(avvik)}):")
+            for a in avvik[:6]:
+                print(f"     {a}")
+        if etter["feil"]:
+            print(f"   JS-feil på den frosne kopien: {etter['feil']}")
+        print(f"   {liga}/{sesong} er IKKE frosset. Prøver igjen ved neste daglige kjøring.")
+        return 1
+
+    # 5) Flytt .ny på plass, og skriv frosset.json sist
+    if mal.exists():
+        _flytt(mal, gammel)
+    _flytt(ny, mal)
+    if gammel.exists():
+        shutil.rmtree(gammel)
     (mal / "data" / "frosset.json").write_text(json.dumps({
         "sesong": sesong, "liga": liga,
         "frosset_at": (naa or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
@@ -411,20 +496,10 @@ def main_frys(rot, liga, sesong, log=print):
         "hoder": etter["hoder"], "rader": etter["rader"],
         "datafiler": tatt,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-
     print(f"4. Kontrakt lagret i {liga}/{sesong}/data/frosset.json")
-    if avvik:
-        print(f"\n   AVVIK ({len(avvik)}):")
-        for a in avvik[:6]:
-            print(f"     {a}")
-        return 1
     print(f"\n   BESTATT: den frosne siden viser NOYAKTIG samme tall "
           f"({len(foer['rader'])} rader, {len(foer['hoder'])} kolonner).")
-    if etter["feil"]:
-        print(f"   men JS-feil pa den frosne siden: {etter['feil']}")
-        return 1
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

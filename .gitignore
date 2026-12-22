@@ -30,3 +30,9 @@ planlegger/.wrangler/
 .venv/
 # Prisrekker fra OddsPapi (odds_drift.py --serier): tredjepartsdata, bare til laben
 prisrekker_*.json
+
+# Frysingen bygger <liga>/<år>.ny/ og flytter den til <liga>/<år>/ først når
+# kontrakten består (scripts/frys_sesong.py). En rest fra en avbrutt kjøring
+# skal aldri havne i en commit.
+/*/[0-9][0-9][0-9][0-9].ny/
+/*/[0-9][0-9][0-9][0-9].gammel/

@@ -64,12 +64,13 @@ STEG_KATEGORI = (
     ("bygg", None),              # obos_build_data.py
     ("revisjon", "revisjon"),
     ("sesongskifte", "sesongskifte"),
-    # «frys» er ikke med (17.10.2026): steget har continue-on-error og utfallet
-    # failure i hver kjøring med åpen port («ikke ferdig ennå»), og kan aldri
-    # gjøre kjøringen rød. Sto det her, ble en kjøring som var rød av
-    # resultatregel eller kildevakt merket «sesongskifte».
     ("resultatregel", "resultat uten kontroll eller i konflikt"),
     ("kildevakt", "kilde ute"),
+    # «frys» (22.12.2026): steget gir nå failure bare når frysingen feilet
+    # (avvik, JS-feil, Chrome), ikke for «ikke ferdig ennå» (kode 3), og et
+    # eget steg gjør da kjøringen rød. Står sist: er kjøringen rød av noe
+    # annet i samme kjøring, forklarer det feilen først (17.10.2026).
+    ("frys", "frysing feilet"),
 )
 
 

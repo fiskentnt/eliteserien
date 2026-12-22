@@ -265,7 +265,26 @@ jobs:
         # oppdagelsen gir alltid exit 0, frysingen krever en revisjon fra
         # samme kjoring, og byttet krever frosset gammel sesong.
         if: always() && steps.gate.outputs.should_fetch == 'true' && !inputs.dry_run
-        run: python3 scripts/frys_sesong.py . obos
+        timeout-minutes: 10
+        # To lesinger på høyst 240 s hver, npm og kopiering rekker innen 10
+        # minutter: skriptet gir opp selv før Actions dreper steget.
+        env:
+          LES_SIDE_TIMEOUT: "240"
+        # puppeteer-core og Chrome som i prognosesteget: frysingen leser
+        # siden i Chrome. Uten NODE_PATH fant les_side.js ikke pakken, og
+        # sesongen ble aldri frosset (OBOS fra 22.11. til 22.12.2026).
+        run: |
+          # En npm-feil gir bare advarsel: er det noe å fryse, feiler lesingen
+          # selv (kode 1) og gjør kjøringen rød der.
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pp" puppeteer-core@25.11.0 > /dev/null \
+            || echo "::warning title=puppeteer-core::npm install feilet; frysingen kan ikke lese siden i dag"
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          k=0
+          NODE_PATH="$RUNNER_TEMP/pp/node_modules" python3 scripts/frys_sesong.py . obos || k=$?
+          # 0: frosset eller alt frosset. 3: ikke ferdig ennå (normalen).
+          # Alt annet er en feilet frysing (avvik, JS-feil, Chrome): rødt
+          # via steget «Gjør kjøringen rød hvis frysingen feilet».
+          if [ "$k" -ne 0 ] && [ "$k" -ne 3 ]; then exit "$k"; fi
 
       - name: Sesongskifte (obos) -- bytter bare 1. januar
         id: sesongskifte
@@ -319,6 +338,11 @@ jobs:
                    data/oddspapi_usage.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
+          # Den frosne sesongen (<liga>/<aar>/, med frosset.json og tint.json) og
+          # sesongregisteret (klar, bytte): uten dem ble frysingen og byttet
+          # aldri lagret (22.12.2026).
+          [ -f data/sesonger.json ] && git add data/sesonger.json
+          for d in obos/[0-9][0-9][0-9][0-9]; do if [ -d "$d" ]; then git add "$d"; fi; done
           if git diff --cached --quiet; then
             echo "Ingen endringer."
           else
@@ -336,6 +360,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/tabellkontroll.py varsle obos
+
+      - name: Gjør kjøringen rød hvis frysingen feilet
+        # Frysesteget har continue-on-error, så lagringen rekker å kjøre.
+        # Det feiler bare på en ekte feil, ikke på «ikke ferdig ennå».
+        if: always() && steps.frys.outcome == 'failure'
+        run: |
+          echo "::error title=Frysingen feilet::Sesongen ble ikke frosset: avvik eller JS-feil på den frosne kopien, eller Chrome kunne ikke lese siden. Se loggen for steget «Frys sesongen»."
+          exit 1
 
       - name: Gjør kjøringen rød hvis sesongskiftet varslet
         # Steget over har continue-on-error, saa resten av kjeden -- inkludert

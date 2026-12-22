@@ -1273,17 +1273,17 @@ print("\n=== Frysingen finner les_side.js (8.12.2026) ===")
 # ble ikke sett. Her fanges kallet: skriptet node får, skal finnes.
 import subprocess as _sub_ls, os as _os_ls
 _ls_kall = []
-_ls_ekte_run = frys_sesong.subprocess.run
-def _ls_falsk_run(cmd, **kw):
+_ls_ekte_run = frys_sesong.kjor_med_frist
+def _ls_falsk_run(cmd, *a, **kw):
     _ls_kall.append(list(cmd))
     Path(cmd[4]).write_text(json.dumps({"rader": [["1", "Lag"]], "tittel": "t"}), encoding="utf-8")
     return _sub_ls.CompletedProcess(cmd, 0, "", "")
 _ls_d = Path(tempfile.mkdtemp(prefix="les_side_"))
-frys_sesong.subprocess.run = _ls_falsk_run
+frys_sesong.kjor_med_frist = _ls_falsk_run
 try:
     frys_sesong.les_side(_ls_d, "eliteserien/", _ls_d / "ut.json")
 finally:
-    frys_sesong.subprocess.run = _ls_ekte_run
+    frys_sesong.kjor_med_frist = _ls_ekte_run
 _ls_skript = Path(_ls_kall[0][1]) if _ls_kall else None
 sjekk("frys_sesong.les_side kaller et les_side.js som finnes",
       _ls_skript is not None and _ls_skript.name == "les_side.js" and _ls_skript.is_file(), str(_ls_skript))
@@ -1322,6 +1322,304 @@ sjekk("testen etterlater scripts/_sjekk.json slik den var",
 _r = _sub_ls.run(["node", str(ROT / "scripts" / "les_side.js")], capture_output=True, text=True)
 sjekk("scripts/les_side.js lastes uten modulfeil (uten argumenter: bruksteksten, kode 2)",
       _r.returncode == 2 and "bruk:" in _r.stderr, f"kode {_r.returncode} {_r.stderr[-200:]}")
+
+print("\n=== Frysingen hele veien, som i CI (22.12.2026) ===")
+# Testene over simulerer selve frysingen (frys() kopierer filene selv). Derfor
+# ble det ikke sett at OBOS aldri ble frosset: i CI fant les_side.js ikke
+# puppeteer-core (NODE_PATH manglet i steget), main_frys stoppet på en
+# udefinert naa, og lagringen tok ikke med <liga>/<sesong>/ eller
+# data/sesonger.json. Her kjøres hvert ledd som det kjøres i workflowen.
+import os as _os_fh, subprocess as _sub_fh, time as _tid_fh
+_fh = Path(tempfile.mkdtemp(prefix="frys_hele_"))
+shutil.copytree(ROT / "obos", _fh / "obos",
+                ignore=lambda _d, _n: [x for x in _n if x.isdigit()])
+def _fh_avtrykk():
+    return {n: ((ROT / "scripts" / n).stat().st_mtime_ns if (ROT / "scripts" / n).exists() else None)
+            for n in ("_foer.json", "_etter.json")}
+_fh_skr = _fh_avtrykk()
+_r = _sub_fh.run([sys.executable, str(ROT / "scripts" / "frys_sesong.py"), str(_fh), "obos", "2026",
+                  "--uten-sperre"], capture_output=True, text=True, timeout=600)
+_k = _fh / "obos" / "2026" / "data" / "frosset.json"
+_kd = json.loads(_k.read_text(encoding="utf-8")) if _k.exists() else {}
+sjekk("ekte frysing av OBOS (Chrome): kode 0 og frosset.json med 16 rader og tidspunkt",
+      _r.returncode == 0 and len(_kd.get("rader") or []) == 16 and bool(_kd.get("frosset_at")),
+      f"kode {_r.returncode} {(_r.stdout + _r.stderr)[-300:]}")
+_r2 = _sub_fh.run([sys.executable, str(ROT / "scripts" / "sjekk_frosset.py"), str(_fh), "obos", "2026"],
+                  capture_output=True, text=True, timeout=600)
+sjekk("den frosne OBOS-siden består kontrakten (sjekk_frosset.py)", _r2.returncode == 0,
+      f"kode {_r2.returncode} {(_r2.stdout + _r2.stderr)[-300:]}")
+sjekk("frysingen skriver ikke mellomfiler i scripts/",
+      _fh_avtrykk() == _fh_skr, f"{_fh_skr} -> {_fh_avtrykk()}")
+shutil.rmtree(_fh, ignore_errors=True)
+
+# Tidsavbrudd: henger Chrome, skal lesingen gi opp, ikke vente til jobben dør.
+_ta = Path(tempfile.mkdtemp(prefix="frys_tid_")); (_ta / "bin").mkdir()
+# node starter et barn (som Chrome) og henger; barnet skriver pid-fila.
+(_ta / "bin" / "node").write_text(f"#!/bin/sh\nsleep 25 &\necho $! >> {_ta}/barn\nsleep 20\n")
+(_ta / "bin" / "node").chmod(0o755)
+def _ta_barn_lever():
+    ut = []
+    for l in ((_ta / "barn").read_text().split() if (_ta / "barn").exists() else []):
+        try: _os_fh.kill(int(l), 0); ut.append(l)
+        except OSError: pass
+    return ut
+_ta_env = {"PATH": f"{_ta / 'bin'}:{_os_fh.environ['PATH']}", "LES_SIDE_TIMEOUT": "2"}
+with _vern.miljo(**_ta_env):
+    _t0 = _tid_fh.monotonic()
+    try:
+        frys_sesong.les_side(_ta, "obos/", _ta / "ut.json"); _ta_feil = ""
+    except Exception as e:
+        _ta_feil = f"{type(e).__name__}: {e}"
+    _ta_s = _tid_fh.monotonic() - _t0
+sjekk("frys_sesong.les_side gir opp etter LES_SIDE_TIMEOUT (henger node)",
+      _ta_s < 10 and "tidsavbrudd" in _ta_feil, f"{_ta_s:.1f} s, {_ta_feil[:120]}")
+_tid_fh.sleep(0.5)
+sjekk("og stopper barneprosessene til node (Chrome blir ikke liggende)",
+      bool((_ta / "barn").exists()) and not _ta_barn_lever(), str(_ta_barn_lever()))
+# Avbrytes Python (Ctrl-C, eller Actions ved timeout-minutes), skal node og
+# barna stoppes også, ikke bli liggende som foreldreløse.
+(_ta / "barn").unlink(missing_ok=True)
+_ta_py = _sub_fh.Popen([sys.executable, "-c",
+    # Vanlig SIGINT-håndtering: under nohup (for_push) arves «ignorer SIGINT».
+    f"import signal, sys; signal.signal(signal.SIGINT, signal.default_int_handler); "
+    f"sys.path.insert(0, {str(ROT / 'scripts')!r}); import frys_sesong; "
+    f"frys_sesong.les_side({str(_ta)!r}, 'obos/', {str(_ta / 'ut.json')!r})"],
+    env={**_os_fh.environ, **_ta_env, "LES_SIDE_TIMEOUT": "30"},
+    stdout=_sub_fh.DEVNULL, stderr=_sub_fh.DEVNULL)
+for _i in range(50):
+    if (_ta / "barn").exists(): break
+    _tid_fh.sleep(0.1)
+_tid_fh.sleep(0.3)
+import signal as _sig_fh
+_ta_py.send_signal(_sig_fh.SIGINT)
+try: _ta_py.wait(timeout=10)
+except _sub_fh.TimeoutExpired: _ta_py.kill()
+_tid_fh.sleep(0.5)
+_ta_rest = _ta_barn_lever()
+sjekk("avbrytes frysingen (SIGINT), stoppes også node og barna",
+      bool((_ta / "barn").exists()) and not _ta_rest, str(_ta_rest))
+for _pid in _ta_rest:
+    try: _os_fh.kill(int(_pid), 9)
+    except OSError: pass
+(_ta / "obos" / "2026" / "data").mkdir(parents=True)
+(_ta / "obos" / "2026" / "data" / "frosset.json").write_text(
+    json.dumps({"frosset_at": "x", "rader": [["1"]]}), encoding="utf-8")
+_t0 = _tid_fh.monotonic()
+_r = _sub_fh.run([sys.executable, str(ROT / "scripts" / "sjekk_frosset.py"), str(_ta), "obos", "2026"],
+                 capture_output=True, text=True, timeout=60, env={**_os_fh.environ, **_ta_env})
+_ta_s = _tid_fh.monotonic() - _t0
+sjekk("sjekk_frosset.py gir opp etter LES_SIDE_TIMEOUT (henger node)",
+      _ta_s < 10 and _r.returncode == 1 and "tidsavbrudd" in _r.stderr, f"{_ta_s:.1f} s, {_r.stderr[-120:]}")
+_tid_fh.sleep(0.5)
+sjekk("og sjekk_frosset.py stopper barneprosessene til node", not _ta_barn_lever(), str(_ta_barn_lever()))
+shutil.rmtree(_ta, ignore_errors=True)
+
+# Stegene i workflowene kjøres i bash -e i en sandkasse, med falsk npm, python3
+# og git i PATH. Frysesteget skal installere puppeteer-core der NODE_PATH peker,
+# og lagringen skal ta med den frosne mappa og sesongregisteret.
+for _wf, _liga, _lagre in (("update-data", "eliteserien", "Committer og pusher"),
+                           ("obos-results", "obos", "Lagre hvis noe endret")):
+    _d = _yaml.safe_load((ROT / ".github" / "workflows" / f"{_wf}.yml").read_text(encoding="utf-8"))
+    _steg = {(s.get("name") or ""): s for j in _d["jobs"].values() for s in j.get("steps", [])}
+    _fs = next(s for n, s in _steg.items() if n.startswith("Frys sesongen"))
+    _ls = next(s for n, s in _steg.items() if n.startswith(_lagre))
+    sjekk(f"{_wf}: frysesteget har timeout-minutes (høyst 15)",
+          0 < int(_fs.get("timeout-minutes") or 0) <= 15, str(_fs.get("timeout-minutes")))
+    # To lesinger med frys_sesong sin standardfrist, pluss npm og kopiering,
+    # skal rekke å gi opp i skriptet før Actions dreper steget.
+    _frist = float(dict(_fs.get("env") or {}).get("LES_SIDE_TIMEOUT") or 300)
+    sjekk(f"{_wf}: steget rekker to lesinger med tidsavbrudd (2 x {_frist:g} s + 120 s)",
+          int(_fs.get("timeout-minutes") or 0) * 60 >= 2 * _frist + 120, f"{_fs.get('timeout-minutes')} min")
+    _sb = Path(tempfile.mkdtemp(prefix="wf_steg_")); _bin = _sb / "bin"; _bin.mkdir()
+    _logg = _sb / "logg"
+    (_bin / "npm").write_text(f"""#!/bin/sh
+p=""; while [ $# -gt 0 ]; do [ "$1" = "--prefix" ] && p="$2"; shift; done
+[ -n "$FALSK_NPM_FEIL" ] && {{ echo "npm feilet" >> "{_logg}"; exit 1; }}
+mkdir -p "$p/node_modules/puppeteer-core"; echo "npm $p" >> "{_logg}"
+""")
+    (_bin / "python3").write_text(f"""#!/bin/sh
+if [ -n "$NODE_PATH" ] && [ -d "$NODE_PATH/puppeteer-core" ]; then echo "py pp-ok $*" >> "{_logg}"
+else echo "py pp-mangler NODE_PATH=$NODE_PATH $*" >> "{_logg}"; fi
+echo "chrome=${{CHROME_PATH-ikke-eksportert}}" >> "{_logg}"
+exit ${{FALSK_KODE:-0}}
+""")
+    (_bin / "google-chrome").write_text("#!/bin/sh\nexit 0\n")
+    (_bin / "git").write_text(f"""#!/bin/sh
+echo "git $*" >> "{_logg}"
+[ "$1 $2" = "diff --cached" ] && exit 1
+exit 0
+""")
+    for _f in ("npm", "python3", "git", "google-chrome"): (_bin / _f).chmod(0o755)
+    _arb = _sb / "arb"; (_arb / "scripts").mkdir(parents=True)
+    (_arb / "scripts" / "push_med_rebase.sh").write_text("exit 0\n")
+    (_arb / _liga / "2026" / "data").mkdir(parents=True)
+    (_arb / _liga / "2026" / "data" / "frosset.json").write_text("{}")
+    (_arb / "data").mkdir(); (_arb / "data" / "sesonger.json").write_text("{}")
+    _env = {**_os_fh.environ, "PATH": f"{_bin}:{_os_fh.environ['PATH']}",
+            "RUNNER_TEMP": str(_sb / "runner"), "GITHUB_REF_NAME": "main"}
+    # Testprosessen har selv NODE_PATH (for_push): runneren har den ikke.
+    for _v in ("NODE_PATH", "TABELLKALKULATOR_PP", "CHROME_PATH"): _env.pop(_v, None)
+    _r = _sub_fh.run(["bash", "-e", "-c", _fs["run"]], cwd=_arb, env=_env, capture_output=True, text=True, timeout=60)
+    _l = _logg.read_text() if _logg.exists() else ""
+    sjekk(f"{_wf}: frysesteget kjører frys_sesong.py med puppeteer-core i NODE_PATH",
+          _r.returncode == 0 and "py pp-ok" in _l and "frys_sesong.py" in _l, f"kode {_r.returncode} {_l[-200:]} {_r.stderr[-200:]}")
+    sjekk(f"{_wf}: frysesteget eksporterer CHROME_PATH til frys_sesong.py",
+          f"chrome={_bin / 'google-chrome'}" in _l, _l[-200:])
+    # En npm-feil skal ikke gjøre kjøringen rød når det ikke er noe å fryse
+    # (kode 3) eller alt er frosset (kode 0). Skal det fryses, feiler
+    # lesingen selv (kode 1) og gir rødt der.
+    for _kode, _rodt in ((3, False), (0, False), (1, True)):
+        _r = _sub_fh.run(["bash", "-e", "-c", _fs["run"]], cwd=_arb,
+                         env={**_env, "FALSK_KODE": str(_kode), "FALSK_NPM_FEIL": "1"},
+                         capture_output=True, text=True, timeout=60)
+        sjekk(f"{_wf}: npm feiler, frysingen gir {_kode}: {'rødt' if _rodt else 'grønt'} steg",
+              (_r.returncode != 0) == _rodt, f"steget ga {_r.returncode} {_r.stderr[-120:]}")
+    _logg.unlink(missing_ok=True)
+    _r = _sub_fh.run(["bash", "-e", "-c", _ls["run"]], cwd=_arb, env=_env, capture_output=True, text=True, timeout=60)
+    _adds = [l.split()[2:] for l in (_logg.read_text() if _logg.exists() else "").splitlines() if l.startswith("git add")]
+    _lagt = {a for x in _adds for a in x}
+    sjekk(f"{_wf}: lagringen tar med {_liga}/2026/ og data/sesonger.json",
+          _r.returncode == 0 and any(a.rstrip("/") == f"{_liga}/2026" for a in _lagt) and "data/sesonger.json" in _lagt,
+          f"kode {_r.returncode} {sorted(a for a in _lagt if '2026' in a or 'sesong' in a)} {_r.stderr[-200:]}")
+    # En .ny-mappe fra en avbrutt frysing skal aldri med i en commit.
+    (_arb / _liga / "2026.ny" / "data").mkdir(parents=True)
+    (_arb / _liga / "2026.ny" / "data" / "frosset.json").write_text("{}")
+    _logg.unlink(missing_ok=True)
+    _sub_fh.run(["bash", "-e", "-c", _ls["run"]], cwd=_arb, env=_env, capture_output=True, text=True, timeout=60)
+    _lagt = {a for l in (_logg.read_text() if _logg.exists() else "").splitlines() if l.startswith("git add")
+             for a in l.split()[2:]}
+    sjekk(f"{_wf}: lagringen tar aldri med {_liga}/2026.ny/", not [a for a in _lagt if ".ny" in a], str(sorted(_lagt))[:200])
+    shutil.rmtree(_arb / _liga / "2026.ny")
+    # Frysesteget: 3 (ikke ferdig ennå) og 0 er grønt, alt annet rødt.
+    for _kode, _rodt in ((0, False), (3, False), (1, True), (2, True)):
+        _r = _sub_fh.run(["bash", "-e", "-c", _fs["run"]], cwd=_arb, env={**_env, "FALSK_KODE": str(_kode)},
+                         capture_output=True, text=True, timeout=60)
+        sjekk(f"{_wf}: frysingen med kode {_kode} gir {'rødt' if _rodt else 'grønt'} steg",
+              (_r.returncode != 0) == _rodt, f"steget ga {_r.returncode}")
+    _rs = [s_ for n, s_ in _steg.items() if "rød hvis frysingen" in n]
+    _rr = _sub_fh.run(["bash", "-e", "-c", _rs[0]["run"]], capture_output=True, text=True) if _rs else None
+    sjekk(f"{_wf}: et eget steg gjør kjøringen rød når frysingen feilet",
+          bool(_rs) and "steps.frys.outcome == 'failure'" in str(_rs[0].get("if")) and "always()" in str(_rs[0].get("if"))
+          and _rr.returncode != 0, str(_rs and _rs[0].get("if")))
+    shutil.rmtree(_arb / _liga / "2026"); (_logg).unlink(missing_ok=True)
+    _r = _sub_fh.run(["bash", "-e", "-c", _ls["run"]], cwd=_arb, env=_env, capture_output=True, text=True, timeout=60)
+    sjekk(f"{_wf}: lagringen går også uten frossen mappe", _r.returncode == 0, _r.stderr[-200:])
+    shutil.rmtree(_sb, ignore_errors=True)
+
+print("\n=== Frysingen: avvik, ny frysing og halv frysing (funn 22.12., venter på ja) ===")
+# les_side byttes ut: første lesing er den levende siden, andre den frosne.
+def _ff_sb():
+    d = Path(tempfile.mkdtemp(prefix="frys_funn_"))
+    (d / "obos" / "data").mkdir(parents=True)
+    (d / "obos" / "index.html").write_text("<p>levende</p>")
+    for f in ("matches.json", "fixtures.json", "model.json"):
+        (d / "obos" / "data" / f).write_text("[]")
+    return d
+_ff_rad = {"hoder": ["#", "Lag"], "rader": [["1", "Bryne"]], "tittel": "t", "feil": []}
+_ff_ekte = frys_sesong.les_side
+def _ff_les(svar):
+    kø = list(svar)
+    def les(rot, sti, ut):
+        x = kø.pop(0)
+        if isinstance(x, Exception): raise x
+        return x
+    return les
+# 1) Avvik mellom levende og frossen side: kode 1, og INGEN frosset.json
+_d = _ff_sb()
+frys_sesong.les_side = _ff_les([_ff_rad, {**_ff_rad, "rader": [["1", "Moss"]]}])
+try: _k1 = frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+finally: frys_sesong.les_side = _ff_ekte
+sjekk("frysing med avvik: kode 1 og ingen frosset.json (sesongen regnes ikke som frosset)",
+      _k1 == 1 and not (_d / "obos" / "2026" / "data" / "frosset.json").exists()
+      and not sesong.er_frosset(_d, "obos", "2026"), f"kode {_k1}")
+sjekk("og verken obos/2026/ eller obos/2026.ny/ ligger igjen",
+      not (_d / "obos" / "2026").exists() and not (_d / "obos" / "2026.ny").exists(),
+      str(sorted(x.name for x in (_d / "obos").iterdir())))
+_d = _ff_sb()
+frys_sesong.les_side = _ff_les([_ff_rad, {**_ff_rad, "feil": ["TypeError: x"]}])
+try: _k1b = frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+finally: frys_sesong.les_side = _ff_ekte
+sjekk("frysing med JS-feil på den frosne siden: kode 1 og ingen frosset.json",
+      _k1b == 1 and not (_d / "obos" / "2026" / "data" / "frosset.json").exists(), f"kode {_k1b}")
+# 3) Andre lesing feiler: ingen halv mappe igjen
+_d = _ff_sb()
+frys_sesong.les_side = _ff_les([_ff_rad, RuntimeError("kunne ikke lese siden: tidsavbrudd")])
+try:
+    try: frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+    except Exception: pass
+finally: frys_sesong.les_side = _ff_ekte
+sjekk("feiler den andre lesingen, ligger ingen obos/2026/ eller 2026.ny/ igjen",
+      not (_d / "obos" / "2026").exists() and not (_d / "obos" / "2026.ny").exists(),
+      str(sorted(p.name for p in (_d / "obos" / "2026").rglob("*"))[:5]) if (_d / "obos" / "2026").exists() else "")
+# 2) En frosset sesong fryses ikke på nytt av den daglige kjøringen
+_d = _ff_sb()
+frys_sesong.les_side = _ff_les([_ff_rad, _ff_rad])
+try: frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+finally: frys_sesong.les_side = _ff_ekte
+_k = _d / "obos" / "2026" / "data" / "frosset.json"; _k_foer = _k.read_bytes() if _k.exists() else b""
+(_d / "obos" / "index.html").write_text("<p>ny kode etter frysingen</p>")
+_ekte_ikke_ferdig = frys_sesong.ikke_ferdig
+frys_sesong.ikke_ferdig = lambda *a, **k: []          # sperren slipper (siste_like fra frysedagen)
+frys_sesong.les_side = _ff_les([_ff_rad, _ff_rad])
+_ekte_argv = sys.argv
+sys.argv = ["frys_sesong.py", str(_d), "obos", "2026"]
+try:
+    import contextlib as _cl, io as _io
+    with _cl.redirect_stdout(_io.StringIO()), _cl.redirect_stderr(_io.StringIO()):
+        _k2 = frys_sesong.main()
+finally:
+    sys.argv, frys_sesong.les_side, frys_sesong.ikke_ferdig = _ekte_argv, _ff_ekte, _ekte_ikke_ferdig
+sjekk("en frosset sesong fryses ikke på nytt (index.html og frosset.json urørt, kode 0)",
+      _k2 == 0 and (_d / "obos" / "2026" / "index.html").read_text() == "<p>levende</p>"
+      and _k.exists() and _k.read_bytes() == _k_foer, f"kode {_k2}")
+
+# frosset.json skrives sist, etter flyttingen til obos/2026/
+_d = _ff_sb()
+_ff_flytt = []
+_ekte_flytt = getattr(frys_sesong, "_flytt", None)
+def _ff_logg_flytt(fra, til):
+    _ff_flytt.append((Path(fra).name, Path(til).name, sorted(str(x.relative_to(_d)) for x in _d.rglob("frosset.json"))))
+    return _ekte_flytt(fra, til)
+frys_sesong._flytt = _ff_logg_flytt
+frys_sesong.les_side = _ff_les([_ff_rad, _ff_rad])
+try: _k5 = frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+finally:
+    frys_sesong.les_side = _ff_ekte
+    if _ekte_flytt: frys_sesong._flytt = _ekte_flytt
+    else: del frys_sesong._flytt
+sjekk("kopien flyttes fra 2026.ny til 2026 før frosset.json finnes, og frosset.json står der etterpå",
+      _k5 == 0 and ("2026.ny", "2026", []) in _ff_flytt and not any(f for _a, _b, f in _ff_flytt)
+      and (_d / "obos" / "2026" / "data" / "frosset.json").exists(), f"kode {_k5} {_ff_flytt}")
+# En 2026.ny fra en avbrutt kjøring ryddes før neste forsøk
+_d = _ff_sb()
+(_d / "obos" / "2026.ny" / "data").mkdir(parents=True)
+(_d / "obos" / "2026.ny" / "rest.txt").write_text("fra en avbrutt kjøring")
+frys_sesong.les_side = _ff_les([_ff_rad, _ff_rad])
+try: _k6 = frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+finally: frys_sesong.les_side = _ff_ekte
+sjekk("en gammel 2026.ny ryddes: ingen rest.txt i 2026/, og 2026.ny er borte",
+      _k6 == 0 and not (_d / "obos" / "2026" / "rest.txt").exists() and not (_d / "obos" / "2026.ny").exists(),
+      f"kode {_k6} {sorted(x.name for x in (_d / 'obos').iterdir())}")
+# Etter tining fryses det på nytt, og tint.json følger med
+_d = _ff_sb()
+frys_sesong.les_side = _ff_les([_ff_rad, _ff_rad, _ff_rad, _ff_rad])
+try:
+    frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+    frys_sesong.tin(_d, "obos", "2026", "Kamp dømt 3-0 etter protest", log=lambda _s: None)
+    _k7 = frys_sesong.main_frys(_d, "obos", "2026", log=lambda _s: None)
+finally: frys_sesong.les_side = _ff_ekte
+sjekk("ny frysing etter tining beholder tint.json og skriver frosset.json",
+      _k7 == 0 and (_d / "obos" / "2026" / "data" / "tint.json").exists()
+      and (_d / "obos" / "2026" / "data" / "frosset.json").exists(), f"kode {_k7}")
+# .ny kan aldri committes: .gitignore stenger den ute, ikke den frosne mappa
+_gi = [_sub_fh.run(["git", "check-ignore", "-q", x], cwd=ROT).returncode
+       for x in ("obos/2026.ny/data/frosset.json", "eliteserien/2026.ny/index.html", "obos/2026/data/frosset.json")]
+sjekk(".gitignore stenger ute <liga>/<år>.ny/, men ikke <liga>/<år>/", _gi == [0, 0, 1], str(_gi))
+# Livstegnet: en feilet frysing får sin egen kategori
+import livstegn as _lt
+_kat = _lt.hva_feilet("failure", {"frys": {"outcome": "failure"}}, {})
+sjekk("livstegn: rød kjøring med feilet frysing får kategorien «frysing feilet»",
+      bool(_kat) and _kat[0] == "frysing feilet", str(_kat))
 
 # Hver suite vokter seg selv: en lekkasje herfra skal ikke vaere usynlig til
 # noen tilfeldigvis kjorer failsafe etterpaa.
