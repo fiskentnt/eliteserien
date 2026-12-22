@@ -128,12 +128,33 @@ def _finn(celler, suffiks):
     return None
 
 
-def _navn(rått, cfg):
+def _navn(rått, cfg, streng=True):
     n = html.unescape(rått).strip()
     n = cfg["navn"].get(n, n)
-    if n not in cfg["lag"]:
+    if streng and n not in cfg["lag"]:
         raise EsDataError(f"ukjent lagnavn fra {cfg['ntf_base']}: {rått.strip()!r} (tolket som {n!r})")
     return n
+
+
+# LAGNAVN OG SESONG (22.12.2026). Lagsettet i ligaer.py er den AKTIVE
+# sesongens. Viser ligasiden neste sesong, med opprykkslag, kastet tolkeren
+# EsDataError paa forste ukjente lag, for noe var filtrert paa sesong.
+# Henteloggen fikk «feil» for ntf-terminliste i hver henting, ogsaa fra
+# oppdagelsen etter frysingen, og kildevakten ble rod i hver kjoring. Naa
+# kreves et kjent lag bare for rader i aktiv sesong (eller naar sesongen
+# eller datoen er ukjent). Rader fra en annen sesong faar navnet slik kilden
+# skriver det, etter navnekartet; den vanlige kjoringen holder dem utenfor
+# (bare_aktiv_sesong), og oppdagelsen validerer dem som hel sesong.
+def _aktiv_sesong(liga):
+    try:
+        import sesong as _ses
+        return _ses.aktiv_sesong(ROT, liga, log=lambda _s: None)
+    except Exception:
+        return None
+
+
+def _streng(aar, aktiv):
+    return aktiv is None or not aar or str(aar) == str(aktiv)
 
 
 # NTFS RESULTATSIDE OG UTC (2.10.2026). Ranheim - Egersund hadde avspark
@@ -196,7 +217,8 @@ def kjente_uspilte(liga, rot=None):
 
 
 def parse_rad(rad, kilde, cfg, klasser="", naa=None, log=lambda s: None,
-              har_resultat=None, hoppet=None, kjent_avspark=None, uspilt_avspark=None):
+              har_resultat=None, hoppet=None, kjent_avspark=None, uspilt_avspark=None,
+              aktiv=None):
     """Én kamprad -> dict, eller None hvis raden ikke hører til ligaen.
 
     har_resultat(hjemme, borte): True hvis kampen alt har resultat i
@@ -227,10 +249,11 @@ def parse_rad(rad, kilde, cfg, klasser="", naa=None, log=lambda s: None,
     m = LAG_RE.search(ren)
     if not m:
         raise EsDataError(f"klarte ikke lese lagene fra rad ({kilde}): {ren.strip()[:200]!r}")
-    hjemme, borte = _navn(m.group(1), cfg), _navn(m.group(2), cfg)
-
     dato_celle = _finn(celler, "--date") or ""
     d = DATO_RE.search(dato_celle)
+    # Kjent lag kreves bare i aktiv sesong (se _streng over).
+    streng = _streng(d.group(3) if d else None, aktiv)
+    hjemme, borte = _navn(m.group(1), cfg, streng), _navn(m.group(2), cfg, streng)
     if not d:
         # NTF viste "Invalid date." for Kongsvinger - Hødd (spilt 20.9.2026,
         # 5-1) paa OBOS-resultatsiden, og hele hentingen stoppet hver dag.
@@ -345,14 +368,18 @@ def parse_rad(rad, kilde, cfg, klasser="", naa=None, log=lambda s: None,
 
 
 def parse_side(html_tekst, kilde, liga, naa=None, log=lambda s: None,
-               har_resultat=None, hoppet=None, kjent_avspark=None, uspilt_avspark=None):
+               har_resultat=None, hoppet=None, kjent_avspark=None, uspilt_avspark=None,
+               aktiv="registeret"):
     cfg = oppsett(liga)
     naa = naa or datetime.now(OSLO)
+    if aktiv == "registeret":
+        aktiv = _aktiv_sesong(liga)
     ut = []
     for klasser, rad in RAD_RE.findall(html_tekst):
         rad_data = parse_rad(rad, kilde, cfg, klasser, naa, log,
                              har_resultat=har_resultat, hoppet=hoppet,
-                             kjent_avspark=kjent_avspark, uspilt_avspark=uspilt_avspark)
+                             kjent_avspark=kjent_avspark, uspilt_avspark=uspilt_avspark,
+                             aktiv=aktiv)
         if rad_data:
             ut.append(rad_data)
     if not ut:
@@ -517,10 +544,16 @@ def hent_kalender(liga, log=lambda s: None):
         raise
 
 
-def parse_kalender(tekst, liga):
+def parse_kalender(tekst, liga, aktiv="registeret"):
     """[{round, date, time, home, away}] fra kalenderfeeden. EsDataError hvis
-    den ikke kan leses, eller samme kamp staar med ulik runde, dato eller tid."""
+    den ikke kan leses, eller samme kamp staar med ulik runde, dato eller tid.
+    Er aktiv sesong kjent, kommer bare dens kamper med: alle som bruker feeden
+    (datobekreftelsen, reserven for terminlisten, den daglige revisjonen)
+    gjelder aktiv sesong og slaar opp paa (hjemme, borte), saa en 2027-kamp
+    med samme lagpar ville ellers gitt en 2026-kamp feil dato (22.12.2026)."""
     cfg = oppsett(liga)
+    if aktiv == "registeret":
+        aktiv = _aktiv_sesong(liga)
     # Lange linjer er brettet: linjeskift fulgt av mellomrom eller tab.
     linjer = re.sub(r"\r?\n[ \t]", "", tekst).splitlines()
     hendelser, cur = [], None
@@ -535,22 +568,32 @@ def parse_kalender(tekst, liga):
             navn = l.split(":", 1)[0].split(";", 1)[0]
             if navn in ("SUMMARY", "DESCRIPTION", "DTSTART"):
                 cur[navn] = l if navn == "DTSTART" else l.split(":", 1)[1]
-    ut = {}
+    ut, annen = {}, 0
     for h in hendelser:
         lag = (h.get("SUMMARY") or "").split(" - ")
         r = KAL_RUNDE_RE.search(h.get("DESCRIPTION") or "")
         d = _kal_start(h.get("DTSTART"))
         if len(lag) != 2 or not r or not d:
             raise EsDataError(f"uventet oppføring i kalenderfeeden for {liga}: {h}")
+        if aktiv is not None and d[0][:4] != str(aktiv):
+            annen += 1
+            continue
         rad = {"round": int(r.group(1)), "date": d[0], "time": d[1],
-               "home": _navn(lag[0].replace("\\,", ","), cfg), "away": _navn(lag[1].replace("\\,", ","), cfg)}
+               "home": _navn(lag[0].replace("\\,", ","), cfg),
+               "away": _navn(lag[1].replace("\\,", ","), cfg)}
         k = (rad["home"], rad["away"])
         if k in ut and ut[k] != rad:
             raise EsDataError(f"{k[0]}-{k[1]} står to ganger i kalenderfeeden for {liga} med ulik "
                               f"runde, dato eller tid: {ut[k]} og {rad}")
         ut[k] = rad
+    if not ut and annen:
+        # Bare kamper fra en annen sesong (neste sesong er lagt ut, eller den
+        # aktive er ute av feeden): ikke en feil i feeden. Tom liste; den
+        # daglige revisjonen gir da sin rolige advarsel (revider_kalender).
+        return []
     if not ut:
-        raise EsDataError(f"kalenderfeeden for {liga} hadde ingen kamper")
+        raise EsDataError(f"kalenderfeeden for {liga} hadde ingen kamper"
+                          + (f" i sesongen {aktiv}" if aktiv is not None else ""))
     return sorted(ut.values(), key=lambda m: (m["date"], m["time"] or "", m["home"]))
 
 

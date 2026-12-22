@@ -1648,8 +1648,8 @@ sjekk("uten tabell fra ligasiden: advarsel om at den ikke er sammenlignet, ingen
 
 print("\n=== Kalenderfeeden: den løpende kontrollen av runde, dato og avspark ===")
 _kal_o = (TESTDATA / "ntf_obos_kalender_2026-10-01.ics").read_text("utf-8")
-_ko = ntf_source.parse_kalender(_kal_o, "obos")
-_ke = ntf_source.parse_kalender((TESTDATA / "ntf_eliteserien_kalender_2026-10-01.ics").read_text("utf-8"), "eliteserien")
+_ko = ntf_source.parse_kalender(_kal_o, "obos", aktiv="2026")
+_ke = ntf_source.parse_kalender((TESTDATA / "ntf_eliteserien_kalender_2026-10-01.ics").read_text("utf-8"), "eliteserien", aktiv="2026")
 sjekk("OBOS-feeden: 58 oppføringer, de to identiske dublettene slått sammen til 56 kamper",
       _kal_o.count("BEGIN:VEVENT") == 58 and len(_ko) == 56, f"{_kal_o.count('BEGIN:VEVENT')} {len(_ko)}")
 sjekk("Eliteserien-feeden: 72 kamper", len(_ke) == 72, str(len(_ke)))
@@ -1657,13 +1657,13 @@ _rd = next(m for m in _ko if (m["home"], m["away"]) == ("Ranheim", "Egersund"))
 sjekk("Ranheim TF - Egersund: runde 24, 2.10. kl. 19.00, Ranheim TF oversatt",
       (_rd["round"], _rd["date"], _rd["time"]) == (24, "2026-10-02", "19:00"), str(_rd))
 _brettet = _kal_o.replace("DESCRIPTION: OBOS-ligaen (runde 24)", "DESCRIPTION: OBOS-ligaen (ru\r\n nde 24)", 1)
-sjekk("brettede linjer (linjeskift + mellomrom) leses som én", ntf_source.parse_kalender(_brettet, "obos") == _ko)
+sjekk("brettede linjer (linjeskift + mellomrom) leses som én", ntf_source.parse_kalender(_brettet, "obos", aktiv="2026") == _ko)
 _tz_tekst = _kal_o.replace("BEGIN:VEVENT", "BEGIN:VTIMEZONE\nDTSTART:20160301T020000\nEND:VTIMEZONE\nBEGIN:VEVENT", 1)
-sjekk("DTSTART i tidssonedefinisjonen (VTIMEZONE) leses ikke som en kamp", ntf_source.parse_kalender(_tz_tekst, "obos") == _ko)
+sjekk("DTSTART i tidssonedefinisjonen (VTIMEZONE) leses ikke som en kamp", ntf_source.parse_kalender(_tz_tekst, "obos", aktiv="2026") == _ko)
 _konflikt = _kal_o.replace("END:VCALENDAR", "BEGIN:VEVENT\nSUMMARY:Ranheim TF - Egersund\nDESCRIPTION: OBOS-ligaen (runde 24)\n"
                            "DTSTART;TZID=Europe/Oslo:20261002T181500\nEND:VEVENT\nEND:VCALENDAR")
 try:
-    ntf_source.parse_kalender(_konflikt, "obos")
+    ntf_source.parse_kalender(_konflikt, "obos", aktiv="2026")
     _kast = None
 except ntf_source.EsDataError as e:
     _kast = str(e)
@@ -1710,11 +1710,11 @@ _tz_tilfeller = [("DTSTART;TZID=Europe/Oslo:20261003T160000", ("2026-10-03", "16
                  ("DTSTART;TZID=Europe/London:20261003T150000", ("2026-10-03", "16:00")),
                  ("DTSTART:20261107T170000Z", ("2026-11-07", "18:00")),
                  ("DTSTART;VALUE=DATE:20261003", ("2026-10-03", None))]
-_tz_ut = [(d, (lambda r: (r[0]["date"], r[0]["time"]))(ntf_source.parse_kalender(_ett_kal(d), "obos"))) for d, _v in _tz_tilfeller]
+_tz_ut = [(d, (lambda r: (r[0]["date"], r[0]["time"]))(ntf_source.parse_kalender(_ett_kal(d), "obos", aktiv="2026"))) for d, _v in _tz_tilfeller]
 sjekk("DTSTART i norsk tid, flytende, UTC (Z og TZID=UTC), en annen sone, vintertid og heldag: alle til norsk tid",
       [u for _d, u in _tz_ut] == [v for _d, v in _tz_tilfeller], str(_tz_ut))
 try:
-    ntf_source.parse_kalender(_ett_kal("DTSTART;TZID=Mars/Olympus:20261003T160000"), "obos")
+    ntf_source.parse_kalender(_ett_kal("DTSTART;TZID=Mars/Olympus:20261003T160000"), "obos", aktiv="2026")
     _kast = None
 except ntf_source.EsDataError as e:
     _kast = str(e)
@@ -1723,7 +1723,7 @@ sjekk("ukjent tidssone: tydelig feil, ikke en gjetning", _kast is not None and "
 # sto med avsparket i UTC under TZID=Europe/Oslo (NTF lagret tiden slik da
 # oppføringen ble endret ved kampslutt). Revisjonen ga fem advarsler
 # ("avspark 16:00 hos oss, 14:00 i kalenderfeeden").
-_k3 = ntf_source.parse_kalender((TESTDATA / "ntf_obos_kalender_2026-10-03.ics").read_text("utf-8"), "obos")
+_k3 = ntf_source.parse_kalender((TESTDATA / "ntf_obos_kalender_2026-10-03.ics").read_text("utf-8"), "obos", aktiv="2026")
 _hs = next(m for m in _k3 if (m["home"], m["away"]) == ("Haugesund", "Stabæk"))
 sjekk("feeden 3.10.: Haugesund - Stabæk står med 14:00 (avsparket 16:00 i UTC)", _hs["time"] == "14:00", str(_hs))
 _v3 = {k: dict(m) for k, m in _fasit_alle["obos"].items()}
@@ -3305,7 +3305,7 @@ _naa_r = _dt(2026, 10, 3, 18, 33, tzinfo=_tz.utc)
 def _forrige(l):
     return leaguedata.forrige_terminliste(ROT / "tests" / "data" / "2026-10-01" / l / "data", "2026")
 _fo, _fe = _forrige("obos"), _forrige("eliteserien")
-_kal3 = lambda: ntf_source.parse_kalender((TESTDATA / "ntf_obos_kalender_2026-10-03.ics").read_text("utf-8"), "obos")
+_kal3 = lambda: ntf_source.parse_kalender((TESTDATA / "ntf_obos_kalender_2026-10-03.ics").read_text("utf-8"), "obos", aktiv="2026")
 _hl_obos = lambda: [_hls.parse_kamp(m, "obos") for m in {m["id"]: m for m in _hl_les("sesong_obos_2026")}.values()]
 _feil = lambda: (_ for _ in ()).throw(RuntimeError("svarer ikke"))
 _ix = lambda rader: {(m["home"], m["away"]): m for m in rader}

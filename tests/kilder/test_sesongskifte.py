@@ -1621,6 +1621,251 @@ _kat = _lt.hva_feilet("failure", {"frys": {"outcome": "failure"}}, {})
 sjekk("livstegn: rød kjøring med feilet frysing får kategorien «frysing feilet»",
       bool(_kat) and _kat[0] == "frysing feilet", str(_kat))
 
+print("\n=== Ligasiden viser 2027 med opprykkslag (lagret HTML 22.12.2026) ===")
+# NTF kan legge 2027 ut på ligasiden når som helst. Terminlisten bygges her av
+# den lagrede resultatsiden (240 ekte rader), med året 2027, uten resultat, og
+# to lag byttet ut som i NFFs oppsett 22.12.2026. Før rettingen kastet tolkeren
+# EsDataError på første ukjente lag, hentingsloggen fikk «feil» for
+# ntf-terminliste, og kildevakten (hentelogg.sjekk, i hver kjøring) ble rød
+# etter tre feil på rad: i hver kjøring, også etter frysingen, fordi
+# oppdagelsen henter ligasiden hver dag.
+import gzip as _gz_l, re as _re_l, hentelogg as _hl_l, ntf_source as _ntf_l, os as _os_l
+from datetime import date as _date_l
+_LS = ROT / "tests" / "data" / "ligaside-2026-12-22"
+_ls_les = lambda n: _gz_l.decompress((_LS / f"{n}.html.gz").read_bytes()).decode("utf-8")
+_BYTT27 = {"eliteserien": {"Aalesund": "Strømsgodset", "Start": "Haugesund"},
+           "obos": {"Strømsgodset": "Aalesund", "Haugesund": "Start"}}
+_RADX = _re_l.compile(r'(<tr[^>]*class="[^"]*schedule__match[^"]*"[^>]*>.*?</tr>)', _re_l.S)
+def _terminliste27(liga):
+    rader = []
+    for r in _RADX.findall(_ls_les(f"{liga}_resultater")):
+        r = r.replace("schedule__match--played", "schedule__match--upcoming")
+        r = _re_l.sub(r'<td class="schedule__match__item schedule__match__item--result">.*?</td>', "", r, flags=_re_l.S)
+        r = _re_l.sub(r'<span class="schedule__match__score">.*?</span>', "", r, flags=_re_l.S)
+        r = r.replace('date__year">2026<', 'date__year">2027<')
+        for a, b in _BYTT27[liga].items():
+            r = _re_l.sub(rf'(?<![\wæøåÆØÅ]){_re_l.escape(a)}(?![\wæøåÆØÅ])', b, r)
+        rader.append(r)
+    side = _ls_les(f"{liga}_terminliste")
+    assert "Kamper for ny sesong kommer" in side
+    return side.replace("Kamper for ny sesong kommer så snart dette er klart",
+                        "<table><tbody>" + "".join(rader) + "</tbody></table>", 1)
+def _sb27(liga):
+    sb = Path(tempfile.mkdtemp(prefix="ligaside27_"))
+    (sb / "data").mkdir()
+    for l in LIGAER:
+        (sb / LIGAER[l]["data"]).mkdir(parents=True)
+        for f in ("matches.json", "fixtures.json"):
+            shutil.copy2(ROT / LIGAER[l]["data"] / f, sb / LIGAER[l]["data"] / f)
+        sesong.init(sb, l, "2026", log=lambda _s: None)
+    return sb
+for _liga in ("eliteserien", "obos"):
+    _t27, _r26 = _terminliste27(_liga), _ls_les(f"{_liga}_resultater")
+    _sb = _sb27(_liga)
+    _e = (_ntf_l.hent, _ntf_l.ROT, _hl_l.KATALOG, oppdag_sesong.ROT)
+    _ntf_l.hent = lambda url, **kw: _r26 if url.endswith("resultater") else _t27
+    _ntf_l.ROT, _hl_l.KATALOG, oppdag_sesong.ROT = _sb, _sb / "data" / "hentelogg", _sb
+    _kast, _rader = [], []
+    try:
+        with _vern.miljo(GITHUB_ACTIONS=None, GITHUB_WORKFLOW=None):
+            for _i in range(3):           # tre kjøringer på rad
+                try:
+                    _rader = _ntf_l.fetch_all(_liga, log=lambda _s: None)
+                except Exception as e:
+                    _kast.append(f"{type(e).__name__}: {e}")
+            import io as _io_ls, contextlib as _cl_ls
+            with _cl_ls.redirect_stdout(_io_ls.StringIO()), _cl_ls.redirect_stderr(_io_ls.StringIO()):
+                _vakt = _hl_l.sjekk()
+            _r27 = [r for r in _rader if (r.get("date") or "").startswith("2027")]
+            _nye = set(_BYTT27[_liga].values())
+            sjekk(f"{_liga}: ligasiden med 2027 og to nye lag kaster ikke ukjent lagnavn",
+                  not _kast, (_kast or [""])[0][:160])
+            sjekk(f"{_liga}: kildevakten er grønn etter tre slike hentinger (ikke rødt i hver kjøring)",
+                  _vakt == 0, f"hentelogg.sjekk() = {_vakt}")
+            sjekk(f"{_liga}: alle 240 2027-kampene kommer med, med de nye lagene",
+                  len(_r27) == 240 and _nye <= {r["home"] for r in _r27}, f"{len(_r27)}")
+            try:
+                _akt, _ford = __import__("reconcile_ny").bare_aktiv_sesong(_rader, "2026")
+            except Exception as e:
+                _akt, _ford = [], f"{type(e).__name__}: {str(e)[:100]}"
+            sjekk(f"{_liga}: den vanlige kjøringen holder 2027 utenfor (bare 2026-rader går videre)",
+                  _akt and all(r["date"].startswith("2026") for r in _akt), str(_ford))
+            # Et ukjent lag i AKTIV sesong er fortsatt en feil.
+            _t26feil = _t27.replace('date__year">2027<', 'date__year">2026<')
+            _ntf_l.hent = lambda url, **kw: _r26 if url.endswith("resultater") else _t26feil
+            try:
+                _ntf_l.fetch_all(_liga, log=lambda _s: None); _k26 = ""
+            except _ntf_l.EsDataError as e:
+                _k26 = str(e)
+            sjekk(f"{_liga}: et ukjent lag i aktiv sesong (2026) gir fortsatt EsDataError",
+                  "ukjent lagnavn" in _k26, _k26[:120])
+            # Frosset 2026: update_data henter ikke, men oppdagelsen gjør det
+            # hver dag. Den skal registrere 2027 som klar, ikke logge feil.
+            _ntf_l.hent = lambda url, **kw: _r26 if url.endswith("resultater") else _t27
+            (_sb / _liga / "2026" / "data").mkdir(parents=True)
+            (_sb / _liga / "2026" / "data" / "frosset.json").write_text("{}")
+            with _cl_ls.redirect_stdout(_io_ls.StringIO()):
+                _ko = oppdag_sesong.main([_liga], naa=datetime(2026, 12, 28, 10, tzinfo=timezone.utc))
+                _vakt2 = _hl_l.sjekk()
+            _b27 = sesong.les(_sb)["ligaer"][_liga]["sesonger"].get("2027", {})
+            sjekk(f"{_liga}: frosset 2026, oppdagelsen ser 2027: status «klar», kildevakten grønn",
+                  _ko == 0 and _b27.get("status") == "klar" and _vakt2 == 0,
+                  f"kode {_ko}, status {_b27.get('status')}, vakt {_vakt2}")
+            # Sperret: 2. januar byttes ikke, og det er advarsel, ikke rødt.
+            if not hasattr(sesong, "sperr"):
+                sjekk(f"{_liga}: sesong.sperr finnes", False, "mangler"); continue
+            sesong.sperr(_sb, _liga, "2027-planen er ikke ferdig", log=lambda _s: None)
+            _ut_b = []
+            _kb = sesong.bytt(_sb, _date_l(2027, 1, 2), True, log=_ut_b.append, ligaer=[_liga])
+            sjekk(f"{_liga}: klar og frosset, men sperret: ikke byttet 2.1., kode 0 og SPERRET i loggen",
+                  _kb == 0 and sesong.aktiv_sesong(_sb, _liga) == "2026" and any("SPERRET" in x for x in _ut_b),
+                  f"kode {_kb} {_ut_b}")
+            sesong.aapne(_sb, _liga, log=lambda _s: None)
+            _kb2 = sesong.bytt(_sb, _date_l(2027, 1, 2), True, log=lambda _s: None, ligaer=[_liga])
+            sjekk(f"{_liga}: etter aapne byttes det 2.1.", _kb2 == 0 and sesong.aktiv_sesong(_sb, _liga) == "2027",
+                  f"kode {_kb2} aktiv {sesong.aktiv_sesong(_sb, _liga)}")
+    finally:
+        _ntf_l.hent, _ntf_l.ROT, _hl_l.KATALOG, oppdag_sesong.ROT = _e
+        shutil.rmtree(_sb, ignore_errors=True)
+
+# Kalenderfeeden (daglig revisjon, reserve for terminlisten): samme lagpar i
+# 2026 og 2027 er to kamper, og nye lag i 2027 er ikke en feil.
+def _ics(rader, alt):
+    h = "".join(f"BEGIN:VEVENT\nSUMMARY:{m['home']} - {m['away']}\nDESCRIPTION: {alt} (runde {m['round']})\n"
+                f"DTSTART;TZID=Europe/Oslo:{m['date'].replace('-', '')}T180000\nEND:VEVENT\n" for m in rader)
+    return "BEGIN:VCALENDAR\n" + h + "END:VCALENDAR\n"
+_k26 = [{"home": h, "away": b_, "round": 1, "date": "2026-11-01"} for h, b_ in (("Brann", "Molde"), ("Start", "Viking"))]
+_k27 = [{"home": h, "away": b_, "round": 1, "date": "2027-03-14"} for h, b_ in (("Brann", "Molde"), ("Strømsgodset", "Viking"))]
+try:
+    _kal = _ntf_l.parse_kalender(_ics(_k26 + _k27, "Eliteserien"), "eliteserien", aktiv="2026"); _kf = ""
+except Exception as e:
+    _kal, _kf = [], f"{type(e).__name__}: {e}"
+sjekk("kalenderfeeden med 2026 og 2027 (samme lagpar, nytt lag i 2027) leses uten feil, bare 2026-kampene",
+      not _kf and [(m["home"], m["date"]) for m in _kal] == [("Brann", "2026-11-01"), ("Start", "2026-11-01")],
+      _kf[:160] or str(_kal))
+# Datobekreftelsen i update_data slaar opp paa (hjemme, borte): 2026-kampen
+# Brann-Molde skal ha 2026-datoen, ikke 2027-datoen med samme lagpar.
+_fasit = {(r["home"], r["away"]): r["date"] for r in _kal}
+sjekk("kalenderfeeden: Brann-Molde faar 2026-datoen i oppslaget, ikke 2027-datoen",
+      _fasit.get(("Brann", "Molde")) == "2026-11-01", str(_fasit.get(("Brann", "Molde"))))
+try:
+    _kal27 = _ntf_l.parse_kalender(_ics(_k26 + _k27[:1], "Eliteserien"), "eliteserien", aktiv="2027"); _kf = ""
+except Exception as e:
+    _kal27, _kf = [], f"{type(e).__name__}: {e}"
+sjekk("kalenderfeeden med aktiv 2027: bare 2027-kampen, 2026-kampene er utenfor",
+      [(m["home"], m["date"]) for m in _kal27] == [("Brann", "2027-03-14")], _kf[:160] or str(_kal27))
+# Reviewer runde 1, funn 3: en feed med bare 2027-kamper mens 2026 er aktiv
+# er ikke en feil i feeden. Tom liste, og revisjonen gir sin rolige advarsel
+# («ingen kamper i sesongen»), ikke «feil» i henteloggen.
+_k27kjent = [{"home": "Brann", "away": "Molde", "round": 1, "date": "2027-03-14"}]
+try:
+    _tom = _ntf_l.parse_kalender(_ics(_k27kjent, "Eliteserien"), "eliteserien", aktiv="2026"); _kf = ""
+except Exception as e:
+    _tom, _kf = None, f"{type(e).__name__}: {e}"
+sjekk("kalenderfeeden med bare 2027 mens 2026 er aktiv: tom liste, ikke EsDataError", _tom == [], _kf[:160] or str(_tom))
+try:
+    _ntf_l.parse_kalender("BEGIN:VCALENDAR\nEND:VCALENDAR\n", "eliteserien", aktiv="2026"); _kf = ""
+except _ntf_l.EsDataError as e:
+    _kf = str(e)
+sjekk("kalenderfeeden helt uten kamper er fortsatt EsDataError", "ingen kamper" in _kf, _kf[:120])
+# Lagsettet er fortsatt 2026-lagene (steg 5 i 2027-planen). Et bytte nå ville
+# gitt ukjent lag i aktiv sesong: en grunn til at byttet er sperret.
+try:
+    _ntf_l.parse_kalender(_ics(_k27, "Eliteserien"), "eliteserien", aktiv="2027"); _kf = ""
+except _ntf_l.EsDataError as e:
+    _kf = str(e)
+sjekk("kalenderfeeden med aktiv 2027 og 2026-lagsettet: nytt lag gir EsDataError (derfor sperren)",
+      "ukjent lagnavn" in _kf, _kf[:120])
+try:
+    _ntf_l.parse_kalender(_ics([{"home": "Strømsgodset", "away": "Viking", "round": 1, "date": "2026-11-01"}],
+                               "Eliteserien"), "eliteserien", aktiv="2026"); _kf = ""
+except _ntf_l.EsDataError as e:
+    _kf = str(e)
+sjekk("kalenderfeeden: ukjent lag i aktiv sesong gir fortsatt EsDataError", "ukjent lagnavn" in _kf, _kf[:120])
+
+print("\n=== Sperre for sesongbyttet (22.12.2026) ===")
+# Byttet skal ikke skje før hele 2027-planen er inne (tomme datafiler,
+# modellen uten kamper, 2026-hardkoding, navnekart, lagsett). En sperret liga
+# gir advarsel i januar, ikke rødt. Den andre ligaen er urørt.
+_sp = ny_sandkasse(LAG26)
+sesong.oppdag(_sp, "eliteserien", "2027", terminliste("2027", LAG26), log=lambda _s: None)
+sesong.oppdag(_sp, "obos", "2027", terminliste("2027", LAG26), log=lambda _s: None)
+for _l in LIGAER:
+    (_sp / _l / "2026" / "data").mkdir(parents=True, exist_ok=True)
+    (_sp / _l / "2026" / "data" / "frosset.json").write_text("{}")
+sesong.sperr(_sp, "eliteserien", "2027-planen er ikke ferdig", log=lambda _s: None)
+_blokk = sesong.les(_sp)["ligaer"]["eliteserien"]
+_g, _n, _h = sesong.skal_bytte(_blokk, _date_l(2027, 1, 2))
+sjekk("skal_bytte: klar, men sperret, gir ikke bytte, med grunnen", not _g and "SPERRET" in _h and "2027-planen" in _h, _h)
+_ut = []
+_k = sesong.bytt(_sp, _date_l(2027, 1, 2), True, log=_ut.append)
+sjekk("bytt 2.1.: sperret Eliteserien står, OBOS (ikke sperret) byttes, kode 0",
+      _k == 0 and sesong.aktiv_sesong(_sp, "eliteserien") == "2026" and sesong.aktiv_sesong(_sp, "obos") == "2027",
+      f"kode {_k} {_ut}")
+_sp2 = ny_sandkasse(LAG26)
+(_sp2 / "obos" / "2026" / "data").mkdir(parents=True, exist_ok=True)
+(_sp2 / "obos" / "2026" / "data" / "frosset.json").write_text("{}")
+sesong.sperr(_sp2, "obos", "2027-planen er ikke ferdig", log=lambda _s: None)
+_ut = []
+with _vern.miljo(GITHUB_ACTIONS="true"):
+    import io as _io_sp, contextlib as _cl_sp
+    _o = _io_sp.StringIO()
+    with _cl_sp.redirect_stdout(_o):
+        _k = sesong.bytt(_sp2, _date_l(2027, 1, 2), True, log=_ut.append, ligaer=["obos"])
+sjekk("sperret og 2027 ikke klar 2.1.: advarsel, ikke rødt (kode 0), ::warning i Actions",
+      _k == 0 and "::warning" in _o.getvalue() and not any(x.startswith("ALARM") for x in _ut), f"kode {_k} {_ut} {_o.getvalue()[:200]}")
+_k = sesong.bytt(_sp2, _date_l(2027, 1, 2), True, log=lambda _s: None, ligaer=["eliteserien"])
+sjekk("den andre ligaen (ikke sperret, ikke klar) er fortsatt rød 2.1.", _k == 1, f"kode {_k}")
+# Reviewer runde 1, funn 1: sperren skal ikke skjule at den gamle sesongen
+# aldri ble frosset (frys_sesong gir 3 «ikke ferdig» hver dag). Etter nyttår
+# er det rødt, sperret eller ikke. OBOS har 2027 klar, men 2026 er ikke frosset.
+_sp3 = ny_sandkasse(LAG26)
+sesong.oppdag(_sp3, "obos", "2027", terminliste("2027", LAG26), log=lambda _s: None)
+sesong.sperr(_sp3, "obos", "2027-planen er ikke ferdig", log=lambda _s: None)
+for _klar in (True, False):
+    if not _klar:
+        _sp3 = ny_sandkasse(LAG26)
+        sesong.sperr(_sp3, "obos", "2027-planen er ikke ferdig", log=lambda _s: None)
+    _ut = []
+    _k = sesong.bytt(_sp3, _date_l(2027, 1, 2), True, log=_ut.append, ligaer=["obos"])
+    sjekk(f"sperret, men 2026 IKKE FROSSET 2.1. (2027 {'klar' if _klar else 'ikke klar'}): rødt (kode 1), ALARM om frysingen",
+          _k == 1 and any(x.startswith("ALARM") and "FROSSET" in x for x in _ut), f"kode {_k} {_ut}")
+    _k = sesong.bytt(_sp3, _date_l(2026, 12, 28), True, log=lambda _s: None, ligaer=["obos"])
+    sjekk(f"sperret og ikke frosset før nyttår (2027 {'klar' if _klar else 'ikke klar'}): ikke rødt ennå", _k == 0, f"kode {_k}")
+# Funn 4: håndredigert sperre (ikke et objekt) og CLI uten verdi krasjer ikke.
+import subprocess as _sub_sp
+_sp4 = ny_sandkasse(LAG26)
+_d4 = sesong.les(_sp4); _d4["ligaer"]["obos"]["bytte_sperret"] = True; sesong.skriv(_sp4, _d4)
+try:
+    _g, _n, _h = sesong.skal_bytte(sesong.les(_sp4)["ligaer"]["obos"], _date_l(2027, 1, 2)); _f4 = ""
+except Exception as e:
+    _g, _h, _f4 = True, "", f"{type(e).__name__}: {e}"
+sjekk("bytte_sperret: true (for hånd) regnes som sperret, uten krasj", not _f4 and not _g and "SPERRET" in _h, _f4 or _h)
+for _args in (["sperr", "--liga", "obos", "--grunn"], ["sperr", "--liga"], ["aapne", "--liga"]):
+    _r = _sub_sp.run([sys.executable, str(ROT / "scripts" / "sesong.py"), str(_sp4)] + _args, capture_output=True, text=True)
+    sjekk(f"sesong.py {' '.join(_args)} (mangler verdi): kode 2, ingen traceback",
+          _r.returncode == 2 and "Traceback" not in _r.stderr, f"{_r.returncode} {_r.stderr[-120:]}")
+# Kommandolinja, som den kjøres for hånd
+import subprocess as _sub_sp
+_r = _sub_sp.run([sys.executable, str(ROT / "scripts" / "sesong.py"), str(_sp2), "sperr", "--liga", "eliteserien"],
+                 capture_output=True, text=True)
+sjekk("sesong.py sperr uten --grunn nekter (kode 2)", _r.returncode == 2, _r.stderr[-150:])
+_r = _sub_sp.run([sys.executable, str(ROT / "scripts" / "sesong.py"), str(_sp2), "sperr", "--liga", "eliteserien",
+                  "--grunn", "venter på 2027-planen"], capture_output=True, text=True)
+_b = sesong.les(_sp2)["ligaer"]
+sjekk("sesong.py sperr --liga eliteserien --grunn: bare Eliteserien sperret, med grunn og tidspunkt",
+      _r.returncode == 0 and (_b["eliteserien"].get("bytte_sperret") or {}).get("grunn") == "venter på 2027-planen"
+      and (_b["eliteserien"].get("bytte_sperret") or {}).get("satt") and "bytte_sperret" in _b["obos"], str(_b)[:300])
+_r = _sub_sp.run([sys.executable, str(ROT / "scripts" / "sesong.py"), str(_sp2), "aapne", "--liga", "obos"],
+                 capture_output=True, text=True)
+_b = sesong.les(_sp2)["ligaer"]
+sjekk("sesong.py aapne --liga obos: OBOS åpnet, Eliteserien fortsatt sperret",
+      _r.returncode == 0 and "bytte_sperret" not in _b["obos"] and "bytte_sperret" in _b["eliteserien"], str(_b)[:300])
+# Det publiserte registeret: begge ligaene er sperret til planen er ferdig.
+_reg = json.loads((ROT / "data" / "sesonger.json").read_text(encoding="utf-8"))["ligaer"]
+sjekk("data/sesonger.json: begge ligaene har bytte_sperret med grunn",
+      all((_reg[l].get("bytte_sperret") or {}).get("grunn") for l in LIGAER), str({l: _reg[l].get("bytte_sperret") for l in LIGAER}))
+
 # Hver suite vokter seg selv: en lekkasje herfra skal ikke vaere usynlig til
 # noen tilfeldigvis kjorer failsafe etterpaa.
 _vern.sjekk_urort(sjekk)

@@ -314,6 +314,15 @@ def oppdag(rot, liga, sesong, rader, log=print):
 
 # ------------------------------------------------------------------- byttet
 
+def _sperre(blokk):
+    """bytte_sperret som objekt, også om den er skrevet for hånd som true
+    eller tekst. None når ligaen ikke er sperret."""
+    s = blokk.get("bytte_sperret")
+    if not s:
+        return None
+    return s if isinstance(s, dict) else {"grunn": str(s)}
+
+
 def skal_bytte(blokk, i_dag):
     """(bytt?, neste, begrunnelse) for én liga. Ren funksjon, ingen filer."""
     aktiv = blokk.get("aktiv")
@@ -326,6 +335,14 @@ def skal_bytte(blokk, i_dag):
     if i_dag.year <= int(aktiv):
         return False, neste, (f"{aktiv} er aktiv ut kalenderåret "
                               f"(i dag {i_dag.isoformat()}); {neste} er {status}")
+    # SPERREN (22.12.2026): byttet venter til 2027-planen er ferdig (tomme
+    # datafiler, modellen uten kamper, 2026-hardkoding, navnekart, lagsett),
+    # selv om neste sesong er klar. Settes og loftes for haand: sperr/aapne.
+    sperre = _sperre(blokk)
+    if sperre:
+        return False, neste, (f"SPERRET: {sperre.get('grunn') or 'uten grunn'} "
+                              f"(satt {sperre.get('satt', '?')}); {neste} er {status}, "
+                              f"{aktiv} blir stående. Løft med: sesong.py . aapne --liga <liga>")
     if status != "klar":
         return False, neste, (f"VENTER: det er {i_dag.year}, men {neste} er {status} "
                               f"-- terminlisten er ikke validert, {aktiv} blir stående")
@@ -370,7 +387,18 @@ Byttet krever at den gamle sesongen er FROSSET, se er_frosset().
         # ingen ser det for noen ser tabellen.
         if (not gjør and i_dag.year > int(blokk["aktiv"])
                 and f"{liga}: {hvorfor}" not in alarm):
-            alarm.append(f"{liga}: {hvorfor}")
+            if _sperre(blokk) and not er_frosset(rot, liga, blokk["aktiv"]):
+                # Sperren skal ikke skjule at den gamle sesongen aldri ble
+                # frosset (frys_sesong gir 3, «ikke ferdig», hver dag).
+                alarm.append(f"{liga}: {blokk['aktiv']} er IKKE FROSSET etter nyttår "
+                             f"(byttet er også sperret: {hvorfor})")
+            elif _sperre(blokk):
+                # Sperret og frosset: advarsel, ikke rødt (brukeren 22.12.2026).
+                # Siden viser den frosne sesongen, og sperren er satt med vilje.
+                if os.environ.get("GITHUB_ACTIONS"):
+                    print(f"::warning title=Sesongskiftet er sperret ({liga})::{hvorfor}")
+            else:
+                alarm.append(f"{liga}: {hvorfor}")
         if gjør and utfor:
             blokk["sesonger"].setdefault(blokk["aktiv"], {})["status"] = "frosset"
             blokk["sesonger"][neste]["status"] = "aktiv"
@@ -391,11 +419,40 @@ Byttet krever at den gamle sesongen er FROSSET, se er_frosset().
     return 0
 
 
+def sperr(rot, liga, grunn, log=print):
+    """Sperrer byttet for EN liga til sperren løftes med aapne()."""
+    if liga not in LIGAER:
+        raise KeyError(f"ukjent liga: {liga}")
+    if not (grunn or "").strip():
+        raise ValueError("grunn er påkrevd")
+    d = les(rot)
+    blokk = d["ligaer"][liga]
+    blokk["bytte_sperret"] = {"grunn": grunn.strip(),
+                              "satt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    skriv(rot, d)
+    log(f"{liga}: byttet er sperret ({grunn.strip()})")
+    return 0
+
+
+def aapne(rot, liga, log=print):
+    """Løfter sperren. Byttet skjer da i neste kjøring hvis neste sesong er klar."""
+    if liga not in LIGAER:
+        raise KeyError(f"ukjent liga: {liga}")
+    d = les(rot)
+    if d["ligaer"][liga].pop("bytte_sperret", None) is None:
+        log(f"{liga}: byttet var ikke sperret")
+        return 0
+    skriv(rot, d)
+    log(f"{liga}: sperren er løftet")
+    return 0
+
+
 def status(rot, log=print):
     d = les(rot)
     for liga in LIGAER:
         blokk = d["ligaer"].get(liga, {})
-        log(f"{liga:12} aktiv: {blokk.get('aktiv')}")
+        log(f"{liga:12} aktiv: {blokk.get('aktiv')}"
+            + (f"  SPERRET: {_sperre(blokk).get('grunn')}" if _sperre(blokk) else ""))
         for s in sorted(blokk.get("sesonger", {})):
             i = blokk["sesonger"][s]
             v = i.get("validering", {})
@@ -433,6 +490,22 @@ def main():
                 return 2
             ligaer = [liga]
         return bytt(rot, i_dag, "--utfor" in sys.argv, ligaer=ligaer)
+    if cmd in ("sperr", "aapne"):
+        def _verdi(flagg):
+            i = sys.argv.index(flagg) + 1 if flagg in sys.argv else len(sys.argv)
+            return sys.argv[i] if i < len(sys.argv) else None
+        liga = _verdi("--liga")
+        if liga not in LIGAER:
+            print(f"bruk: sesong.py <rot> {cmd} --liga <{'|'.join(LIGAER)}>"
+                  + (' --grunn "..."' if cmd == "sperr" else ""), file=sys.stderr)
+            return 2
+        if cmd == "aapne":
+            return aapne(rot, liga)
+        grunn = _verdi("--grunn") or ""
+        if not grunn.strip():
+            print("NEKTER: --grunn er påkrevd.", file=sys.stderr)
+            return 2
+        return sperr(rot, liga, grunn)
     print(f"ukjent kommando {cmd!r}", file=sys.stderr)
     return 2
 
