@@ -4156,6 +4156,43 @@ with _cl_l.redirect_stdout(_ut_gh):
                                     "GITHUB_ACTIONS": "true", "GH_TOKEN": "t"})
 sjekk("gh feiler: exit 0, en linje i loggen, og /fail går som før",
       _k == 0 and "varsel-issuene: CalledProcessError" in _ut_gh.getvalue() and _lt_ping[0][0] == _HC + "/fail", _ut_gh.getvalue()[-300:])
+# Funn 4 (22.12.2026): en feilet frysing skal varsles også når kjøringen alt
+# er rød av noe annet (kilde ute, resultatregel). Ellers fikk den samme nøkkel
+# som feilen som sto, og ingen ny issue eller e-post, i fem dager før 1.1.
+for _ann in ("kildevakt", "resultatregel"):
+    _gh_kall.clear(); _lt_ping.clear()
+    _lt._gh = lambda args: (_gh_kall.append(list(args)), "[]")[1]
+    (_lt.LIGAER["eliteserien"][1] / "status.json").write_text(_json.dumps(_GRONN), encoding="utf-8")
+    with _cl_l.redirect_stdout(_io_l.StringIO()):
+        _lt.main(["eliteserien"], {"HC_URL": _HC, "JOBB_STATUS": "failure", "GITHUB_ACTIONS": "true", "GH_TOKEN": "t",
+                                   "STEG": _json.dumps({**_GATE_AAPEN, _ann: {"outcome": "failure"},
+                                                        "frys": {"outcome": "failure", "conclusion": "success"}})})
+    _ny_alle = [a for a in _gh_kall if a[:2] == ["issue", "create"]]
+    _ny_fr = [a for a in _ny_alle if "Frysingen feilet" in a[3]]
+    _titler = " | ".join(a[3] for a in _ny_alle)
+    _andre_ok = (("konflikt:" in _titler and "uten kontroll:" in _titler and len(_ny_alle) == 3)
+                 if _ann == "resultatregel" else ("steget «kildevakt» feilet" in _titler and len(_ny_alle) == 2))
+    sjekk(f"{_ann} og frys feilet: egen issue for frysingen, ved siden av den andre feilen",
+          len(_ny_fr) == 1 and _andre_ok, _titler[:300])
+    sjekk(f"{_ann} og frys feilet: /fail til healthchecks nevner frysingen",
+          bool(_lt_ping) and _lt_ping[0][0] == _HC + "/fail" and "Frysingen feilet" in str(_lt_ping[0][1] or ""),
+          str(_lt_ping)[:300])
+_gh_kall.clear(); _lt_ping.clear()
+_lt._gh = lambda args: (_gh_kall.append(list(args)), "[]")[1]
+with _cl_l.redirect_stdout(_io_l.StringIO()):
+    _lt.main(["eliteserien"], {"HC_URL": _HC, "JOBB_STATUS": "failure", "GITHUB_ACTIONS": "true", "GH_TOKEN": "t",
+                               "STEG": _json.dumps({**_GATE_AAPEN, "frys": {"outcome": "failure", "conclusion": "success"}})})
+_ny_fr = [a for a in _gh_kall if a[:2] == ["issue", "create"]]
+sjekk("bare frys feilet: én issue med kategorien «frysing feilet», ingen ekstra linje",
+      len(_ny_fr) == 1 and _ny_fr[0][3].startswith("Eliteserien: frysing feilet:") and "Frysingen feilet også" not in _ny_fr[0][5],
+      str(_gh_kall)[:300])
+# Nøkkelen for feilen som alt står, endres ikke av linjen om frysingen: en
+# åpen issue for kildevakten får ny tekst, ikke en ny issue og e-post.
+_uten = _lt.feilnokler("eliteserien", "kilde ute", "steget «kildevakt» feilet, se kjøringen")
+_med = _lt.feilnokler("eliteserien", *_lt.med_frys(("kilde ute", "steget «kildevakt» feilet, se kjøringen"),
+                                                    {"frys": {"outcome": "failure"}}))
+sjekk("med frysingen: nøkkelen for kildevakten er den samme, og frysingen får én nøkkel til",
+      set(_uten) <= set(_med) and len(_med) == len(_uten) + 1, f"{_uten} {_med}")
 _lt._gh = _ekte_gh
 _lt.LIGAER, _lt.urllib.request.urlopen = _lt_ekte
 

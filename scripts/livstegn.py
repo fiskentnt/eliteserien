@@ -74,6 +74,23 @@ STEG_KATEGORI = (
 )
 
 
+FRYS_LINJE = ("Frysingen feilet også: sesongen ble ikke frosset. "
+              "Se steget «Frys sesongen» i kjøringen.")
+
+
+def med_frys(feil, steg):
+    """Legger en egen linje for frysingen til detaljen når frysingen feilet,
+    men kjøringen fikk en annen kategori (22.12.2026). Linjen gir sin egen
+    nøkkel, og dermed egen issue og e-post, også når kategorien alt står
+    rød. Ellers ble en feilet frysing skjult bak en kilde som var ute,
+    nettopp i dagene før 1. januar."""
+    if not feil or feil[0] == "frysing feilet":
+        return feil
+    if (steg.get("frys") or {}).get("outcome") != "failure":
+        return feil
+    return feil[0], (str(feil[1] or "").rstrip() + "\n" + FRYS_LINJE).lstrip("\n")
+
+
 def kategori_av_tekst(tekst):
     """Hva feilteksten i status.json gjelder."""
     t = (tekst or "").lower()
@@ -282,7 +299,8 @@ def main(argv=None, env=None):
         print("Kjøringen ble avbrutt -- verken livstegn eller varsel.")
         return 0
     status = les_status(liga)
-    feil = hva_feilet(jobb, steg, status)
+    grunn = hva_feilet(jobb, steg, status)
+    feil = med_frys(grunn, steg)
     # Varsel-issuene (17.10.2026): bare i Actions med GH_TOKEN. Kan aldri gjøre
     # kjøringen rød.
     if env.get("GITHUB_ACTIONS") and env.get("GH_TOKEN"):
@@ -293,10 +311,10 @@ def main(argv=None, env=None):
                      f"{DELTAKER} Test av varsel-issuene fra Actions ({naa:%Y-%m-%d %H:%M} UTC). Kommer denne som "
                      f"e-post, virker varslingen. Lukk den gjerne.\n{kjoringslenke(env)}"])
                 print("Test-issue laget.")
-            f2 = feil
+            f2 = grunn
             if f2 and f2[0] == "resultat uten kontroll eller i konflikt" and f2[1].startswith("steget"):
                 f2 = (f2[0], resultatdetalj(liga) or f2[1])
-            varsle_issues(liga, f2, naa, lenke=kjoringslenke(env))
+            varsle_issues(liga, med_frys(f2, steg), naa, lenke=kjoringslenke(env))
         except Exception as e:
             print(f"  varsel-issuene: {type(e).__name__}: {str(e)[:200]} (ingen betydning for kjøringen)")
     if not hc:
