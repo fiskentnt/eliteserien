@@ -1,0 +1,15 @@
+{
+ "note": "Poengjusteringer fra NFF (trekk og tillegg) per sesong. dato: datoen justeringen gjelder fra i tabellen. Tabellkontrollen (scripts/tabellkontroll.py) legger inn et nytt trekk AUTOMATISK når tabellen på ligasiden har andre poeng enn kampene gir, med datoen det ble oppdaget (dato, oppdaget), kilden og automatisk: true, og varsler med en GitHub-issue. For hånd etterpå: vedtak (dato for vedtaket), lenke (til vedtaket, vises i merknaden på siden) og årsak. Siden bruker justeringene i tabellen, rangeringen, simuleringen, svarene og grunnlagsfilen.",
+ "justeringer": [
+  {
+   "sesong": 2026,
+   "lag": "Åsane",
+   "poeng": -1,
+   "dato": "2026-03-04",
+   "vedtak": "2026-03-03",
+   "årsak": "Oversittelse av rapporteringsfrist for økonomisk rapportering",
+   "kilde": "fotball.no, Justeringer (registrert 4.3.2026)",
+   "lenke": "https://www.fotball.no/lov-og-reglement/beslutninger-fra-utvalg/2026/poengtrekk-for-asane/"
+  }
+ ]
+}
