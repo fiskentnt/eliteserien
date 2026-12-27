@@ -1,0 +1,5571 @@
+{
+ "version": 1,
+ "note": "Sannsynligheter (0 til 1) etter hver oppdatering med nye resultater. Se scripts/snapshot_probs.js.",
+ "snapshots": [
+  {
+   "date": "2026-09-20",
+   "round": 22,
+   "played": 168,
+   "updated": "2026-09-21T23:44:37Z",
+   "fingerprint": "ddfdf02895a3",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.7886,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.1084,
+     "kvalik": 0.0003,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0048,
+     "kvalik": 0.0173,
+     "nedrykk": 0.0034
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1723,
+     "nedrykk": 0.191
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1029,
+     "nedrykk": 0.0655
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1651,
+     "nedrykk": 0.585
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1846,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5235,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5414,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0844,
+     "nedrykk": 0.0762
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0027,
+     "kvalik": 0.0244,
+     "nedrykk": 0.012
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1315,
+     "nedrykk": 0.7116
+    },
+    "Tromsø": {
+     "gull": 0.0001,
+     "europa": 0.6342,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.2113,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0909,
+     "nedrykk": 0.0736
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2109,
+     "nedrykk": 0.2816
+    }
+   }
+  },
+  {
+   "date": "2026-09-20",
+   "round": 22,
+   "played": 168,
+   "updated": "2026-09-25T04:26:02Z",
+   "fingerprint": "73db40840a9c",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.7955,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0989,
+     "kvalik": 0.0003,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.004,
+     "kvalik": 0.0138,
+     "nedrykk": 0.0029
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1812,
+     "nedrykk": 0.1904
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.1146,
+     "nedrykk": 0.0718
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1675,
+     "nedrykk": 0.5827
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1673,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5394,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5648,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0813,
+     "nedrykk": 0.0701
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0024,
+     "kvalik": 0.0169,
+     "nedrykk": 0.0104
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1332,
+     "nedrykk": 0.7029
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6226,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.2045,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0828,
+     "nedrykk": 0.0672
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2084,
+     "nedrykk": 0.3016
+    }
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "round": 23,
+   "played": 169,
+   "updated": "2026-10-10T10:13:40Z",
+   "fingerprint": "22215b1e72bd",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6338,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0485,
+     "kvalik": 0.0007,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0052,
+     "kvalik": 0.0209,
+     "nedrykk": 0.0063
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1767,
+     "nedrykk": 0.201
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.1202,
+     "nedrykk": 0.0906
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1604,
+     "nedrykk": 0.5748
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1574,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5873,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5829,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0913,
+     "nedrykk": 0.0867
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0033,
+     "kvalik": 0.0216,
+     "nedrykk": 0.0114
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1319,
+     "nedrykk": 0.6855
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6149,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3662,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0881,
+     "nedrykk": 0.0777
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1881,
+     "nedrykk": 0.266
+    }
+   }
+  },
+  {
+   "date": "2026-10-10",
+   "round": 23,
+   "played": 170,
+   "updated": "2026-10-10T16:01:00Z",
+   "fingerprint": "23d29b2a65c1",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6454,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0474,
+     "kvalik": 0.0011,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0047,
+     "kvalik": 0.0224,
+     "nedrykk": 0.0049
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1782,
+     "nedrykk": 0.2001
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.1193,
+     "nedrykk": 0.0879
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1566,
+     "nedrykk": 0.5783
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.163,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5881,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5791,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0917,
+     "nedrykk": 0.0911
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0022,
+     "kvalik": 0.022,
+     "nedrykk": 0.0115
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1304,
+     "nedrykk": 0.6931
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6151,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3546,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0929,
+     "nedrykk": 0.0727
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1853,
+     "nedrykk": 0.2603
+    }
+   }
+  },
+  {
+   "date": "2026-10-10",
+   "round": 23,
+   "played": 171,
+   "updated": "2026-10-10T18:00:45Z",
+   "fingerprint": "76c850ca91eb",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6254,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0587,
+     "kvalik": 0.0007,
+     "nedrykk": 0.0004
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0046,
+     "kvalik": 0.0226,
+     "nedrykk": 0.0085
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1718,
+     "nedrykk": 0.2109
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.1254,
+     "nedrykk": 0.0898
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1623,
+     "nedrykk": 0.5812
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1725,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6195,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.4839,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0839,
+     "nedrykk": 0.0664
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0037,
+     "kvalik": 0.0228,
+     "nedrykk": 0.0115
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1287,
+     "nedrykk": 0.6998
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6563,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3746,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0004,
+     "kvalik": 0.0951,
+     "nedrykk": 0.0773
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1866,
+     "nedrykk": 0.2542
+    }
+   }
+  },
+  {
+   "date": "2026-10-11",
+   "round": 23,
+   "played": 172,
+   "updated": "2026-10-11T14:30:53Z",
+   "fingerprint": "b05e23fe55ce",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6318,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.054,
+     "kvalik": 0.0009,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0031,
+     "kvalik": 0.0176,
+     "nedrykk": 0.0049
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1841,
+     "nedrykk": 0.2074
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1199,
+     "nedrykk": 0.0962
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1525,
+     "nedrykk": 0.5843
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1887,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6222,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5013,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0892,
+     "nedrykk": 0.0655
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0034,
+     "kvalik": 0.0221,
+     "nedrykk": 0.0163
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1346,
+     "nedrykk": 0.6767
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.627,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3682,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0904,
+     "nedrykk": 0.0802
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1887,
+     "nedrykk": 0.2685
+    }
+   }
+  },
+  {
+   "date": "2026-10-11",
+   "round": 23,
+   "played": 174,
+   "updated": "2026-10-11T17:00:54Z",
+   "fingerprint": "cb584c37fc86",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6304,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0669,
+     "kvalik": 0.0009,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0034,
+     "kvalik": 0.0187,
+     "nedrykk": 0.0046
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1199,
+     "nedrykk": 0.0565
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0004,
+     "kvalik": 0.1263,
+     "nedrykk": 0.0749
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1885,
+     "nedrykk": 0.5607
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2051,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.602,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5055,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0935,
+     "nedrykk": 0.0578
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0076,
+     "kvalik": 0.0071,
+     "nedrykk": 0.0025
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1063,
+     "nedrykk": 0.8066
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6084,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3696,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0004,
+     "kvalik": 0.0954,
+     "nedrykk": 0.072
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2433,
+     "nedrykk": 0.3643
+    }
+   }
+  },
+  {
+   "date": "2026-10-11",
+   "round": 23,
+   "played": 175,
+   "updated": "2026-10-11T19:21:05Z",
+   "fingerprint": "e3f4faaff1c1",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6442,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.066,
+     "kvalik": 0.0003,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0024,
+     "kvalik": 0.0183,
+     "nedrykk": 0.004
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.1155,
+     "nedrykk": 0.055
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.1243,
+     "nedrykk": 0.0723
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1853,
+     "nedrykk": 0.5649
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1795,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5843,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5228,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0937,
+     "nedrykk": 0.0585
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0108,
+     "kvalik": 0.0081,
+     "nedrykk": 0.0022
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1115,
+     "nedrykk": 0.8012
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6337,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3558,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0971,
+     "nedrykk": 0.0667
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2459,
+     "nedrykk": 0.3752
+    }
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "round": 23,
+   "played": 176,
+   "updated": "2026-10-12T19:01:05Z",
+   "fingerprint": "d4bd1b1adb57",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6505,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0666,
+     "kvalik": 0.0008,
+     "nedrykk": 0.0003
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.004,
+     "kvalik": 0.0183,
+     "nedrykk": 0.0043
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.136,
+     "nedrykk": 0.0549
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0635,
+     "nedrykk": 0.021
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1842,
+     "nedrykk": 0.5736
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1736,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5953,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5173,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0962,
+     "nedrykk": 0.0602
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0094,
+     "kvalik": 0.0092,
+     "nedrykk": 0.002
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1049,
+     "nedrykk": 0.8153
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6331,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3495,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1352,
+     "nedrykk": 0.1016
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2517,
+     "nedrykk": 0.3668
+    }
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "round": 24,
+   "played": 177,
+   "updated": "2026-10-17T14:01:24Z",
+   "fingerprint": "5822d30e77e3",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6922,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0636,
+     "kvalik": 0.0011,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0044,
+     "kvalik": 0.0183,
+     "nedrykk": 0.0037
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1388,
+     "nedrykk": 0.0637
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0561,
+     "nedrykk": 0.0178
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1828,
+     "nedrykk": 0.5845
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1897,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5957,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5177,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0964,
+     "nedrykk": 0.0627
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0092,
+     "kvalik": 0.008,
+     "nedrykk": 0.0012
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1108,
+     "nedrykk": 0.8027
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6191,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3078,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1315,
+     "nedrykk": 0.1027
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2562,
+     "nedrykk": 0.3609
+    }
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "round": 24,
+   "played": 178,
+   "updated": "2026-10-17T16:01:28Z",
+   "fingerprint": "50bd6565cc6e",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.7028,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0657,
+     "kvalik": 0.0014,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0045,
+     "kvalik": 0.0214,
+     "nedrykk": 0.0026
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1595,
+     "nedrykk": 0.0616
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0623,
+     "nedrykk": 0.0194
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1217,
+     "nedrykk": 0.7726
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1831,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6053,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.5101,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.1111,
+     "nedrykk": 0.0621
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0096,
+     "kvalik": 0.0087,
+     "nedrykk": 0.0016
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1053,
+     "nedrykk": 0.825
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6213,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.2972,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1429,
+     "nedrykk": 0.1066
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2656,
+     "nedrykk": 0.1484
+    }
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "round": 24,
+   "played": 179,
+   "updated": "2026-10-17T20:31:24Z",
+   "fingerprint": "c9cf54643480",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6715,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0615,
+     "kvalik": 0.0014,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.003,
+     "kvalik": 0.0232,
+     "nedrykk": 0.0029
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1668,
+     "nedrykk": 0.065
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0665,
+     "nedrykk": 0.0208
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1259,
+     "nedrykk": 0.7668
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1844,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6011,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.4986,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.1093,
+     "nedrykk": 0.0619
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0091,
+     "kvalik": 0.0075,
+     "nedrykk": 0.0028
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1055,
+     "nedrykk": 0.8192
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.6418,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3285,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.136,
+     "nedrykk": 0.0997
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2578,
+     "nedrykk": 0.1608
+    }
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "round": 24,
+   "played": 180,
+   "updated": "2026-10-18T14:31:47Z",
+   "fingerprint": "333b1348156c",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6856,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0536,
+     "kvalik": 0.001,
+     "nedrykk": 0.0003
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0019,
+     "kvalik": 0.0223,
+     "nedrykk": 0.0027
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1701,
+     "nedrykk": 0.0687
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0677,
+     "nedrykk": 0.0216
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1278,
+     "nedrykk": 0.7518
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.1427,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5371,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.6762,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1016,
+     "nedrykk": 0.0597
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.001,
+     "kvalik": 0.0146,
+     "nedrykk": 0.0046
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.098,
+     "nedrykk": 0.82
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.5871,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3144,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.1335,
+     "nedrykk": 0.1023
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2633,
+     "nedrykk": 0.1683
+    }
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "round": 24,
+   "played": 183,
+   "updated": "2026-10-18T17:01:40Z",
+   "fingerprint": "1951938cba83",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6901,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0087,
+     "kvalik": 0.0027,
+     "nedrykk": 0.0005
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0018,
+     "kvalik": 0.0216,
+     "nedrykk": 0.0023
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.177,
+     "nedrykk": 0.0594
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0662,
+     "nedrykk": 0.0162
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.133,
+     "nedrykk": 0.7518
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2297,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6045,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.6144,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1645,
+     "nedrykk": 0.1015
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0006,
+     "kvalik": 0.0145,
+     "nedrykk": 0.0027
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0704,
+     "nedrykk": 0.8946
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.5401,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3099,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0688,
+     "nedrykk": 0.0258
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2813,
+     "nedrykk": 0.1452
+    }
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "round": 24,
+   "played": 184,
+   "updated": "2026-10-18T19:11:53Z",
+   "fingerprint": "1a6280b37939",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6803,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0123,
+     "kvalik": 0.003,
+     "nedrykk": 0.0001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0016,
+     "kvalik": 0.0239,
+     "nedrykk": 0.003
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1789,
+     "nedrykk": 0.0631
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0442,
+     "nedrykk": 0.0084
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1368,
+     "nedrykk": 0.7571
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2509,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6393,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.6534,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1762,
+     "nedrykk": 0.102
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0005,
+     "kvalik": 0.0146,
+     "nedrykk": 0.003
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0721,
+     "nedrykk": 0.8924
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.442,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3197,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0628,
+     "nedrykk": 0.0278
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2875,
+     "nedrykk": 0.1431
+    }
+   }
+  },
+  {
+   "date": "2026-10-24",
+   "round": 12,
+   "played": 185,
+   "updated": "2026-10-24T16:02:12Z",
+   "fingerprint": "0457c9d3f356",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.513,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0125,
+     "kvalik": 0.0026,
+     "nedrykk": 0.0002
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0015,
+     "kvalik": 0.0289,
+     "nedrykk": 0.0032
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1996,
+     "nedrykk": 0.0629
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.054,
+     "nedrykk": 0.0114
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1417,
+     "nedrykk": 0.7619
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2448,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6448,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.664,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1773,
+     "nedrykk": 0.1016
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0006,
+     "kvalik": 0.0169,
+     "nedrykk": 0.0029
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0653,
+     "nedrykk": 0.905
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.4316,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.487,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0143,
+     "nedrykk": 0.0029
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2994,
+     "nedrykk": 0.148
+    }
+   }
+  },
+  {
+   "date": "2026-10-24",
+   "round": 12,
+   "played": 186,
+   "updated": "2026-10-24T18:01:57Z",
+   "fingerprint": "3ceeae35dbf1",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.5103,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0087,
+     "kvalik": 0.0017,
+     "nedrykk": 0.0006
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0014,
+     "kvalik": 0.0221,
+     "nedrykk": 0.0016
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2489,
+     "nedrykk": 0.1024
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0502,
+     "nedrykk": 0.0064
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1407,
+     "nedrykk": 0.7557
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2054,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6025,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.781,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1563,
+     "nedrykk": 0.0902
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0108,
+     "nedrykk": 0.0032
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0721,
+     "nedrykk": 0.8919
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.4006,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.4897,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.015,
+     "nedrykk": 0.0023
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2822,
+     "nedrykk": 0.1457
+    }
+   }
+  },
+  {
+   "date": "2026-10-25",
+   "round": 12,
+   "played": 187,
+   "updated": "2026-10-25T15:32:15Z",
+   "fingerprint": "ec26fb0f6b7f",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.4347,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0117,
+     "kvalik": 0.0032,
+     "nedrykk": 0.0005
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0013,
+     "kvalik": 0.0215,
+     "nedrykk": 0.0017
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2641,
+     "nedrykk": 0.1007
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0467,
+     "nedrykk": 0.0078
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1333,
+     "nedrykk": 0.7632
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.235,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6441,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.786,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1551,
+     "nedrykk": 0.0924
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0007,
+     "kvalik": 0.0144,
+     "nedrykk": 0.0022
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0737,
+     "nedrykk": 0.8925
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.321,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.5653,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0131,
+     "nedrykk": 0.0032
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2749,
+     "nedrykk": 0.1358
+    }
+   }
+  },
+  {
+   "date": "2026-10-25",
+   "round": 12,
+   "played": 191,
+   "updated": "2026-10-25T18:02:12Z",
+   "fingerprint": "999d498bf709",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.4342,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0013,
+     "kvalik": 0.0034,
+     "nedrykk": 0.0004
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0012,
+     "kvalik": 0.0157,
+     "nedrykk": 0.0023
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2142,
+     "nedrykk": 0.0961
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.029,
+     "nedrykk": 0.0026
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1304,
+     "nedrykk": 0.7887
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.3556,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6002,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.7541,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1803,
+     "nedrykk": 0.1034
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0005,
+     "kvalik": 0.0006,
+     "nedrykk": 0.0003
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1176,
+     "nedrykk": 0.8239
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.2871,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.5658,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0101,
+     "nedrykk": 0.0026
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2987,
+     "nedrykk": 0.1797
+    }
+   }
+  },
+  {
+   "date": "2026-10-25",
+   "round": 12,
+   "played": 192,
+   "updated": "2026-10-25T20:12:01Z",
+   "fingerprint": "f7a116a40bba",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.4328,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0005,
+     "kvalik": 0.0034,
+     "nedrykk": 0.0003
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0251,
+     "nedrykk": 0.0028
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2117,
+     "nedrykk": 0.099
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0282,
+     "nedrykk": 0.0023
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1255,
+     "nedrykk": 0.7915
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.3177,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6832,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.7346,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1818,
+     "nedrykk": 0.1062
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0007,
+     "kvalik": 0.0009,
+     "nedrykk": 0.0003
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1202,
+     "nedrykk": 0.8199
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.2632,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.5672,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0111,
+     "nedrykk": 0.0025
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2921,
+     "nedrykk": 0.1752
+    }
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "round": 25,
+   "played": 193,
+   "updated": "2026-10-30T20:01:37Z",
+   "fingerprint": "da009e337b2a",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6144,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.003,
+     "nedrykk": 0.001
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0259,
+     "nedrykk": 0.004
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2201,
+     "nedrykk": 0.1008
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0253,
+     "nedrykk": 0.0035
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1299,
+     "nedrykk": 0.7837
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2981,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.7066,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.7277,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1801,
+     "nedrykk": 0.1043
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0006,
+     "kvalik": 0.0014,
+     "nedrykk": 0.0002
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1138,
+     "nedrykk": 0.8232
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.2665,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3856,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0117,
+     "nedrykk": 0.002
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2888,
+     "nedrykk": 0.1773
+    }
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "round": 25,
+   "played": 194,
+   "updated": "2026-10-31T17:01:20Z",
+   "fingerprint": "58f6698ddd0d",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6046,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0004,
+     "kvalik": 0.0031,
+     "nedrykk": 0.0004
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.041,
+     "nedrykk": 0.0071
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2133,
+     "nedrykk": 0.0898
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0241,
+     "nedrykk": 0.0026
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1328,
+     "nedrykk": 0.7811
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2779,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6734,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8297,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1755,
+     "nedrykk": 0.1069
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0002,
+     "kvalik": 0.0006,
+     "nedrykk": 0.0001
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1132,
+     "nedrykk": 0.8278
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.2184,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3954,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0104,
+     "nedrykk": 0.0023
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.286,
+     "nedrykk": 0.1819
+    }
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "round": 25,
+   "played": 195,
+   "updated": "2026-10-31T19:01:23Z",
+   "fingerprint": "a02fb7f2dc4b",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6195,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0033,
+     "nedrykk": 0.0002
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0397,
+     "nedrykk": 0.0049
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2044,
+     "nedrykk": 0.087
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0198,
+     "nedrykk": 0.0029
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.149,
+     "nedrykk": 0.7667
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.2671,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.6795,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8285,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0657,
+     "nedrykk": 0.0197
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0004,
+     "kvalik": 0.0008,
+     "nedrykk": 0.0001
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.135,
+     "nedrykk": 0.7996
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.2241,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3805,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0091,
+     "nedrykk": 0.0015
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3732,
+     "nedrykk": 0.3174
+    }
+   }
+  },
+  {
+   "date": "2026-11-01",
+   "round": 25,
+   "played": 196,
+   "updated": "2026-11-01T15:41:45Z",
+   "fingerprint": "bae9d600361d",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6187,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0008,
+     "kvalik": 0.0003,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0404,
+     "nedrykk": 0.0078
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1912,
+     "nedrykk": 0.0794
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0254,
+     "nedrykk": 0.0033
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1522,
+     "nedrykk": 0.7578
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.3121,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5469,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8573,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0653,
+     "nedrykk": 0.0197
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0.0008,
+     "kvalik": 0.001,
+     "nedrykk": 0.0001
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1509,
+     "nedrykk": 0.7842
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.2821,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3813,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0095,
+     "nedrykk": 0.0019
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3638,
+     "nedrykk": 0.3458
+    }
+   }
+  },
+  {
+   "date": "2026-11-01",
+   "round": 25,
+   "played": 199,
+   "updated": "2026-11-01T18:01:56Z",
+   "fingerprint": "4ad865a46e83",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6111,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0004,
+     "kvalik": 0.0003,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0448,
+     "nedrykk": 0.0119
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2024,
+     "nedrykk": 0.0987
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0232,
+     "nedrykk": 0.0017
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2636,
+     "nedrykk": 0.5067
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.4736,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.4804,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8128,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.076,
+     "nedrykk": 0.0327
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0045,
+     "nedrykk": 0.0007
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0568,
+     "nedrykk": 0.9263
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.2328,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3889,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.012,
+     "nedrykk": 0.0025
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3164,
+     "nedrykk": 0.4188
+    }
+   }
+  },
+  {
+   "date": "2026-11-01",
+   "round": 25,
+   "played": 200,
+   "updated": "2026-11-01T20:11:23Z",
+   "fingerprint": "f2db2cb16c41",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6117,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0006,
+     "kvalik": 0.0002,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0461,
+     "nedrykk": 0.0118
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2152,
+     "nedrykk": 0.0933
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0214,
+     "nedrykk": 0.0024
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2594,
+     "nedrykk": 0.5123
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.5049,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5257,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8318,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0837,
+     "nedrykk": 0.032
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0052,
+     "nedrykk": 0.0006
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0549,
+     "nedrykk": 0.9294
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.137,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3883,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.001,
+     "nedrykk": 0.0001
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3129,
+     "nedrykk": 0.4181
+    }
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "round": 26,
+   "played": 201,
+   "updated": "2026-11-07T19:00:56Z",
+   "fingerprint": "6b4a4584eff3",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6466,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0001,
+     "nedrykk": 0.0002
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0481,
+     "nedrykk": 0.0105
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2088,
+     "nedrykk": 0.0945
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0252,
+     "nedrykk": 0.0018
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.272,
+     "nedrykk": 0.4932
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.4834,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5141,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8989,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.086,
+     "nedrykk": 0.0327
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0044,
+     "nedrykk": 0.0001
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0319,
+     "nedrykk": 0.9628
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.1036,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3534,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.001,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3225,
+     "nedrykk": 0.4042
+    }
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "round": 26,
+   "played": 202,
+   "updated": "2026-11-08T16:31:30Z",
+   "fingerprint": "af1017ce6965",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.7475,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0003,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0452,
+     "nedrykk": 0.0109
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1999,
+     "nedrykk": 0.0874
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0273,
+     "nedrykk": 0.0024
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2755,
+     "nedrykk": 0.4974
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.5222,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.4979,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9147,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0846,
+     "nedrykk": 0.0297
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0046,
+     "nedrykk": 0.0003
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0362,
+     "nedrykk": 0.9582
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0649,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.2525,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0003,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3263,
+     "nedrykk": 0.4137
+    }
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "round": 26,
+   "played": 204,
+   "updated": "2026-11-08T18:01:14Z",
+   "fingerprint": "22c4c4ac1e0c",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6848,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0004,
+     "kvalik": 0.0006,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0561,
+     "nedrykk": 0.0136
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0892,
+     "nedrykk": 0.0145
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0527,
+     "nedrykk": 0.0062
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2922,
+     "nedrykk": 0.5355
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.5199,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.5026,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9142,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.094,
+     "nedrykk": 0.0314
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0158,
+     "nedrykk": 0.0012
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0385,
+     "nedrykk": 0.96
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0629,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3152,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0019,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.359,
+     "nedrykk": 0.4376
+    }
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "round": 26,
+   "played": 206,
+   "updated": "2026-11-08T18:10:59Z",
+   "fingerprint": "5a49aef644a7",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.686,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0004,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.046,
+     "nedrykk": 0.0111
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0711,
+     "nedrykk": 0.0109
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0391,
+     "nedrykk": 0.0025
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.349,
+     "nedrykk": 0.4688
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.7061,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.3151,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9167,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0818,
+     "nedrykk": 0.0145
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0108,
+     "nedrykk": 0.0002
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0507,
+     "nedrykk": 0.9465
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0619,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.314,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0013,
+     "nedrykk": 0.0001
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3498,
+     "nedrykk": 0.5454
+    }
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "round": 26,
+   "played": 207,
+   "updated": "2026-11-08T20:21:01Z",
+   "fingerprint": "6b5fa870683b",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.6805,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0002,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0405,
+     "nedrykk": 0.0068
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0705,
+     "nedrykk": 0.0091
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0393,
+     "nedrykk": 0.0037
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3676,
+     "nedrykk": 0.4539
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.7043,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.3109,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9186,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0821,
+     "nedrykk": 0.0179
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0102,
+     "nedrykk": 0.0005
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0477,
+     "nedrykk": 0.9503
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0661,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.3195,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0008,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.3411,
+     "nedrykk": 0.5578
+    }
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "round": 26,
+   "played": 208,
+   "updated": "2026-11-09T20:00:57Z",
+   "fingerprint": "95ffa451646e",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.684,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0507,
+     "nedrykk": 0.0118
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0968,
+     "nedrykk": 0.0175
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.058,
+     "nedrykk": 0.0043
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4184,
+     "nedrykk": 0.2707
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.6975,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.3191,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9209,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1227,
+     "nedrykk": 0.0241
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0151,
+     "nedrykk": 0.0009
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0242,
+     "nedrykk": 0.9738
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0625,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.316,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0031,
+     "nedrykk": 0.0002
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.211,
+     "nedrykk": 0.6967
+    }
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "round": 27,
+   "played": 209,
+   "updated": "2026-11-20T20:11:32Z",
+   "fingerprint": "45a1ea9b5591",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.784,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0.0001,
+     "kvalik": 0.0002,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0518,
+     "nedrykk": 0.0119
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.097,
+     "nedrykk": 0.0161
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0621,
+     "nedrykk": 0.0045
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4312,
+     "nedrykk": 0.2602
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.7743,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.2103,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9413,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1156,
+     "nedrykk": 0.021
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0191,
+     "nedrykk": 0.0006
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0227,
+     "nedrykk": 0.9759
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.074,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.216,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0029,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1974,
+     "nedrykk": 0.7098
+    }
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "round": 27,
+   "played": 210,
+   "updated": "2026-11-21T15:01:40Z",
+   "fingerprint": "4b455abebd90",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9252,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0516,
+     "nedrykk": 0.0107
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.102,
+     "nedrykk": 0.0133
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0564,
+     "nedrykk": 0.0046
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4256,
+     "nedrykk": 0.2641
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.7141,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.1895,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9334,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1142,
+     "nedrykk": 0.022
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0182,
+     "nedrykk": 0.0012
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.023,
+     "nedrykk": 0.9753
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.163,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0748,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0034,
+     "nedrykk": 0.0002
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2056,
+     "nedrykk": 0.7086
+    }
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "round": 27,
+   "played": 211,
+   "updated": "2026-11-21T17:01:40Z",
+   "fingerprint": "af4cef884dd9",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9285,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0007,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0448,
+     "nedrykk": 0.0055
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1031,
+     "nedrykk": 0.0095
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0534,
+     "nedrykk": 0.0045
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4272,
+     "nedrykk": 0.2706
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.7073,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.1931,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9326,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1171,
+     "nedrykk": 0.0248
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0163,
+     "nedrykk": 0.0008
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.028,
+     "nedrykk": 0.9703
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.167,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0715,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0023,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2071,
+     "nedrykk": 0.714
+    }
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "round": 27,
+   "played": 212,
+   "updated": "2026-11-21T19:01:52Z",
+   "fingerprint": "bb96112b53e2",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9311,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0407,
+     "nedrykk": 0.0063
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1048,
+     "nedrykk": 0.0094
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0528,
+     "nedrykk": 0.0057
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4007,
+     "nedrykk": 0.2964
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.709,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.1915,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9334,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1088,
+     "nedrykk": 0.0251
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0178,
+     "nedrykk": 0.0013
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0736,
+     "nedrykk": 0.9225
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.1661,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0689,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0102,
+     "nedrykk": 0.0002
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1905,
+     "nedrykk": 0.7331
+    }
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "round": 27,
+   "played": 213,
+   "updated": "2026-11-22T18:01:14Z",
+   "fingerprint": "94c444ad0587",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9294,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0362,
+     "nedrykk": 0.0058
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.089,
+     "nedrykk": 0.0097
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.045,
+     "nedrykk": 0.0026
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4373,
+     "nedrykk": 0.3367
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.7057,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.2069,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9196,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.095,
+     "nedrykk": 0.0154
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0137,
+     "nedrykk": 0.0008
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0858,
+     "nedrykk": 0.9083
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.1678,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0706,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0072,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1908,
+     "nedrykk": 0.7207
+    }
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "round": 27,
+   "played": 214,
+   "updated": "2026-11-22T18:11:19Z",
+   "fingerprint": "2ca15832bbc4",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9374,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0372,
+     "nedrykk": 0.0059
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0879,
+     "nedrykk": 0.0082
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0418,
+     "nedrykk": 0.0037
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.457,
+     "nedrykk": 0.326
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.712,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.2202,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8986,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0867,
+     "nedrykk": 0.0119
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0121,
+     "nedrykk": 0.0006
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0811,
+     "nedrykk": 0.9123
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.1692,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0626,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0082,
+     "nedrykk": 0.0003
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1879,
+     "nedrykk": 0.7311
+    }
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "round": 27,
+   "played": 215,
+   "updated": "2026-11-22T20:01:26Z",
+   "fingerprint": "63a87fd9e9c1",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9392,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0354,
+     "nedrykk": 0.0075
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0775,
+     "nedrykk": 0.0076
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0813,
+     "nedrykk": 0.0067
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4433,
+     "nedrykk": 0.3204
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.7038,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.2205,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9015,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.085,
+     "nedrykk": 0.0153
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.011,
+     "nedrykk": 0.0007
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0727,
+     "nedrykk": 0.9208
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.1742,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0608,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0065,
+     "nedrykk": 0.0001
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1873,
+     "nedrykk": 0.7209
+    }
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "round": 27,
+   "played": 216,
+   "updated": "2026-11-22T20:21:26Z",
+   "fingerprint": "32bf77188220",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9373,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0371,
+     "nedrykk": 0.0058
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0764,
+     "nedrykk": 0.0051
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0744,
+     "nedrykk": 0.0077
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4314,
+     "nedrykk": 0.3279
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.8706,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.1473,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8785,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0832,
+     "nedrykk": 0.0126
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0274,
+     "nedrykk": 0.0023
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0808,
+     "nedrykk": 0.9132
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.1036,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0627,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0058,
+     "nedrykk": 0.0001
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1835,
+     "nedrykk": 0.7253
+    }
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "round": 28,
+   "played": 217,
+   "updated": "2026-11-28T17:01:16Z",
+   "fingerprint": "2cf427cc96f9",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9739,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0325,
+     "nedrykk": 0.0047
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0625,
+     "nedrykk": 0.0052
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1065,
+     "nedrykk": 0.0095
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4424,
+     "nedrykk": 0.303
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.8708,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.1524,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.8789,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0811,
+     "nedrykk": 0.0099
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.025,
+     "nedrykk": 0.0023
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0793,
+     "nedrykk": 0.9141
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0979,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0261,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0036,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1671,
+     "nedrykk": 0.7513
+    }
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "round": 28,
+   "played": 218,
+   "updated": "2026-11-28T19:01:32Z",
+   "fingerprint": "fcedd02584b0",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9749,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0312,
+     "nedrykk": 0.0055
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0631,
+     "nedrykk": 0.0048
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1102,
+     "nedrykk": 0.0096
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4425,
+     "nedrykk": 0.299
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.894,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.0254,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9907,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0778,
+     "nedrykk": 0.0107
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0246,
+     "nedrykk": 0.0019
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0752,
+     "nedrykk": 0.9181
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0899,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0251,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0052,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1702,
+     "nedrykk": 0.7504
+    }
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "round": 28,
+   "played": 219,
+   "updated": "2026-11-29T15:41:34Z",
+   "fingerprint": "a3de4feaacfb",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9735,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0001,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0638,
+     "nedrykk": 0.0006
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1032,
+     "nedrykk": 0.0023
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.5316,
+     "nedrykk": 0.1917
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.8839,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.0205,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9929,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0904,
+     "nedrykk": 0.0033
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0237,
+     "nedrykk": 0.0007
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0913,
+     "nedrykk": 0.9011
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.1027,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0265,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0064,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0895,
+     "nedrykk": 0.9003
+    }
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "round": 28,
+   "played": 222,
+   "updated": "2026-11-29T18:01:43Z",
+   "fingerprint": "8693c83e0386",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9696,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0338,
+     "nedrykk": 0.0005
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0649,
+     "nedrykk": 0.0015
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4861,
+     "nedrykk": 0.3651
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.9347,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.0277,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9959,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.051,
+     "nedrykk": 0.0009
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0235,
+     "nedrykk": 0.0006
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2343,
+     "nedrykk": 0.7501
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0417,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0304,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0016,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1048,
+     "nedrykk": 0.8813
+    }
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "round": 28,
+   "played": 223,
+   "updated": "2026-11-29T20:21:09Z",
+   "fingerprint": "65e34cd9a35e",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9403,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0348,
+     "nedrykk": 0.0006
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0616,
+     "nedrykk": 0.0014
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4887,
+     "nedrykk": 0.3671
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 0.9371,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.0254,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.9962,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0509,
+     "nedrykk": 0.001
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0204,
+     "nedrykk": 0.0003
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2358,
+     "nedrykk": 0.7493
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0.0413,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0597,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0035,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1043,
+     "nedrykk": 0.8803
+    }
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "round": 28,
+   "played": 224,
+   "updated": "2026-11-30T20:01:17Z",
+   "fingerprint": "aa3084ffd8bb",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9415,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0446,
+     "nedrykk": 0.0009
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0629,
+     "nedrykk": 0.0013
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.483,
+     "nedrykk": 0.3667
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0.006,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 0.994,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0518,
+     "nedrykk": 0.0009
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0165,
+     "nedrykk": 0.0002
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2365,
+     "nedrykk": 0.7498
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0585,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0029,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1018,
+     "nedrykk": 0.8802
+    }
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "round": 29,
+   "played": 225,
+   "updated": "2026-12-04T20:01:26Z",
+   "fingerprint": "c48ad0620ba5",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.8719,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0446,
+     "nedrykk": 0.0011
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0664,
+     "nedrykk": 0.0013
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.4855,
+     "nedrykk": 0.3502
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0557,
+     "nedrykk": 0.0013
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0199,
+     "nedrykk": 0.0002
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2259,
+     "nedrykk": 0.7595
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.1281,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0034,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0986,
+     "nedrykk": 0.8864
+    }
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "round": 29,
+   "played": 226,
+   "updated": "2026-12-05T17:11:35Z",
+   "fingerprint": "d502c5b5818c",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9523,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0462,
+     "nedrykk": 0
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0656,
+     "nedrykk": 0
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.5109,
+     "nedrykk": 0.3217
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0515,
+     "nedrykk": 0
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0162,
+     "nedrykk": 0
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2404,
+     "nedrykk": 0.7444
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0477,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0031,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0661,
+     "nedrykk": 0.9339
+    }
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "round": 29,
+   "played": 227,
+   "updated": "2026-12-05T19:11:36Z",
+   "fingerprint": "4ee42a91e493",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9511,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0448,
+     "nedrykk": 0
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0672,
+     "nedrykk": 0
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.5151,
+     "nedrykk": 0.3181
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0541,
+     "nedrykk": 0
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.015,
+     "nedrykk": 0
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2359,
+     "nedrykk": 0.7498
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0489,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0679,
+     "nedrykk": 0.9321
+    }
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "round": 29,
+   "played": 228,
+   "updated": "2026-12-06T15:41:06Z",
+   "fingerprint": "3426d3a92484",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9459,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0509,
+     "nedrykk": 0
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.073,
+     "nedrykk": 0
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.5304,
+     "nedrykk": 0.3026
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0568,
+     "nedrykk": 0
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2266,
+     "nedrykk": 0.7597
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0541,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.0623,
+     "nedrykk": 0.9377
+    }
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "round": 29,
+   "played": 231,
+   "updated": "2026-12-06T18:01:11Z",
+   "fingerprint": "51104906d952",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.95,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.2094,
+     "nedrykk": 0
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.6728,
+     "nedrykk": 0
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1178,
+     "nedrykk": 0
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 1
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.05,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 1
+    }
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "round": 29,
+   "played": 232,
+   "updated": "2026-12-06T20:21:10Z",
+   "fingerprint": "065030918012",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 0.9502,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1689,
+     "nedrykk": 0
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.7179,
+     "nedrykk": 0
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0.1132,
+     "nedrykk": 0
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 1
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0.0498,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 1
+    }
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "round": 30,
+   "played": 240,
+   "updated": "2026-12-13T18:02:11Z",
+   "fingerprint": "fbb7bebda3e2",
+   "teams": {
+    "Bodø/Glimt": {
+     "gull": 1,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Brann": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Fredrikstad": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "HamKam": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 1,
+     "nedrykk": 0
+    },
+    "KFUM Oslo": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Kristiansund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Lillestrøm": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Molde": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Rosenborg": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sandefjord": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Sarpsborg 08": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Start": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 1
+    },
+    "Tromsø": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Viking": {
+     "gull": 0,
+     "europa": 1,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Vålerenga": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 0
+    },
+    "Aalesund": {
+     "gull": 0,
+     "europa": 0,
+     "kvalik": 0,
+     "nedrykk": 1
+    }
+   }
+  }
+ ]
+}
